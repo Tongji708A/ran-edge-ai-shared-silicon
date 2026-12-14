@@ -1,0 +1,130 @@
+{
+  "id": "k3dc_20261212_185258",
+  "crc_valid_frames": 2122,
+  "runs": [
+    {
+      "arm": "idle",
+      "rep": 0,
+      "start_ms": 2034,
+      "end_ms": 6994,
+      "frames": 75,
+      "maxgap": 49,
+      "W": 8.94335,
+      "sample_mean_W": 8.94385
+    },
+    {
+      "arm": "baseline",
+      "rep": 0,
+      "start_ms": 7114,
+      "end_ms": 17394,
+      "frames": 208,
+      "maxgap": 41,
+      "W": 10.64903,
+      "sample_mean_W": 10.64869,
+      "p99": 465.876,
+      "late": 23,
+      "fragments": 0,
+      "cross": 0
+    },
+    {
+      "arm": "ai",
+      "rep": 0,
+      "start_ms": 17514,
+      "end_ms": 28034,
+      "frames": 214,
+      "maxgap": 40,
+      "W": 10.65981,
+      "sample_mean_W": 10.66023,
+      "p99": 473.171,
+      "late": 30,
+      "fragments": 17473,
+      "cross": 0
+    },
+    {
+      "arm": "idle",
+      "rep": 1,
+      "start_ms": 28034,
+      "end_ms": 33034,
+      "frames": 76,
+      "maxgap": 40,
+      "W": 8.96473,
+      "sample_mean_W": 8.96397
+    },
+    {
+      "arm": "ai",
+      "rep": 1,
+      "start_ms": 33154,
+      "end_ms": 43714,
+      "frames": 215,
+      "maxgap": 40,
+      "W": 10.79252,
+      "sample_mean_W": 10.79186,
+      "p99": 471.876,
+      "late": 35,
+      "fragments": 17484,
+      "cross": 0
+    },
+    {
+      "arm": "baseline",
+      "rep": 1,
+      "start_ms": 43834,
+      "end_ms": 54114,
+      "frames": 208,
+      "maxgap": 41,
+      "W": 10.65229,
+      "sample_mean_W": 10.65177,
+      "p99": 468.962,
+      "late": 17,
+      "fragments": 0,
+      "cross": 0
+    },
+    {
+      "arm": "idle",
+      "rep": 2,
+      "start_ms": 54114,
+      "end_ms": 59114,
+      "frames": 76,
+      "maxgap": 40,
+      "W": 8.96978,
+      "sample_mean_W": 8.9697
+    },
+    {
+      "arm": "baseline",
+      "rep": 2,
+      "start_ms": 59234,
+      "end_ms": 69514,
+      "frames": 208,
+      "maxgap": 40,
+      "W": 10.65546,
+      "sample_mean_W": 10.65485,
+      "p99": 469.378,
+      "late": 24,
+      "fragments": 0,
+      "cross": 0
+    },
+    {
+      "arm": "ai",
+      "rep": 2,
+      "start_ms": 69634,
+      "end_ms": 80154,
+      "frames": 214,
+      "maxgap": 41,
+      "W": 10.65863,
+      "sample_mean_W": 10.65862,
+      "p99": 462.502,
+      "late": 17,
+      "fragments": 18122,
+      "cross": 0
+    },
+    {
+      "arm": "idle",
+      "rep": 3,
+      "start_ms": 80154,
+      "end_ms": 85154,
+      "frames": 76,
+      "maxgap": 40,
+      "W": 8.9578,
+      "sample_mean_W": 8.95668
+    }
+  ]
+}

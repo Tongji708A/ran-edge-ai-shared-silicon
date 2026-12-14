@@ -1,0 +1,107 @@
+{
+  "campaign": "OpenLab_Xeon6_GNRD_VRB2_AAL_BBDEV",
+  "host": "Intel Xeon 6 SoC (GNR-D, test-KVL-XRP, 20C/40T @ 2.3 GHz base / up to 3.5 GHz, 1 NUMA, kernel 7.0.0-38-generic)",
+  "accelerator": "Intel vRAN Boost v2 (VRB2) integrated lookaside FEC eASIC, DPDK bbdev VF 0000:07:00.1, poll cores 38-39",
+  "software": "OpenAirInterface develop (cfee4c2, nr_ulsim / nr_dlsim --loader.ldpc.shlibversion _aal)",
+  "provenance_files": [
+    "D:/CodeBase/061-working-paper/R261029-k3-native-radio/results/host_comparison/comparison_manifest.json",
+    "D:/CodeBase/012-oran/nGRG/SN260407-openlab-ngrg/05-operations/aerial_5090_m0_20261030/GPU_vs_INTEL_DU_20261103.md",
+    "D:/CodeBase/012-oran/nGRG/SN260407-openlab-ngrg/05-operations/aerial_5090_m0_20261030/GPU_vs_INTEL_DU_FOLLOWUP_20261103.md",
+    "D:/CodeBase/012-oran/nGRG/SN260407-openlab-ngrg/05-operations/aerial_5090_m0_20261030/perfcmp_20261103_followup/du/logs/"
+  ],
+  "pusch_20mhz_bg1_z224_p95": {
+    "profile": "20 MHz, 50 PRB, BG1 Z=224, C=2, TBS=9856 bits, 3 launches x 1000 TBs, CLOCK_MONOTONIC_RAW, max-8 early-stop @ 25 dB",
+    "cpu_only": {"ofdm_p95_us": 27.10, "phy_p95_us": 600.10, "service_p95_us": 625.72, "service_sd_us": 130.92},
+    "xeon6_vrb2": {"ofdm_p95_us": 20.50, "phy_p95_us": 69.42, "service_p95_us": 88.75, "service_sd_us": 0.69, "wrapped_phy_per_cb_us": 34.71},
+    "speedup_p95": 7.05
+  },
+  "pusch_high_mcs27_z384_100trials": [
+    {
+      "profile": "40 MHz, 106 PRB, MCS27 256QAM, 1L, Z=384",
+      "c_per_slot": 13,
+      "tbs_bits": 108552,
+      "cpu_slot_median_us": 1142.2,
+      "cpu_source": "morning baseline (ul106_L1_s1)",
+      "vrb2_slot_median_us": 418.66,
+      "vrb2_slot_mean_us": 421.86,
+      "vrb2_slot_min_us": 326.65,
+      "vrb2_slot_max_us": 499.46,
+      "speedup_median": 2.73,
+      "vrb2_stage_means_us": {
+        "host_rx_pusch_us": 331.25,
+        "host_chan_est_us": 18.69,
+        "host_init_us": 15.25,
+        "host_sym_proc_us": 296.12,
+        "ulsch_total_decode_U_us": 89.64,
+        "ulsch_segments_burst_D_us": 15.43,
+        "U_over_C_us": 6.90,
+        "D_over_C_us": 1.19,
+        "burst_rate_tbs_over_D_gbps": 7.04
+      }
+    },
+    {
+      "profile": "100 MHz 1L, 273 PRB, MCS27 256QAM, 1L 4Rx, Z=384",
+      "c_per_slot": 34,
+      "tbs_bits": 278776,
+      "cpu_slot_median_us": 2400.7,
+      "cpu_source": "morning baseline (ul273_L1_s1, CPU ULSCH ~1459 us)",
+      "vrb2_slot_median_us": 1262.59,
+      "vrb2_slot_mean_us": 1283.84,
+      "vrb2_slot_min_us": 1094.24,
+      "vrb2_slot_max_us": 1394.59,
+      "speedup_median": 1.90,
+      "vrb2_stage_means_us": {
+        "host_rx_pusch_us": 1089.10,
+        "host_chan_est_us": 377.88,
+        "host_init_us": 59.89,
+        "host_sym_proc_us": 648.22,
+        "ulsch_total_decode_U_us": 193.66,
+        "ulsch_segments_burst_D_us": 27.58,
+        "U_over_C_us": 5.70,
+        "D_over_C_us": 0.81,
+        "burst_rate_tbs_over_D_gbps": 10.11
+      }
+    },
+    {
+      "profile": "100 MHz 2L, 273 PRB, MCS27 256QAM, 2L 4Rx, Z=384",
+      "c_per_slot": 67,
+      "tbs_bits": 557416,
+      "cpu_slot_median_morning_us": 4842.0,
+      "cpu_slot_median_paired_evening_us": 4401.50,
+      "cpu_paired_ulsch_total_us": 2470.22,
+      "cpu_paired_ldpc_per_seg_us": 27.44,
+      "vrb2_slot_median_us": 2218.16,
+      "vrb2_slot_mean_us": 2246.03,
+      "vrb2_slot_min_us": 1812.11,
+      "vrb2_slot_max_us": 2399.34,
+      "speedup_median_paired": 1.98,
+      "speedup_median_morning": 2.18,
+      "vrb2_stage_means_us": {
+        "host_rx_pusch_us": 1898.22,
+        "host_chan_est_us": 585.52,
+        "host_init_us": 100.55,
+        "host_sym_proc_us": 1209.34,
+        "ulsch_total_decode_U_us": 346.79,
+        "ulsch_segments_burst_D_us": 42.63,
+        "U_over_C_us": 5.18,
+        "D_over_C_us": 0.64,
+        "burst_rate_tbs_over_D_gbps": 13.08
+      }
+    }
+  ],
+  "pdsch_directional_note_us": {
+    "dl_40mhz_106prb_1L": {"c_blocks": 14, "tbs_bits": 112648, "cpu_median_us": 98.1, "vrb2_median_us": 45.89},
+    "dl_100mhz_273prb_1L": {"c_blocks": 36, "tbs_bits": 295176, "cpu_median_us": 228.8, "vrb2_median_us": 99.87},
+    "dl_100mhz_273prb_2L": {"c_blocks": 71, "tbs_bits": 590128, "cpu_median_us": 423.9, "vrb2_median_us": 164.81},
+    "dl_100mhz_273prb_4L": {"c_blocks": 129, "tbs_bits": 1081512, "cpu_median_morning_us": 738.5, "cpu_median_paired_us": 623.99, "vrb2_median_us": 334.81, "ue_vrb2_ldpc_decode_129cb_us": 79.83, "ue_ldpc_us_per_cb": 0.62, "ue_ldpc_burst_gbps": 13.55}
+  },
+  "gnrd_rapl_pkgwatt": {
+    "softmodem_stopped_idle_w": 19.9,
+    "live_softmodem_vrb2_w": 29.4,
+    "cpu_ul_2l_loop_w": 29.4,
+    "cpu_ul_2l_delta_w": 9.5,
+    "vrb2_ul_2l_loop_w": 39.6,
+    "vrb2_ul_2l_delta_w": 19.7,
+    "note": "turbostat RAPL PkgWatt over simulation loop including DPDK poll cores and host channel sim; not bare eASIC power."
+  }
+}

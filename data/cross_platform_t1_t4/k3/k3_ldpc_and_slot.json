@@ -1,0 +1,2536 @@
+{
+  "deliverable": "k3_ldpc_and_slot",
+  "archetype": "A4_BG1_LDPC_SubTile_MultiCB_and_Full_Slot_Pipeline",
+  "warmup": 50,
+  "trials": 200,
+  "disasm_audit_libd5_ldpc_n1024": {
+    "vs1r_vector_spills": 200,
+    "vlseg_vsseg_insns": 0
+  },
+  "ldpc_single_core": [
+    {
+      "impl": "Scalar_X100",
+      "z": 32,
+      "k_pack": 1,
+      "iters": 5,
+      "msg_bit_errs": 0,
+      "syndrome_errs": 0,
+      "us_per_cb_p50": 1239.933,
+      "info_mbps": 0.57,
+      "stats": {
+        "min_us": 1228.476,
+        "p50_us": 1239.933,
+        "mean_us": 1241.3888,
+        "p95_us": 1253.35,
+        "p99_us": 1264.599,
+        "p999_us": 1287.848
+      }
+    },
+    {
+      "impl": "Scalar_A100",
+      "z": 32,
+      "k_pack": 1,
+      "iters": 5,
+      "msg_bit_errs": 0,
+      "syndrome_errs": 0,
+      "us_per_cb_p50": 2283.252,
+      "info_mbps": 0.31,
+      "stats": {
+        "min_us": 2263.628,
+        "p50_us": 2283.252,
+        "mean_us": 2283.5911,
+        "p95_us": 2305.293,
+        "p99_us": 2327.584,
+        "p999_us": 2335.375
+      }
+    },
+    {
+      "impl": "X100_RVV256",
+      "z": 32,
+      "k_pack": 1,
+      "iters": 5,
+      "msg_bit_errs": 0,
+      "syndrome_errs": 0,
+      "us_per_cb_p50": 65.789,
+      "info_mbps": 10.7,
+      "stats": {
+        "min_us": 65.663,
+        "p50_us": 65.789,
+        "mean_us": 65.9621,
+        "p95_us": 65.996,
+        "p99_us": 70.621,
+        "p999_us": 85.121
+      }
+    },
+    {
+      "impl": "A100_VLA1024",
+      "z": 32,
+      "k_pack": 1,
+      "iters": 5,
+      "msg_bit_errs": 0,
+      "syndrome_errs": 0,
+      "us_per_cb_p50": 247.82,
+      "info_mbps": 2.84,
+      "stats": {
+        "min_us": 247.445,
+        "p50_us": 247.82,
+        "mean_us": 248.5171,
+        "p95_us": 257.611,
+        "p99_us": 259.236,
+        "p999_us": 264.777
+      }
+    },
+    {
+      "impl": "A100_Native1024_1CB_DRAM",
+      "z": 32,
+      "k_pack": 1,
+      "iters": 5,
+      "msg_bit_errs": 0,
+      "syndrome_errs": 0,
+      "us_per_cb_p50": 195.739,
+      "info_mbps": 3.6,
+      "stats": {
+        "min_us": 195.323,
+        "p50_us": 195.739,
+        "mean_us": 196.5291,
+        "p95_us": 197.823,
+        "p99_us": 208.114,
+        "p999_us": 240.696
+      }
+    },
+    {
+      "impl": "A100_Native1024_1CB_TCM",
+      "z": 32,
+      "k_pack": 1,
+      "iters": 5,
+      "msg_bit_errs": 0,
+      "syndrome_errs": 0,
+      "us_per_cb_p50": 159.324,
+      "info_mbps": 4.42,
+      "stats": {
+        "min_us": 158.908,
+        "p50_us": 159.324,
+        "mean_us": 159.8907,
+        "p95_us": 160.325,
+        "p99_us": 173.116,
+        "p999_us": 178.907
+      }
+    },
+    {
+      "impl": "A100_Native1024_SubTile_Kpack4_TCM",
+      "z": 32,
+      "k_pack": 4,
+      "iters": 5,
+      "msg_bit_errs": 0,
+      "syndrome_errs": 0,
+      "us_per_cb_p50": 38.5188,
+      "info_mbps": 18.28,
+      "stats": {
+        "min_us": 153.7,
+        "p50_us": 154.075,
+        "mean_us": 154.9931,
+        "p95_us": 154.909,
+        "p99_us": 175.324,
+        "p999_us": 211.656
+      }
+    },
+    {
+      "impl": "Scalar_X100",
+      "z": 32,
+      "k_pack": 1,
+      "iters": 8,
+      "msg_bit_errs": 0,
+      "syndrome_errs": 0,
+      "us_per_cb_p50": 1973.811,
+      "info_mbps": 0.36,
+      "stats": {
+        "min_us": 1963.311,
+        "p50_us": 1973.811,
+        "mean_us": 1975.4579,
+        "p95_us": 1991.351,
+        "p99_us": 2003.517,
+        "p999_us": 2027.642
+      }
+    },
+    {
+      "impl": "Scalar_A100",
+      "z": 32,
+      "k_pack": 1,
+      "iters": 8,
+      "msg_bit_errs": 0,
+      "syndrome_errs": 0,
+      "us_per_cb_p50": 3643.679,
+      "info_mbps": 0.19,
+      "stats": {
+        "min_us": 3626.889,
+        "p50_us": 3643.679,
+        "mean_us": 3649.9476,
+        "p95_us": 3679.636,
+        "p99_us": 3728.676,
+        "p999_us": 3870.334
+      }
+    },
+    {
+      "impl": "X100_RVV256",
+      "z": 32,
+      "k_pack": 1,
+      "iters": 8,
+      "msg_bit_errs": 0,
+      "syndrome_errs": 0,
+      "us_per_cb_p50": 104.161,
+      "info_mbps": 6.76,
+      "stats": {
+        "min_us": 103.911,
+        "p50_us": 104.161,
+        "mean_us": 104.3388,
+        "p95_us": 104.369,
+        "p99_us": 109.119,
+        "p999_us": 114.119
+      }
+    },
+    {
+      "impl": "A100_VLA1024",
+      "z": 32,
+      "k_pack": 1,
+      "iters": 8,
+      "msg_bit_errs": 0,
+      "syndrome_errs": 0,
+      "us_per_cb_p50": 392.021,
+      "info_mbps": 1.8,
+      "stats": {
+        "min_us": 391.271,
+        "p50_us": 392.021,
+        "mean_us": 394.0202,
+        "p95_us": 403.687,
+        "p99_us": 412.561,
+        "p999_us": 495.557
+      }
+    },
+    {
+      "impl": "A100_Native1024_1CB_DRAM",
+      "z": 32,
+      "k_pack": 1,
+      "iters": 8,
+      "msg_bit_errs": 0,
+      "syndrome_errs": 0,
+      "us_per_cb_p50": 309.109,
+      "info_mbps": 2.28,
+      "stats": {
+        "min_us": 308.567,
+        "p50_us": 309.109,
+        "mean_us": 310.3144,
+        "p95_us": 321.733,
+        "p99_us": 325.316,
+        "p999_us": 347.982
+      }
+    },
+    {
+      "impl": "A100_Native1024_1CB_TCM",
+      "z": 32,
+      "k_pack": 1,
+      "iters": 8,
+      "msg_bit_errs": 0,
+      "syndrome_errs": 0,
+      "us_per_cb_p50": 250.986,
+      "info_mbps": 2.8,
+      "stats": {
+        "min_us": 250.445,
+        "p50_us": 250.986,
+        "mean_us": 251.8033,
+        "p95_us": 262.527,
+        "p99_us": 265.194,
+        "p999_us": 272.944
+      }
+    },
+    {
+      "impl": "A100_Native1024_SubTile_Kpack4_TCM",
+      "z": 32,
+      "k_pack": 4,
+      "iters": 8,
+      "msg_bit_errs": 0,
+      "syndrome_errs": 0,
+      "us_per_cb_p50": 59.7783,
+      "info_mbps": 11.78,
+      "stats": {
+        "min_us": 238.404,
+        "p50_us": 239.113,
+        "mean_us": 240.0384,
+        "p95_us": 250.195,
+        "p99_us": 252.862,
+        "p999_us": 278.86
+      }
+    },
+    {
+      "impl": "Scalar_X100",
+      "z": 64,
+      "k_pack": 1,
+      "iters": 5,
+      "msg_bit_errs": 0,
+      "syndrome_errs": 0,
+      "us_per_cb_p50": 2415.12,
+      "info_mbps": 0.58,
+      "stats": {
+        "min_us": 2399.538,
+        "p50_us": 2415.12,
+        "mean_us": 2416.8637,
+        "p95_us": 2430.703,
+        "p99_us": 2441.536,
+        "p999_us": 2511.573
+      }
+    },
+    {
+      "impl": "Scalar_A100",
+      "z": 64,
+      "k_pack": 1,
+      "iters": 5,
+      "msg_bit_errs": 0,
+      "syndrome_errs": 0,
+      "us_per_cb_p50": 4545.922,
+      "info_mbps": 0.31,
+      "stats": {
+        "min_us": 4518.383,
+        "p50_us": 4545.922,
+        "mean_us": 4555.3839,
+        "p95_us": 4596.67,
+        "p99_us": 4662.75,
+        "p999_us": 4786.576
+      }
+    },
+    {
+      "impl": "X100_RVV256",
+      "z": 64,
+      "k_pack": 1,
+      "iters": 5,
+      "msg_bit_errs": 0,
+      "syndrome_errs": 0,
+      "us_per_cb_p50": 124.702,
+      "info_mbps": 11.29,
+      "stats": {
+        "min_us": 124.243,
+        "p50_us": 124.702,
+        "mean_us": 125.3968,
+        "p95_us": 128.868,
+        "p99_us": 141.534,
+        "p999_us": 145.825
+      }
+    },
+    {
+      "impl": "A100_VLA1024",
+      "z": 64,
+      "k_pack": 1,
+      "iters": 5,
+      "msg_bit_errs": 0,
+      "syndrome_errs": 0,
+      "us_per_cb_p50": 265.028,
+      "info_mbps": 5.31,
+      "stats": {
+        "min_us": 264.485,
+        "p50_us": 265.028,
+        "mean_us": 266.3563,
+        "p95_us": 277.236,
+        "p99_us": 292.776,
+        "p999_us": 302.65
+      }
+    },
+    {
+      "impl": "A100_Native1024_1CB_DRAM",
+      "z": 64,
+      "k_pack": 1,
+      "iters": 5,
+      "msg_bit_errs": 0,
+      "syndrome_errs": 0,
+      "us_per_cb_p50": 208.864,
+      "info_mbps": 6.74,
+      "stats": {
+        "min_us": 208.447,
+        "p50_us": 208.864,
+        "mean_us": 209.806,
+        "p95_us": 218.447,
+        "p99_us": 222.946,
+        "p999_us": 258.32
+      }
+    },
+    {
+      "impl": "A100_Native1024_1CB_TCM",
+      "z": 64,
+      "k_pack": 1,
+      "iters": 5,
+      "msg_bit_errs": 0,
+      "syndrome_errs": 0,
+      "us_per_cb_p50": 158.284,
+      "info_mbps": 8.9,
+      "stats": {
+        "min_us": 157.867,
+        "p50_us": 158.284,
+        "mean_us": 158.9038,
+        "p95_us": 158.992,
+        "p99_us": 175.158,
+        "p999_us": 179.449
+      }
+    },
+    {
+      "impl": "A100_Native1024_SubTile_Kpack2_TCM",
+      "z": 64,
+      "k_pack": 2,
+      "iters": 5,
+      "msg_bit_errs": 0,
+      "syndrome_errs": 0,
+      "us_per_cb_p50": 75.3295,
+      "info_mbps": 18.69,
+      "stats": {
+        "min_us": 150.201,
+        "p50_us": 150.659,
+        "mean_us": 151.2582,
+        "p95_us": 151.45,
+        "p99_us": 163.408,
+        "p999_us": 180.073
+      }
+    },
+    {
+      "impl": "Scalar_X100",
+      "z": 64,
+      "k_pack": 1,
+      "iters": 8,
+      "msg_bit_errs": 0,
+      "syndrome_errs": 0,
+      "us_per_cb_p50": 3844.253,
+      "info_mbps": 0.37,
+      "stats": {
+        "min_us": 3825.295,
+        "p50_us": 3844.253,
+        "mean_us": 3846.2446,
+        "p95_us": 3862.043,
+        "p99_us": 3869.334,
+        "p999_us": 4093.656
+      }
+    },
+    {
+      "impl": "Scalar_A100",
+      "z": 64,
+      "k_pack": 1,
+      "iters": 8,
+      "msg_bit_errs": 0,
+      "syndrome_errs": 0,
+      "us_per_cb_p50": 7262.361,
+      "info_mbps": 0.19,
+      "stats": {
+        "min_us": 7224.696,
+        "p50_us": 7262.361,
+        "mean_us": 7276.4222,
+        "p95_us": 7329.316,
+        "p99_us": 7386.312,
+        "p999_us": 7520.138
+      }
+    },
+    {
+      "impl": "X100_RVV256",
+      "z": 64,
+      "k_pack": 1,
+      "iters": 8,
+      "msg_bit_errs": 0,
+      "syndrome_errs": 0,
+      "us_per_cb_p50": 197.989,
+      "info_mbps": 7.11,
+      "stats": {
+        "min_us": 197.406,
+        "p50_us": 197.989,
+        "mean_us": 198.6435,
+        "p95_us": 202.405,
+        "p99_us": 212.572,
+        "p999_us": 221.322
+      }
+    },
+    {
+      "impl": "A100_VLA1024",
+      "z": 64,
+      "k_pack": 1,
+      "iters": 8,
+      "msg_bit_errs": 0,
+      "syndrome_errs": 0,
+      "us_per_cb_p50": 419.144,
+      "info_mbps": 3.36,
+      "stats": {
+        "min_us": 418.394,
+        "p50_us": 419.144,
+        "mean_us": 421.0632,
+        "p95_us": 432.685,
+        "p99_us": 448.851,
+        "p999_us": 467.767
+      }
+    },
+    {
+      "impl": "A100_Native1024_1CB_DRAM",
+      "z": 64,
+      "k_pack": 1,
+      "iters": 8,
+      "msg_bit_errs": 0,
+      "syndrome_errs": 0,
+      "us_per_cb_p50": 329.899,
+      "info_mbps": 4.27,
+      "stats": {
+        "min_us": 329.358,
+        "p50_us": 329.899,
+        "mean_us": 331.8213,
+        "p95_us": 341.981,
+        "p99_us": 354.398,
+        "p999_us": 415.603
+      }
+    },
+    {
+      "impl": "A100_Native1024_1CB_TCM",
+      "z": 64,
+      "k_pack": 1,
+      "iters": 8,
+      "msg_bit_errs": 0,
+      "syndrome_errs": 0,
+      "us_per_cb_p50": 249.195,
+      "info_mbps": 5.65,
+      "stats": {
+        "min_us": 248.486,
+        "p50_us": 249.195,
+        "mean_us": 250.4031,
+        "p95_us": 261.027,
+        "p99_us": 279.693,
+        "p999_us": 282.152
+      }
+    },
+    {
+      "impl": "A100_Native1024_SubTile_Kpack2_TCM",
+      "z": 64,
+      "k_pack": 2,
+      "iters": 8,
+      "msg_bit_errs": 0,
+      "syndrome_errs": 0,
+      "us_per_cb_p50": 118.098,
+      "info_mbps": 11.92,
+      "stats": {
+        "min_us": 235.446,
+        "p50_us": 236.196,
+        "mean_us": 237.8341,
+        "p95_us": 246.904,
+        "p99_us": 252.736,
+        "p999_us": 389.896
+      }
+    },
+    {
+      "impl": "Scalar_X100",
+      "z": 128,
+      "k_pack": 1,
+      "iters": 5,
+      "msg_bit_errs": 0,
+      "syndrome_errs": 0,
+      "us_per_cb_p50": 4671.791,
+      "info_mbps": 0.6,
+      "stats": {
+        "min_us": 4635.043,
+        "p50_us": 4671.791,
+        "mean_us": 4674.1183,
+        "p95_us": 4694.457,
+        "p99_us": 4705.956,
+        "p999_us": 4901.113
+      }
+    },
+    {
+      "impl": "Scalar_A100",
+      "z": 128,
+      "k_pack": 1,
+      "iters": 5,
+      "msg_bit_errs": 0,
+      "syndrome_errs": 0,
+      "us_per_cb_p50": 9019.725,
+      "info_mbps": 0.31,
+      "stats": {
+        "min_us": 8971.061,
+        "p50_us": 9019.725,
+        "mean_us": 9043.0219,
+        "p95_us": 9128.593,
+        "p99_us": 9220.881,
+        "p999_us": 9256.295
+      }
+    },
+    {
+      "impl": "X100_RVV256",
+      "z": 128,
+      "k_pack": 1,
+      "iters": 5,
+      "msg_bit_errs": 0,
+      "syndrome_errs": 0,
+      "us_per_cb_p50": 249.362,
+      "info_mbps": 11.29,
+      "stats": {
+        "min_us": 248.57,
+        "p50_us": 249.362,
+        "mean_us": 249.9814,
+        "p95_us": 254.07,
+        "p99_us": 263.944,
+        "p999_us": 270.194
+      }
+    },
+    {
+      "impl": "A100_VLA1024",
+      "z": 128,
+      "k_pack": 1,
+      "iters": 5,
+      "msg_bit_errs": 0,
+      "syndrome_errs": 0,
+      "us_per_cb_p50": 299.234,
+      "info_mbps": 9.41,
+      "stats": {
+        "min_us": 298.401,
+        "p50_us": 299.234,
+        "mean_us": 300.4112,
+        "p95_us": 310.567,
+        "p99_us": 318.608,
+        "p999_us": 334.024
+      }
+    },
+    {
+      "impl": "A100_Native1024_1CB_DRAM",
+      "z": 128,
+      "k_pack": 1,
+      "iters": 5,
+      "msg_bit_errs": 0,
+      "syndrome_errs": 0,
+      "us_per_cb_p50": 235.487,
+      "info_mbps": 11.96,
+      "stats": {
+        "min_us": 234.863,
+        "p50_us": 235.487,
+        "mean_us": 236.3948,
+        "p95_us": 246.736,
+        "p99_us": 248.362,
+        "p999_us": 273.694
+      }
+    },
+    {
+      "impl": "A100_Native1024_1CB_TCM",
+      "z": 128,
+      "k_pack": 1,
+      "iters": 5,
+      "msg_bit_errs": 0,
+      "syndrome_errs": 0,
+      "us_per_cb_p50": 149.742,
+      "info_mbps": 18.81,
+      "stats": {
+        "min_us": 149.284,
+        "p50_us": 149.742,
+        "mean_us": 150.2224,
+        "p95_us": 150.492,
+        "p99_us": 162.658,
+        "p999_us": 167.2
+      }
+    },
+    {
+      "impl": "Scalar_X100",
+      "z": 128,
+      "k_pack": 1,
+      "iters": 8,
+      "msg_bit_errs": 0,
+      "syndrome_errs": 0,
+      "us_per_cb_p50": 7446.018,
+      "info_mbps": 0.38,
+      "stats": {
+        "min_us": 7415.644,
+        "p50_us": 7446.018,
+        "mean_us": 7449.8347,
+        "p95_us": 7473.225,
+        "p99_us": 7515.056,
+        "p999_us": 7661.964
+      }
+    },
+    {
+      "impl": "Scalar_A100",
+      "z": 128,
+      "k_pack": 1,
+      "iters": 8,
+      "msg_bit_errs": 0,
+      "syndrome_errs": 0,
+      "us_per_cb_p50": 14406.644,
+      "info_mbps": 0.2,
+      "stats": {
+        "min_us": 14361.063,
+        "p50_us": 14406.644,
+        "mean_us": 14443.2341,
+        "p95_us": 14586.593,
+        "p99_us": 14649.214,
+        "p999_us": 14756.667
+      }
+    },
+    {
+      "impl": "X100_RVV256",
+      "z": 128,
+      "k_pack": 1,
+      "iters": 8,
+      "msg_bit_errs": 0,
+      "syndrome_errs": 0,
+      "us_per_cb_p50": 392.812,
+      "info_mbps": 7.17,
+      "stats": {
+        "min_us": 391.688,
+        "p50_us": 392.812,
+        "mean_us": 394.7905,
+        "p95_us": 399.021,
+        "p99_us": 411.769,
+        "p999_us": 591.052
+      }
+    },
+    {
+      "impl": "A100_VLA1024",
+      "z": 128,
+      "k_pack": 1,
+      "iters": 8,
+      "msg_bit_errs": 0,
+      "syndrome_errs": 0,
+      "us_per_cb_p50": 473.641,
+      "info_mbps": 5.95,
+      "stats": {
+        "min_us": 472.558,
+        "p50_us": 473.641,
+        "mean_us": 475.336,
+        "p95_us": 486.016,
+        "p99_us": 494.515,
+        "p999_us": 502.015
+      }
+    },
+    {
+      "impl": "A100_Native1024_1CB_DRAM",
+      "z": 128,
+      "k_pack": 1,
+      "iters": 8,
+      "msg_bit_errs": 0,
+      "syndrome_errs": 0,
+      "us_per_cb_p50": 372.563,
+      "info_mbps": 7.56,
+      "stats": {
+        "min_us": 371.813,
+        "p50_us": 372.563,
+        "mean_us": 374.1718,
+        "p95_us": 387.104,
+        "p99_us": 393.437,
+        "p999_us": 413.519
+      }
+    },
+    {
+      "impl": "A100_Native1024_1CB_TCM",
+      "z": 128,
+      "k_pack": 1,
+      "iters": 8,
+      "msg_bit_errs": 0,
+      "syndrome_errs": 0,
+      "us_per_cb_p50": 235.529,
+      "info_mbps": 11.96,
+      "stats": {
+        "min_us": 234.862,
+        "p50_us": 235.529,
+        "mean_us": 236.5202,
+        "p95_us": 247.445,
+        "p99_us": 251.695,
+        "p999_us": 276.611
+      }
+    },
+    {
+      "impl": "Scalar_X100",
+      "z": 224,
+      "k_pack": 1,
+      "iters": 5,
+      "msg_bit_errs": 0,
+      "syndrome_errs": 0,
+      "us_per_cb_p50": 8054.401,
+      "info_mbps": 0.61,
+      "stats": {
+        "min_us": 8024.986,
+        "p50_us": 8054.401,
+        "mean_us": 8059.8178,
+        "p95_us": 8090.649,
+        "p99_us": 8237.558,
+        "p999_us": 8237.558
+      }
+    },
+    {
+      "impl": "Scalar_A100",
+      "z": 224,
+      "k_pack": 1,
+      "iters": 5,
+      "msg_bit_errs": 0,
+      "syndrome_errs": 0,
+      "us_per_cb_p50": 15744.614,
+      "info_mbps": 0.31,
+      "stats": {
+        "min_us": 15688.701,
+        "p50_us": 15744.614,
+        "mean_us": 15776.2798,
+        "p95_us": 15916.605,
+        "p99_us": 15965.227,
+        "p999_us": 15965.227
+      }
+    },
+    {
+      "impl": "X100_RVV256",
+      "z": 224,
+      "k_pack": 1,
+      "iters": 5,
+      "msg_bit_errs": 0,
+      "syndrome_errs": 0,
+      "us_per_cb_p50": 441.101,
+      "info_mbps": 11.17,
+      "stats": {
+        "min_us": 439.226,
+        "p50_us": 441.101,
+        "mean_us": 441.9392,
+        "p95_us": 447.559,
+        "p99_us": 452.226,
+        "p999_us": 467.224
+      }
+    },
+    {
+      "impl": "A100_VLA1024",
+      "z": 224,
+      "k_pack": 1,
+      "iters": 5,
+      "msg_bit_errs": 0,
+      "syndrome_errs": 0,
+      "us_per_cb_p50": 561.47,
+      "info_mbps": 8.78,
+      "stats": {
+        "min_us": 560.387,
+        "p50_us": 561.47,
+        "mean_us": 564.4871,
+        "p95_us": 575.011,
+        "p99_us": 591.927,
+        "p999_us": 768.25
+      }
+    },
+    {
+      "impl": "A100_Native1024_1CB_DRAM",
+      "z": 224,
+      "k_pack": 1,
+      "iters": 5,
+      "msg_bit_errs": 0,
+      "syndrome_errs": 0,
+      "us_per_cb_p50": 437.685,
+      "info_mbps": 11.26,
+      "stats": {
+        "min_us": 437.018,
+        "p50_us": 437.685,
+        "mean_us": 439.8181,
+        "p95_us": 452.226,
+        "p99_us": 473.349,
+        "p999_us": 494.723
+      }
+    },
+    {
+      "impl": "A100_Native1024_1CB_TCM",
+      "z": 224,
+      "k_pack": 1,
+      "iters": 5,
+      "msg_bit_errs": 0,
+      "syndrome_errs": 0,
+      "us_per_cb_p50": 281.568,
+      "info_mbps": 17.5,
+      "stats": {
+        "min_us": 281.026,
+        "p50_us": 281.568,
+        "mean_us": 282.7794,
+        "p95_us": 294.276,
+        "p99_us": 302.859,
+        "p999_us": 324.941
+      }
+    },
+    {
+      "impl": "Scalar_X100",
+      "z": 224,
+      "k_pack": 1,
+      "iters": 8,
+      "msg_bit_errs": 0,
+      "syndrome_errs": 0,
+      "us_per_cb_p50": 12864.144,
+      "info_mbps": 0.38,
+      "stats": {
+        "min_us": 12814.771,
+        "p50_us": 12864.144,
+        "mean_us": 12867.033,
+        "p95_us": 12914.057,
+        "p99_us": 13007.927,
+        "p999_us": 13007.927
+      }
+    },
+    {
+      "impl": "Scalar_A100",
+      "z": 224,
+      "k_pack": 1,
+      "iters": 8,
+      "msg_bit_errs": 0,
+      "syndrome_errs": 0,
+      "us_per_cb_p50": 25187.899,
+      "info_mbps": 0.2,
+      "stats": {
+        "min_us": 25109.737,
+        "p50_us": 25187.899,
+        "mean_us": 25243.0215,
+        "p95_us": 25460.259,
+        "p99_us": 25510.257,
+        "p999_us": 25510.257
+      }
+    },
+    {
+      "impl": "X100_RVV256",
+      "z": 224,
+      "k_pack": 1,
+      "iters": 8,
+      "msg_bit_errs": 0,
+      "syndrome_errs": 0,
+      "us_per_cb_p50": 696.963,
+      "info_mbps": 7.07,
+      "stats": {
+        "min_us": 694.672,
+        "p50_us": 696.963,
+        "mean_us": 698.0777,
+        "p95_us": 705.795,
+        "p99_us": 713.129,
+        "p999_us": 717.211
+      }
+    },
+    {
+      "impl": "A100_VLA1024",
+      "z": 224,
+      "k_pack": 1,
+      "iters": 8,
+      "msg_bit_errs": 0,
+      "syndrome_errs": 0,
+      "us_per_cb_p50": 892.453,
+      "info_mbps": 5.52,
+      "stats": {
+        "min_us": 891.077,
+        "p50_us": 892.453,
+        "mean_us": 896.2042,
+        "p95_us": 909.076,
+        "p99_us": 931.783,
+        "p999_us": 933.283
+      }
+    },
+    {
+      "impl": "A100_Native1024_1CB_DRAM",
+      "z": 224,
+      "k_pack": 1,
+      "iters": 8,
+      "msg_bit_errs": 0,
+      "syndrome_errs": 0,
+      "us_per_cb_p50": 692.296,
+      "info_mbps": 7.12,
+      "stats": {
+        "min_us": 691.255,
+        "p50_us": 692.296,
+        "mean_us": 696.6603,
+        "p95_us": 718.545,
+        "p99_us": 739.002,
+        "p999_us": 826.497
+      }
+    },
+    {
+      "impl": "A100_Native1024_1CB_TCM",
+      "z": 224,
+      "k_pack": 1,
+      "iters": 8,
+      "msg_bit_errs": 0,
+      "syndrome_errs": 0,
+      "us_per_cb_p50": 442.81,
+      "info_mbps": 11.13,
+      "stats": {
+        "min_us": 441.851,
+        "p50_us": 442.81,
+        "mean_us": 444.7596,
+        "p95_us": 456.35,
+        "p99_us": 468.891,
+        "p999_us": 502.431
+      }
+    },
+    {
+      "impl": "Scalar_X100",
+      "z": 384,
+      "k_pack": 1,
+      "iters": 5,
+      "msg_bit_errs": 0,
+      "syndrome_errs": 0,
+      "us_per_cb_p50": 13604.187,
+      "info_mbps": 0.62,
+      "stats": {
+        "min_us": 13529.608,
+        "p50_us": 13604.187,
+        "mean_us": 13615.2595,
+        "p95_us": 13654.768,
+        "p99_us": 14050.371,
+        "p999_us": 14050.371
+      }
+    },
+    {
+      "impl": "Scalar_A100",
+      "z": 384,
+      "k_pack": 1,
+      "iters": 5,
+      "msg_bit_errs": 0,
+      "syndrome_errs": 0,
+      "us_per_cb_p50": 27266.913,
+      "info_mbps": 0.31,
+      "stats": {
+        "min_us": 27126.379,
+        "p50_us": 27266.913,
+        "mean_us": 27297.0828,
+        "p95_us": 27526.774,
+        "p99_us": 27594.895,
+        "p999_us": 27594.895
+      }
+    },
+    {
+      "impl": "X100_RVV256",
+      "z": 384,
+      "k_pack": 1,
+      "iters": 5,
+      "msg_bit_errs": 0,
+      "syndrome_errs": 0,
+      "us_per_cb_p50": 751.543,
+      "info_mbps": 11.24,
+      "stats": {
+        "min_us": 748.96,
+        "p50_us": 751.543,
+        "mean_us": 753.4619,
+        "p95_us": 762.917,
+        "p99_us": 776.416,
+        "p999_us": 827.206
+      }
+    },
+    {
+      "impl": "A100_VLA1024",
+      "z": 384,
+      "k_pack": 1,
+      "iters": 5,
+      "msg_bit_errs": 0,
+      "syndrome_errs": 0,
+      "us_per_cb_p50": 845.454,
+      "info_mbps": 9.99,
+      "stats": {
+        "min_us": 844.33,
+        "p50_us": 845.454,
+        "mean_us": 848.4514,
+        "p95_us": 858.829,
+        "p99_us": 878.453,
+        "p999_us": 886.786
+      }
+    },
+    {
+      "impl": "A100_Native1024_1CB_DRAM",
+      "z": 384,
+      "k_pack": 1,
+      "iters": 5,
+      "msg_bit_errs": 0,
+      "syndrome_errs": 0,
+      "us_per_cb_p50": 658.214,
+      "info_mbps": 12.83,
+      "stats": {
+        "min_us": 656.881,
+        "p50_us": 658.214,
+        "mean_us": 661.2589,
+        "p95_us": 673.214,
+        "p99_us": 692.921,
+        "p999_us": 732.002
+      }
+    },
+    {
+      "impl": "A100_Native1024_1CB_TCM",
+      "z": 384,
+      "k_pack": 1,
+      "iters": 5,
+      "msg_bit_errs": 0,
+      "syndrome_errs": 0,
+      "us_per_cb_p50": 405.353,
+      "info_mbps": 20.84,
+      "stats": {
+        "min_us": 404.312,
+        "p50_us": 405.353,
+        "mean_us": 407.1367,
+        "p95_us": 418.936,
+        "p99_us": 429.644,
+        "p999_us": 448.351
+      }
+    },
+    {
+      "impl": "Scalar_X100",
+      "z": 384,
+      "k_pack": 1,
+      "iters": 8,
+      "msg_bit_errs": 0,
+      "syndrome_errs": 0,
+      "us_per_cb_p50": 21715.294,
+      "info_mbps": 0.39,
+      "stats": {
+        "min_us": 21648.214,
+        "p50_us": 21715.294,
+        "mean_us": 21728.6821,
+        "p95_us": 21828.538,
+        "p99_us": 21917.533,
+        "p999_us": 21917.533
+      }
+    },
+    {
+      "impl": "Scalar_A100",
+      "z": 384,
+      "k_pack": 1,
+      "iters": 8,
+      "msg_bit_errs": 0,
+      "syndrome_errs": 0,
+      "us_per_cb_p50": 43615.328,
+      "info_mbps": 0.19,
+      "stats": {
+        "min_us": 43463.461,
+        "p50_us": 43615.328,
+        "mean_us": 43680.4183,
+        "p95_us": 43986.516,
+        "p99_us": 44135.425,
+        "p999_us": 44135.425
+      }
+    },
+    {
+      "impl": "X100_RVV256",
+      "z": 384,
+      "k_pack": 1,
+      "iters": 8,
+      "msg_bit_errs": 0,
+      "syndrome_errs": 0,
+      "us_per_cb_p50": 1192.394,
+      "info_mbps": 7.08,
+      "stats": {
+        "min_us": 1187.603,
+        "p50_us": 1192.394,
+        "mean_us": 1193.9026,
+        "p95_us": 1202.102,
+        "p99_us": 1211.852,
+        "p999_us": 1223.31
+      }
+    },
+    {
+      "impl": "A100_VLA1024",
+      "z": 384,
+      "k_pack": 1,
+      "iters": 8,
+      "msg_bit_errs": 0,
+      "syndrome_errs": 0,
+      "us_per_cb_p50": 1342.803,
+      "info_mbps": 6.29,
+      "stats": {
+        "min_us": 1340.928,
+        "p50_us": 1342.803,
+        "mean_us": 1348.2058,
+        "p95_us": 1368.093,
+        "p99_us": 1382.092,
+        "p999_us": 1399.967
+      }
+    },
+    {
+      "impl": "A100_Native1024_1CB_DRAM",
+      "z": 384,
+      "k_pack": 1,
+      "iters": 8,
+      "msg_bit_errs": 0,
+      "syndrome_errs": 0,
+      "us_per_cb_p50": 1040.111,
+      "info_mbps": 8.12,
+      "stats": {
+        "min_us": 1037.111,
+        "p50_us": 1040.111,
+        "mean_us": 1044.4025,
+        "p95_us": 1064.068,
+        "p99_us": 1083.442,
+        "p999_us": 1084.733
+      }
+    },
+    {
+      "impl": "A100_Native1024_1CB_TCM",
+      "z": 384,
+      "k_pack": 1,
+      "iters": 8,
+      "msg_bit_errs": 0,
+      "syndrome_errs": 0,
+      "us_per_cb_p50": 637.882,
+      "info_mbps": 13.24,
+      "stats": {
+        "min_us": 636.05,
+        "p50_us": 637.882,
+        "mean_us": 640.6794,
+        "p95_us": 652.59,
+        "p99_us": 677.881,
+        "p999_us": 695.546
+      }
+    }
+  ],
+  "ldpc_4worker_tcm_pool": [
+    {
+      "mode": "4W_TCM_1CB",
+      "z": 32,
+      "C": 8,
+      "k_pack": 1,
+      "iters": 5,
+      "workers": "8,10,12,14",
+      "us_per_cb_eff": 43.331,
+      "agg_info_mbps": 16.25,
+      "stats": {
+        "min_us": 343.732,
+        "p50_us": 346.648,
+        "mean_us": 348.3546,
+        "p95_us": 363.314,
+        "p99_us": 367.605,
+        "p999_us": 397.895
+      }
+    },
+    {
+      "mode": "4W_TCM_1CB",
+      "z": 32,
+      "C": 8,
+      "k_pack": 1,
+      "iters": 8,
+      "workers": "8,10,12,14",
+      "us_per_cb_eff": 68.1995,
+      "agg_info_mbps": 10.32,
+      "stats": {
+        "min_us": 541.512,
+        "p50_us": 545.596,
+        "mean_us": 548.2531,
+        "p95_us": 563.344,
+        "p99_us": 586.969,
+        "p999_us": 599.301
+      }
+    },
+    {
+      "mode": "4W_TCM_SubTile_Kpack4",
+      "z": 32,
+      "C": 8,
+      "k_pack": 4,
+      "iters": 5,
+      "workers": "8,10,12,14",
+      "us_per_cb_eff": 20.7541,
+      "agg_info_mbps": 33.92,
+      "stats": {
+        "min_us": 161.742,
+        "p50_us": 166.033,
+        "mean_us": 166.6929,
+        "p95_us": 172.282,
+        "p99_us": 182.491,
+        "p999_us": 182.99
+      }
+    },
+    {
+      "mode": "4W_TCM_SubTile_Kpack4",
+      "z": 32,
+      "C": 8,
+      "k_pack": 4,
+      "iters": 8,
+      "workers": "8,10,12,14",
+      "us_per_cb_eff": 32.4722,
+      "agg_info_mbps": 21.68,
+      "stats": {
+        "min_us": 252.82,
+        "p50_us": 259.778,
+        "mean_us": 261.321,
+        "p95_us": 273.943,
+        "p99_us": 281.984,
+        "p999_us": 370.939
+      }
+    },
+    {
+      "mode": "4W_TCM_1CB",
+      "z": 32,
+      "C": 16,
+      "k_pack": 1,
+      "iters": 5,
+      "workers": "8,10,12,14",
+      "us_per_cb_eff": 43.3441,
+      "agg_info_mbps": 16.24,
+      "stats": {
+        "min_us": 688.713,
+        "p50_us": 693.505,
+        "mean_us": 695.844,
+        "p95_us": 709.837,
+        "p99_us": 720.586,
+        "p999_us": 729.753
+      }
+    },
+    {
+      "mode": "4W_TCM_1CB",
+      "z": 32,
+      "C": 16,
+      "k_pack": 1,
+      "iters": 8,
+      "workers": "8,10,12,14",
+      "us_per_cb_eff": 68.1942,
+      "agg_info_mbps": 10.32,
+      "stats": {
+        "min_us": 1083.15,
+        "p50_us": 1091.108,
+        "mean_us": 1095.9633,
+        "p95_us": 1109.898,
+        "p99_us": 1131.814,
+        "p999_us": 1288.181
+      }
+    },
+    {
+      "mode": "4W_TCM_SubTile_Kpack4",
+      "z": 32,
+      "C": 16,
+      "k_pack": 4,
+      "iters": 5,
+      "workers": "8,10,12,14",
+      "us_per_cb_eff": 10.4786,
+      "agg_info_mbps": 67.18,
+      "stats": {
+        "min_us": 164.575,
+        "p50_us": 167.657,
+        "mean_us": 168.5497,
+        "p95_us": 173.074,
+        "p99_us": 185.157,
+        "p999_us": 215.28
+      }
+    },
+    {
+      "mode": "4W_TCM_SubTile_Kpack4",
+      "z": 32,
+      "C": 16,
+      "k_pack": 4,
+      "iters": 8,
+      "workers": "8,10,12,14",
+      "us_per_cb_eff": 16.3481,
+      "agg_info_mbps": 43.06,
+      "stats": {
+        "min_us": 259.153,
+        "p50_us": 261.569,
+        "mean_us": 262.6234,
+        "p95_us": 275.151,
+        "p99_us": 277.444,
+        "p999_us": 281.527
+      }
+    },
+    {
+      "mode": "4W_TCM_1CB",
+      "z": 64,
+      "C": 8,
+      "k_pack": 1,
+      "iters": 5,
+      "workers": "8,10,12,14",
+      "us_per_cb_eff": 43.0602,
+      "agg_info_mbps": 32.7,
+      "stats": {
+        "min_us": 340.649,
+        "p50_us": 344.482,
+        "mean_us": 345.9031,
+        "p95_us": 359.314,
+        "p99_us": 362.064,
+        "p999_us": 391.354
+      }
+    },
+    {
+      "mode": "4W_TCM_1CB",
+      "z": 64,
+      "C": 8,
+      "k_pack": 1,
+      "iters": 8,
+      "workers": "8,10,12,14",
+      "us_per_cb_eff": 67.7256,
+      "agg_info_mbps": 20.79,
+      "stats": {
+        "min_us": 537.096,
+        "p50_us": 541.805,
+        "mean_us": 544.0904,
+        "p95_us": 559.22,
+        "p99_us": 571.677,
+        "p999_us": 585.093
+      }
+    },
+    {
+      "mode": "4W_TCM_SubTile_Kpack2",
+      "z": 64,
+      "C": 8,
+      "k_pack": 2,
+      "iters": 5,
+      "workers": "8,10,12,14",
+      "us_per_cb_eff": 20.7124,
+      "agg_info_mbps": 67.98,
+      "stats": {
+        "min_us": 163.45,
+        "p50_us": 165.699,
+        "mean_us": 166.9361,
+        "p95_us": 170.074,
+        "p99_us": 201.489,
+        "p999_us": 212.322
+      }
+    },
+    {
+      "mode": "4W_TCM_SubTile_Kpack2",
+      "z": 64,
+      "C": 8,
+      "k_pack": 2,
+      "iters": 8,
+      "workers": "8,10,12,14",
+      "us_per_cb_eff": 32.5347,
+      "agg_info_mbps": 43.28,
+      "stats": {
+        "min_us": 257.153,
+        "p50_us": 260.278,
+        "mean_us": 261.4991,
+        "p95_us": 274.193,
+        "p99_us": 292.193,
+        "p999_us": 301.4
+      }
+    },
+    {
+      "mode": "4W_TCM_1CB",
+      "z": 64,
+      "C": 16,
+      "k_pack": 1,
+      "iters": 5,
+      "workers": "8,10,12,14",
+      "us_per_cb_eff": 43.0107,
+      "agg_info_mbps": 32.74,
+      "stats": {
+        "min_us": 683.463,
+        "p50_us": 688.171,
+        "mean_us": 691.8075,
+        "p95_us": 706.837,
+        "p99_us": 725.711,
+        "p999_us": 854.996
+      }
+    },
+    {
+      "mode": "4W_TCM_1CB",
+      "z": 64,
+      "C": 16,
+      "k_pack": 1,
+      "iters": 8,
+      "workers": "8,10,12,14",
+      "us_per_cb_eff": 67.7048,
+      "agg_info_mbps": 20.8,
+      "stats": {
+        "min_us": 1075.234,
+        "p50_us": 1083.276,
+        "mean_us": 1087.0634,
+        "p95_us": 1102.149,
+        "p99_us": 1114.398,
+        "p999_us": 1130.065
+      }
+    },
+    {
+      "mode": "4W_TCM_SubTile_Kpack2",
+      "z": 64,
+      "C": 16,
+      "k_pack": 2,
+      "iters": 5,
+      "workers": "8,10,12,14",
+      "us_per_cb_eff": 20.6109,
+      "agg_info_mbps": 68.31,
+      "stats": {
+        "min_us": 327.399,
+        "p50_us": 329.774,
+        "mean_us": 331.3985,
+        "p95_us": 346.44,
+        "p99_us": 350.065,
+        "p999_us": 374.105
+      }
+    },
+    {
+      "mode": "4W_TCM_SubTile_Kpack2",
+      "z": 64,
+      "C": 16,
+      "k_pack": 2,
+      "iters": 8,
+      "workers": "8,10,12,14",
+      "us_per_cb_eff": 32.4253,
+      "agg_info_mbps": 43.42,
+      "stats": {
+        "min_us": 515.472,
+        "p50_us": 518.805,
+        "mean_us": 521.0256,
+        "p95_us": 535.305,
+        "p99_us": 546.138,
+        "p999_us": 547.887
+      }
+    },
+    {
+      "mode": "4W_TCM_1CB",
+      "z": 128,
+      "C": 4,
+      "k_pack": 1,
+      "iters": 5,
+      "workers": "8,10,12,14",
+      "us_per_cb_eff": 41.0082,
+      "agg_info_mbps": 68.67,
+      "stats": {
+        "min_us": 162.033,
+        "p50_us": 164.033,
+        "mean_us": 164.8235,
+        "p95_us": 167.616,
+        "p99_us": 179.907,
+        "p999_us": 196.739
+      }
+    },
+    {
+      "mode": "4W_TCM_1CB",
+      "z": 128,
+      "C": 4,
+      "k_pack": 1,
+      "iters": 8,
+      "workers": "8,10,12,14",
+      "us_per_cb_eff": 64.455,
+      "agg_info_mbps": 43.69,
+      "stats": {
+        "min_us": 254.778,
+        "p50_us": 257.82,
+        "mean_us": 259.134,
+        "p95_us": 272.777,
+        "p99_us": 293.776,
+        "p999_us": 300.151
+      }
+    },
+    {
+      "mode": "4W_TCM_1CB",
+      "z": 128,
+      "C": 8,
+      "k_pack": 1,
+      "iters": 5,
+      "workers": "8,10,12,14",
+      "us_per_cb_eff": 40.8729,
+      "agg_info_mbps": 68.9,
+      "stats": {
+        "min_us": 323.232,
+        "p50_us": 326.983,
+        "mean_us": 328.5627,
+        "p95_us": 343.065,
+        "p99_us": 353.69,
+        "p999_us": 357.731
+      }
+    },
+    {
+      "mode": "4W_TCM_1CB",
+      "z": 128,
+      "C": 8,
+      "k_pack": 1,
+      "iters": 8,
+      "workers": "8,10,12,14",
+      "us_per_cb_eff": 64.257,
+      "agg_info_mbps": 43.82,
+      "stats": {
+        "min_us": 510.556,
+        "p50_us": 514.056,
+        "mean_us": 516.704,
+        "p95_us": 531.555,
+        "p99_us": 559.095,
+        "p999_us": 564.678
+      }
+    },
+    {
+      "mode": "4W_TCM_1CB_20MHz",
+      "z": 224,
+      "C": 2,
+      "k_pack": 1,
+      "iters": 5,
+      "workers": "8,10,12,14",
+      "us_per_cb_eff": 147.1585,
+      "agg_info_mbps": 33.49,
+      "stats": {
+        "min_us": 289.485,
+        "p50_us": 294.317,
+        "mean_us": 295.4448,
+        "p95_us": 313.025,
+        "p99_us": 316.317,
+        "p999_us": 319.525
+      }
+    },
+    {
+      "mode": "4W_TCM_1CB_20MHz",
+      "z": 224,
+      "C": 2,
+      "k_pack": 1,
+      "iters": 8,
+      "workers": "8,10,12,14",
+      "us_per_cb_eff": 231.9045,
+      "agg_info_mbps": 21.25,
+      "stats": {
+        "min_us": 456.392,
+        "p50_us": 463.809,
+        "mean_us": 466.3356,
+        "p95_us": 484.016,
+        "p99_us": 497.973,
+        "p999_us": 540.388
+      }
+    },
+    {
+      "mode": "4W_TCM_1CB_40MHz",
+      "z": 384,
+      "C": 4,
+      "k_pack": 1,
+      "iters": 5,
+      "workers": "8,10,12,14",
+      "us_per_cb_eff": 105.8797,
+      "agg_info_mbps": 79.79,
+      "stats": {
+        "min_us": 421.352,
+        "p50_us": 423.519,
+        "mean_us": 425.3505,
+        "p95_us": 440.434,
+        "p99_us": 442.101,
+        "p999_us": 443.601
+      }
+    },
+    {
+      "mode": "4W_TCM_1CB_40MHz",
+      "z": 384,
+      "C": 4,
+      "k_pack": 1,
+      "iters": 8,
+      "workers": "8,10,12,14",
+      "us_per_cb_eff": 166.5222,
+      "agg_info_mbps": 50.73,
+      "stats": {
+        "min_us": 662.006,
+        "p50_us": 666.089,
+        "mean_us": 669.2945,
+        "p95_us": 685.421,
+        "p99_us": 697.463,
+        "p999_us": 707.337
+      }
+    },
+    {
+      "mode": "4W_TCM_1CB_100MHz",
+      "z": 384,
+      "C": 11,
+      "k_pack": 1,
+      "iters": 5,
+      "workers": "8,10,12,14",
+      "us_per_cb_eff": 114.9597,
+      "agg_info_mbps": 73.49,
+      "stats": {
+        "min_us": 1258.266,
+        "p50_us": 1264.557,
+        "mean_us": 1269.681,
+        "p95_us": 1285.056,
+        "p99_us": 1288.264,
+        "p999_us": 1299.305
+      }
+    },
+    {
+      "mode": "4W_TCM_1CB_100MHz",
+      "z": 384,
+      "C": 11,
+      "k_pack": 1,
+      "iters": 8,
+      "workers": "8,10,12,14",
+      "us_per_cb_eff": 181.3274,
+      "agg_info_mbps": 46.59,
+      "stats": {
+        "min_us": 1982.352,
+        "p50_us": 1994.601,
+        "mean_us": 1998.478,
+        "p95_us": 2011.226,
+        "p99_us": 2013.35,
+        "p999_us": 2024.225
+      }
+    }
+  ],
+  "e2e_slot_pipeline": [
+    {
+      "arch": "Stock_X100_1C",
+      "bw_mhz": 20,
+      "n_prb": 50,
+      "qm": 2,
+      "z": 224,
+      "C": 2,
+      "iters": 5,
+      "all_crc24a_pass": true,
+      "fft_p50_us": 165.49,
+      "fe_p50_us": 20.17,
+      "fec_p50_us": 903.62,
+      "meets_500us_slot": false,
+      "total_slot": {
+        "min_us": 1086.358,
+        "p50_us": 1089.399,
+        "mean_us": 1091.8377,
+        "p95_us": 1104.232,
+        "p99_us": 1112.982,
+        "p999_us": 1125.523
+      }
+    },
+    {
+      "arch": "Stock_X100_4W",
+      "bw_mhz": 20,
+      "n_prb": 50,
+      "qm": 2,
+      "z": 224,
+      "C": 2,
+      "iters": 5,
+      "all_crc24a_pass": true,
+      "fft_p50_us": 165.24,
+      "fe_p50_us": 20.21,
+      "fec_p50_us": 462.1,
+      "meets_500us_slot": false,
+      "total_slot": {
+        "min_us": 644.632,
+        "p50_us": 647.59,
+        "mean_us": 649.3448,
+        "p95_us": 653.798,
+        "p99_us": 682.463,
+        "p999_us": 718.879
+      }
+    },
+    {
+      "arch": "All_A100_Native_TCM",
+      "bw_mhz": 20,
+      "n_prb": 50,
+      "qm": 2,
+      "z": 224,
+      "C": 2,
+      "iters": 5,
+      "all_crc24a_pass": true,
+      "fft_p50_us": 100.87,
+      "fe_p50_us": 13.33,
+      "fec_p50_us": 299.44,
+      "meets_500us_slot": true,
+      "total_slot": {
+        "min_us": 410.395,
+        "p50_us": 413.562,
+        "mean_us": 416.3116,
+        "p95_us": 432.643,
+        "p99_us": 443.435,
+        "p999_us": 469.684
+      }
+    },
+    {
+      "arch": "Het_X100_HighPHY_A100_TCM_FEC_Serial",
+      "bw_mhz": 20,
+      "n_prb": 50,
+      "qm": 2,
+      "z": 224,
+      "C": 2,
+      "iters": 5,
+      "all_crc24a_pass": true,
+      "highphy_x100_p50_us": 185.28,
+      "fec_a100_tcm_p50_us": 300.82,
+      "meets_500us_slot": true,
+      "total_slot": {
+        "min_us": 481.307,
+        "p50_us": 486.224,
+        "mean_us": 488.6298,
+        "p95_us": 504.223,
+        "p99_us": 522.138,
+        "p999_us": 540.346
+      }
+    },
+    {
+      "arch": "Het_X100_HighPHY_A100_TCM_FEC_Pipelined",
+      "bw_mhz": 20,
+      "n_prb": 50,
+      "qm": 2,
+      "z": 224,
+      "C": 2,
+      "iters": 5,
+      "all_crc24a_pass": true,
+      "highphy_x100_p50_us": 185.28,
+      "fec_a100_tcm_p50_us": 300.82,
+      "meets_500us_slot": true,
+      "total_slot": {
+        "min_us": 295.359,
+        "p50_us": 299.9,
+        "mean_us": 300.8591,
+        "p95_us": 316.608,
+        "p99_us": 318.775,
+        "p999_us": 320.857
+      }
+    },
+    {
+      "arch": "Het_X100_5C_HighPHY_A100_TCM_FEC_Serial",
+      "bw_mhz": 20,
+      "n_prb": 50,
+      "qm": 2,
+      "z": 224,
+      "C": 2,
+      "iters": 5,
+      "all_crc24a_pass": true,
+      "highphy_x100_p50_us": 48.75,
+      "fec_a100_tcm_p50_us": 300.28,
+      "meets_500us_slot": true,
+      "total_slot": {
+        "min_us": 344.148,
+        "p50_us": 349.107,
+        "mean_us": 350.5653,
+        "p95_us": 365.647,
+        "p99_us": 368.397,
+        "p999_us": 370.23
+      }
+    },
+    {
+      "arch": "Het_X100_5C_HighPHY_A100_TCM_FEC_Pipelined",
+      "bw_mhz": 20,
+      "n_prb": 50,
+      "qm": 2,
+      "z": 224,
+      "C": 2,
+      "iters": 5,
+      "all_crc24a_pass": true,
+      "highphy_x100_p50_us": 48.75,
+      "fec_a100_tcm_p50_us": 300.28,
+      "meets_500us_slot": true,
+      "total_slot": {
+        "min_us": 295.568,
+        "p50_us": 300.025,
+        "mean_us": 301.1301,
+        "p95_us": 315.775,
+        "p99_us": 318.775,
+        "p999_us": 320.649
+      }
+    },
+    {
+      "arch": "Stock_X100_1C",
+      "bw_mhz": 20,
+      "n_prb": 50,
+      "qm": 2,
+      "z": 224,
+      "C": 2,
+      "iters": 8,
+      "all_crc24a_pass": true,
+      "fft_p50_us": 165.7,
+      "fe_p50_us": 20.29,
+      "fec_p50_us": 1426.59,
+      "meets_500us_slot": false,
+      "total_slot": {
+        "min_us": 1606.539,
+        "p50_us": 1613.122,
+        "mean_us": 1614.2826,
+        "p95_us": 1625.496,
+        "p99_us": 1637.329,
+        "p999_us": 1641.329
+      }
+    },
+    {
+      "arch": "Stock_X100_4W",
+      "bw_mhz": 20,
+      "n_prb": 50,
+      "qm": 2,
+      "z": 224,
+      "C": 2,
+      "iters": 8,
+      "all_crc24a_pass": true,
+      "fft_p50_us": 165.2,
+      "fe_p50_us": 20.21,
+      "fec_p50_us": 724.21,
+      "meets_500us_slot": false,
+      "total_slot": {
+        "min_us": 905.118,
+        "p50_us": 909.826,
+        "mean_us": 918.0024,
+        "p95_us": 973.114,
+        "p99_us": 1006.238,
+        "p999_us": 1038.611
+      }
+    },
+    {
+      "arch": "All_A100_Native_TCM",
+      "bw_mhz": 20,
+      "n_prb": 50,
+      "qm": 2,
+      "z": 224,
+      "C": 2,
+      "iters": 8,
+      "all_crc24a_pass": true,
+      "fft_p50_us": 100.91,
+      "fe_p50_us": 13.33,
+      "fec_p50_us": 469.56,
+      "meets_500us_slot": false,
+      "total_slot": {
+        "min_us": 577.594,
+        "p50_us": 583.843,
+        "mean_us": 586.8137,
+        "p95_us": 605.467,
+        "p99_us": 608.093,
+        "p999_us": 631.674
+      }
+    },
+    {
+      "arch": "Het_X100_HighPHY_A100_TCM_FEC_Serial",
+      "bw_mhz": 20,
+      "n_prb": 50,
+      "qm": 2,
+      "z": 224,
+      "C": 2,
+      "iters": 8,
+      "all_crc24a_pass": true,
+      "highphy_x100_p50_us": 185.28,
+      "fec_a100_tcm_p50_us": 470.68,
+      "meets_500us_slot": false,
+      "total_slot": {
+        "min_us": 648.882,
+        "p50_us": 656.007,
+        "mean_us": 658.4982,
+        "p95_us": 673.672,
+        "p99_us": 676.381,
+        "p999_us": 690.88
+      }
+    },
+    {
+      "arch": "Het_X100_HighPHY_A100_TCM_FEC_Pipelined",
+      "bw_mhz": 20,
+      "n_prb": 50,
+      "qm": 2,
+      "z": 224,
+      "C": 2,
+      "iters": 8,
+      "all_crc24a_pass": true,
+      "highphy_x100_p50_us": 185.28,
+      "fec_a100_tcm_p50_us": 470.68,
+      "meets_500us_slot": true,
+      "total_slot": {
+        "min_us": 463.392,
+        "p50_us": 469.475,
+        "mean_us": 471.2416,
+        "p95_us": 486.766,
+        "p99_us": 506.806,
+        "p999_us": 517.764
+      }
+    },
+    {
+      "arch": "Het_X100_5C_HighPHY_A100_TCM_FEC_Serial",
+      "bw_mhz": 20,
+      "n_prb": 50,
+      "qm": 2,
+      "z": 224,
+      "C": 2,
+      "iters": 8,
+      "all_crc24a_pass": true,
+      "highphy_x100_p50_us": 49.0,
+      "fec_a100_tcm_p50_us": 470.1,
+      "meets_500us_slot": false,
+      "total_slot": {
+        "min_us": 511.306,
+        "p50_us": 519.305,
+        "mean_us": 521.5716,
+        "p95_us": 537.804,
+        "p99_us": 540.971,
+        "p999_us": 557.637
+      }
+    },
+    {
+      "arch": "Het_X100_5C_HighPHY_A100_TCM_FEC_Pipelined",
+      "bw_mhz": 20,
+      "n_prb": 50,
+      "qm": 2,
+      "z": 224,
+      "C": 2,
+      "iters": 8,
+      "all_crc24a_pass": true,
+      "highphy_x100_p50_us": 49.0,
+      "fec_a100_tcm_p50_us": 470.1,
+      "meets_500us_slot": true,
+      "total_slot": {
+        "min_us": 463.684,
+        "p50_us": 470.558,
+        "mean_us": 472.6582,
+        "p95_us": 490.182,
+        "p99_us": 492.182,
+        "p999_us": 496.056
+      }
+    },
+    {
+      "arch": "Stock_X100_1C",
+      "bw_mhz": 40,
+      "n_prb": 106,
+      "qm": 4,
+      "z": 384,
+      "C": 4,
+      "iters": 5,
+      "all_crc24a_pass": true,
+      "fft_p50_us": 362.15,
+      "fe_p50_us": 58.12,
+      "fec_p50_us": 3085.08,
+      "meets_500us_slot": false,
+      "total_slot": {
+        "min_us": 3497.354,
+        "p50_us": 3506.27,
+        "mean_us": 3509.3385,
+        "p95_us": 3520.561,
+        "p99_us": 3530.269,
+        "p999_us": 3721.926
+      }
+    },
+    {
+      "arch": "Stock_X100_4W",
+      "bw_mhz": 40,
+      "n_prb": 106,
+      "qm": 4,
+      "z": 384,
+      "C": 4,
+      "iters": 5,
+      "all_crc24a_pass": true,
+      "fft_p50_us": 361.94,
+      "fe_p50_us": 58.16,
+      "fec_p50_us": 810.5,
+      "meets_500us_slot": false,
+      "total_slot": {
+        "min_us": 1218.726,
+        "p50_us": 1231.059,
+        "mean_us": 1260.8069,
+        "p95_us": 1365.51,
+        "p99_us": 1494.545,
+        "p999_us": 1968.019
+      }
+    },
+    {
+      "arch": "All_A100_Native_TCM",
+      "bw_mhz": 40,
+      "n_prb": 106,
+      "qm": 4,
+      "z": 384,
+      "C": 4,
+      "iters": 5,
+      "all_crc24a_pass": true,
+      "fft_p50_us": 214.95,
+      "fe_p50_us": 33.5,
+      "fec_p50_us": 431.06,
+      "meets_500us_slot": false,
+      "total_slot": {
+        "min_us": 676.63,
+        "p50_us": 679.547,
+        "mean_us": 682.9453,
+        "p95_us": 698.713,
+        "p99_us": 715.045,
+        "p999_us": 742.043
+      }
+    },
+    {
+      "arch": "Het_X100_HighPHY_A100_TCM_FEC_Serial",
+      "bw_mhz": 40,
+      "n_prb": 106,
+      "qm": 4,
+      "z": 384,
+      "C": 4,
+      "iters": 5,
+      "all_crc24a_pass": true,
+      "highphy_x100_p50_us": 423.27,
+      "fec_a100_tcm_p50_us": 431.52,
+      "meets_500us_slot": false,
+      "total_slot": {
+        "min_us": 851.83,
+        "p50_us": 854.746,
+        "mean_us": 858.2898,
+        "p95_us": 871.037,
+        "p99_us": 897.577,
+        "p999_us": 908.284
+      }
+    },
+    {
+      "arch": "Het_X100_HighPHY_A100_TCM_FEC_Pipelined",
+      "bw_mhz": 40,
+      "n_prb": 106,
+      "qm": 4,
+      "z": 384,
+      "C": 4,
+      "iters": 5,
+      "all_crc24a_pass": true,
+      "highphy_x100_p50_us": 423.27,
+      "fec_a100_tcm_p50_us": 431.52,
+      "meets_500us_slot": true,
+      "total_slot": {
+        "min_us": 426.102,
+        "p50_us": 428.977,
+        "mean_us": 431.116,
+        "p95_us": 446.976,
+        "p99_us": 462.433,
+        "p999_us": 467.392
+      }
+    },
+    {
+      "arch": "Het_X100_5C_HighPHY_A100_TCM_FEC_Serial",
+      "bw_mhz": 40,
+      "n_prb": 106,
+      "qm": 4,
+      "z": 384,
+      "C": 4,
+      "iters": 5,
+      "all_crc24a_pass": true,
+      "highphy_x100_p50_us": 110.29,
+      "fec_a100_tcm_p50_us": 429.23,
+      "meets_500us_slot": false,
+      "total_slot": {
+        "min_us": 534.429,
+        "p50_us": 539.471,
+        "mean_us": 542.7971,
+        "p95_us": 559.095,
+        "p99_us": 573.177,
+        "p999_us": 644.382
+      }
+    },
+    {
+      "arch": "Het_X100_5C_HighPHY_A100_TCM_FEC_Pipelined",
+      "bw_mhz": 40,
+      "n_prb": 106,
+      "qm": 4,
+      "z": 384,
+      "C": 4,
+      "iters": 5,
+      "all_crc24a_pass": true,
+      "highphy_x100_p50_us": 110.29,
+      "fec_a100_tcm_p50_us": 429.23,
+      "meets_500us_slot": true,
+      "total_slot": {
+        "min_us": 426.477,
+        "p50_us": 428.685,
+        "mean_us": 430.6659,
+        "p95_us": 446.976,
+        "p99_us": 449.017,
+        "p999_us": 469.183
+      }
+    },
+    {
+      "arch": "Stock_X100_1C",
+      "bw_mhz": 40,
+      "n_prb": 106,
+      "qm": 4,
+      "z": 384,
+      "C": 4,
+      "iters": 8,
+      "all_crc24a_pass": true,
+      "fft_p50_us": 362.23,
+      "fe_p50_us": 58.21,
+      "fec_p50_us": 4851.45,
+      "meets_500us_slot": false,
+      "total_slot": {
+        "min_us": 5254.593,
+        "p50_us": 5274.092,
+        "mean_us": 5276.4183,
+        "p95_us": 5302.591,
+        "p99_us": 5326.506,
+        "p999_us": 5339.38
+      }
+    },
+    {
+      "arch": "Stock_X100_4W",
+      "bw_mhz": 40,
+      "n_prb": 106,
+      "qm": 4,
+      "z": 384,
+      "C": 4,
+      "iters": 8,
+      "all_crc24a_pass": true,
+      "fft_p50_us": 361.9,
+      "fe_p50_us": 58.16,
+      "fec_p50_us": 1251.98,
+      "meets_500us_slot": false,
+      "total_slot": {
+        "min_us": 1666.119,
+        "p50_us": 1673.701,
+        "mean_us": 1686.5049,
+        "p95_us": 1786.612,
+        "p99_us": 1839.318,
+        "p999_us": 1867.9
+      }
+    },
+    {
+      "arch": "All_A100_Native_TCM",
+      "bw_mhz": 40,
+      "n_prb": 106,
+      "qm": 4,
+      "z": 384,
+      "C": 4,
+      "iters": 8,
+      "all_crc24a_pass": true,
+      "fft_p50_us": 214.95,
+      "fe_p50_us": 33.5,
+      "fec_p50_us": 674.05,
+      "meets_500us_slot": false,
+      "total_slot": {
+        "min_us": 919.742,
+        "p50_us": 922.784,
+        "mean_us": 927.215,
+        "p95_us": 942.991,
+        "p99_us": 963.49,
+        "p999_us": 976.823
+      }
+    },
+    {
+      "arch": "Het_X100_HighPHY_A100_TCM_FEC_Serial",
+      "bw_mhz": 40,
+      "n_prb": 106,
+      "qm": 4,
+      "z": 384,
+      "C": 4,
+      "iters": 8,
+      "all_crc24a_pass": true,
+      "highphy_x100_p50_us": 422.43,
+      "fec_a100_tcm_p50_us": 674.01,
+      "meets_500us_slot": false,
+      "total_slot": {
+        "min_us": 1093.108,
+        "p50_us": 1096.483,
+        "mean_us": 1100.9375,
+        "p95_us": 1114.815,
+        "p99_us": 1124.106,
+        "p999_us": 1183.603
+      }
+    },
+    {
+      "arch": "Het_X100_HighPHY_A100_TCM_FEC_Pipelined",
+      "bw_mhz": 40,
+      "n_prb": 106,
+      "qm": 4,
+      "z": 384,
+      "C": 4,
+      "iters": 8,
+      "all_crc24a_pass": true,
+      "highphy_x100_p50_us": 422.43,
+      "fec_a100_tcm_p50_us": 674.01,
+      "meets_500us_slot": false,
+      "total_slot": {
+        "min_us": 667.839,
+        "p50_us": 671.214,
+        "mean_us": 674.2484,
+        "p95_us": 689.504,
+        "p99_us": 705.337,
+        "p999_us": 714.253
+      }
+    },
+    {
+      "arch": "Het_X100_5C_HighPHY_A100_TCM_FEC_Serial",
+      "bw_mhz": 40,
+      "n_prb": 106,
+      "qm": 4,
+      "z": 384,
+      "C": 4,
+      "iters": 8,
+      "all_crc24a_pass": true,
+      "highphy_x100_p50_us": 108.99,
+      "fec_a100_tcm_p50_us": 671.21,
+      "meets_500us_slot": false,
+      "total_slot": {
+        "min_us": 776.75,
+        "p50_us": 780.458,
+        "mean_us": 786.4861,
+        "p95_us": 800.249,
+        "p99_us": 820.706,
+        "p999_us": 1216.227
+      }
+    },
+    {
+      "arch": "Het_X100_5C_HighPHY_A100_TCM_FEC_Pipelined",
+      "bw_mhz": 40,
+      "n_prb": 106,
+      "qm": 4,
+      "z": 384,
+      "C": 4,
+      "iters": 8,
+      "all_crc24a_pass": true,
+      "highphy_x100_p50_us": 108.99,
+      "fec_a100_tcm_p50_us": 671.21,
+      "meets_500us_slot": false,
+      "total_slot": {
+        "min_us": 666.881,
+        "p50_us": 670.547,
+        "mean_us": 673.4184,
+        "p95_us": 687.838,
+        "p99_us": 691.337,
+        "p999_us": 713.879
+      }
+    },
+    {
+      "arch": "Stock_X100_1C",
+      "bw_mhz": 100,
+      "n_prb": 273,
+      "qm": 6,
+      "z": 384,
+      "C": 11,
+      "iters": 5,
+      "all_crc24a_pass": true,
+      "fft_p50_us": 889.45,
+      "fe_p50_us": 303.9,
+      "fec_p50_us": 8619.45,
+      "meets_500us_slot": false,
+      "total_slot": {
+        "min_us": 9785.1,
+        "p50_us": 9815.182,
+        "mean_us": 9820.9634,
+        "p95_us": 9854.68,
+        "p99_us": 9905.636,
+        "p999_us": 10038.378
+      }
+    },
+    {
+      "arch": "Stock_X100_4W",
+      "bw_mhz": 100,
+      "n_prb": 273,
+      "qm": 6,
+      "z": 384,
+      "C": 11,
+      "iters": 5,
+      "all_crc24a_pass": true,
+      "fft_p50_us": 888.87,
+      "fe_p50_us": 304.07,
+      "fec_p50_us": 2418.54,
+      "meets_500us_slot": false,
+      "total_slot": {
+        "min_us": 3602.474,
+        "p50_us": 3613.64,
+        "mean_us": 3618.7714,
+        "p95_us": 3648.346,
+        "p99_us": 3694.844,
+        "p999_us": 3801.38
+      }
+    },
+    {
+      "arch": "All_A100_Native_TCM",
+      "bw_mhz": 100,
+      "n_prb": 273,
+      "qm": 6,
+      "z": 384,
+      "C": 11,
+      "iters": 5,
+      "all_crc24a_pass": true,
+      "fft_p50_us": 416.06,
+      "fe_p50_us": 208.36,
+      "fec_p50_us": 1354.89,
+      "meets_500us_slot": false,
+      "total_slot": {
+        "min_us": 1966.853,
+        "p50_us": 1980.103,
+        "mean_us": 1983.1139,
+        "p95_us": 1996.351,
+        "p99_us": 2002.685,
+        "p999_us": 2023.766
+      }
+    },
+    {
+      "arch": "Het_X100_HighPHY_A100_TCM_FEC_Serial",
+      "bw_mhz": 100,
+      "n_prb": 273,
+      "qm": 6,
+      "z": 384,
+      "C": 11,
+      "iters": 5,
+      "all_crc24a_pass": true,
+      "highphy_x100_p50_us": 1195.48,
+      "fec_a100_tcm_p50_us": 1355.64,
+      "meets_500us_slot": false,
+      "total_slot": {
+        "min_us": 2538.655,
+        "p50_us": 2556.196,
+        "mean_us": 2554.985,
+        "p95_us": 2574.321,
+        "p99_us": 2607.693,
+        "p999_us": 2653.316
+      }
+    },
+    {
+      "arch": "Het_X100_HighPHY_A100_TCM_FEC_Pipelined",
+      "bw_mhz": 100,
+      "n_prb": 273,
+      "qm": 6,
+      "z": 384,
+      "C": 11,
+      "iters": 5,
+      "all_crc24a_pass": true,
+      "highphy_x100_p50_us": 1195.48,
+      "fec_a100_tcm_p50_us": 1355.64,
+      "meets_500us_slot": false,
+      "total_slot": {
+        "min_us": 1338.095,
+        "p50_us": 1344.178,
+        "mean_us": 1348.9956,
+        "p95_us": 1363.927,
+        "p99_us": 1365.885,
+        "p999_us": 1380.176
+      }
+    },
+    {
+      "arch": "Het_X100_5C_HighPHY_A100_TCM_FEC_Serial",
+      "bw_mhz": 100,
+      "n_prb": 273,
+      "qm": 6,
+      "z": 384,
+      "C": 11,
+      "iters": 5,
+      "all_crc24a_pass": true,
+      "highphy_x100_p50_us": 304.65,
+      "fec_a100_tcm_p50_us": 1348.55,
+      "meets_500us_slot": false,
+      "total_slot": {
+        "min_us": 1643.828,
+        "p50_us": 1653.37,
+        "mean_us": 1658.2626,
+        "p95_us": 1672.577,
+        "p99_us": 1684.784,
+        "p999_us": 1715.658
+      }
+    },
+    {
+      "arch": "Het_X100_5C_HighPHY_A100_TCM_FEC_Pipelined",
+      "bw_mhz": 100,
+      "n_prb": 273,
+      "qm": 6,
+      "z": 384,
+      "C": 11,
+      "iters": 5,
+      "all_crc24a_pass": true,
+      "highphy_x100_p50_us": 304.65,
+      "fec_a100_tcm_p50_us": 1348.55,
+      "meets_500us_slot": false,
+      "total_slot": {
+        "min_us": 1337.72,
+        "p50_us": 1343.178,
+        "mean_us": 1348.2662,
+        "p95_us": 1361.677,
+        "p99_us": 1363.594,
+        "p999_us": 1396.55
+      }
+    },
+    {
+      "arch": "Stock_X100_1C",
+      "bw_mhz": 100,
+      "n_prb": 273,
+      "qm": 6,
+      "z": 384,
+      "C": 11,
+      "iters": 8,
+      "all_crc24a_pass": true,
+      "fft_p50_us": 890.12,
+      "fe_p50_us": 303.65,
+      "fec_p50_us": 13461.82,
+      "meets_500us_slot": false,
+      "total_slot": {
+        "min_us": 14624.007,
+        "p50_us": 14659.505,
+        "mean_us": 14666.1536,
+        "p95_us": 14726.169,
+        "p99_us": 14763.0,
+        "p999_us": 14891.202
+      }
+    },
+    {
+      "arch": "Stock_X100_4W",
+      "bw_mhz": 100,
+      "n_prb": 273,
+      "qm": 6,
+      "z": 384,
+      "C": 11,
+      "iters": 8,
+      "all_crc24a_pass": true,
+      "fft_p50_us": 890.12,
+      "fe_p50_us": 304.07,
+      "fec_p50_us": 3777.96,
+      "meets_500us_slot": false,
+      "total_slot": {
+        "min_us": 4948.11,
+        "p50_us": 4978.691,
+        "mean_us": 4997.1987,
+        "p95_us": 5097.393,
+        "p99_us": 5160.307,
+        "p999_us": 5236.386
+      }
+    },
+    {
+      "arch": "All_A100_Native_TCM",
+      "bw_mhz": 100,
+      "n_prb": 273,
+      "qm": 6,
+      "z": 384,
+      "C": 11,
+      "iters": 8,
+      "all_crc24a_pass": true,
+      "fft_p50_us": 416.6,
+      "fe_p50_us": 208.45,
+      "fec_p50_us": 2090.47,
+      "meets_500us_slot": false,
+      "total_slot": {
+        "min_us": 2694.813,
+        "p50_us": 2718.146,
+        "mean_us": 2715.8077,
+        "p95_us": 2726.729,
+        "p99_us": 2756.602,
+        "p999_us": 2924.718
+      }
+    },
+    {
+      "arch": "Het_X100_HighPHY_A100_TCM_FEC_Serial",
+      "bw_mhz": 100,
+      "n_prb": 273,
+      "qm": 6,
+      "z": 384,
+      "C": 11,
+      "iters": 8,
+      "all_crc24a_pass": true,
+      "highphy_x100_p50_us": 1195.69,
+      "fec_a100_tcm_p50_us": 2084.89,
+      "meets_500us_slot": false,
+      "total_slot": {
+        "min_us": 3264.367,
+        "p50_us": 3283.49,
+        "mean_us": 3283.6148,
+        "p95_us": 3302.531,
+        "p99_us": 3326.614,
+        "p999_us": 3382.194
+      }
+    },
+    {
+      "arch": "Het_X100_HighPHY_A100_TCM_FEC_Pipelined",
+      "bw_mhz": 100,
+      "n_prb": 273,
+      "qm": 6,
+      "z": 384,
+      "C": 11,
+      "iters": 8,
+      "all_crc24a_pass": true,
+      "highphy_x100_p50_us": 1195.69,
+      "fec_a100_tcm_p50_us": 2084.89,
+      "meets_500us_slot": false,
+      "total_slot": {
+        "min_us": 2062.64,
+        "p50_us": 2078.138,
+        "mean_us": 2077.2915,
+        "p95_us": 2090.304,
+        "p99_us": 2100.513,
+        "p999_us": 2111.22
+      }
+    },
+    {
+      "arch": "Het_X100_5C_HighPHY_A100_TCM_FEC_Serial",
+      "bw_mhz": 100,
+      "n_prb": 273,
+      "qm": 6,
+      "z": 384,
+      "C": 11,
+      "iters": 8,
+      "all_crc24a_pass": true,
+      "highphy_x100_p50_us": 304.57,
+      "fec_a100_tcm_p50_us": 2084.05,
+      "meets_500us_slot": false,
+      "total_slot": {
+        "min_us": 2371.289,
+        "p50_us": 2390.497,
+        "mean_us": 2387.0206,
+        "p95_us": 2398.913,
+        "p99_us": 2412.537,
+        "p999_us": 2436.411
+      }
+    },
+    {
+      "arch": "Het_X100_5C_HighPHY_A100_TCM_FEC_Pipelined",
+      "bw_mhz": 100,
+      "n_prb": 273,
+      "qm": 6,
+      "z": 384,
+      "C": 11,
+      "iters": 8,
+      "all_crc24a_pass": true,
+      "highphy_x100_p50_us": 304.57,
+      "fec_a100_tcm_p50_us": 2084.05,
+      "meets_500us_slot": false,
+      "total_slot": {
+        "min_us": 2061.389,
+        "p50_us": 2079.93,
+        "mean_us": 2077.3847,
+        "p95_us": 2089.43,
+        "p99_us": 2107.053,
+        "p999_us": 2109.554
+      }
+    }
+  ]
+}

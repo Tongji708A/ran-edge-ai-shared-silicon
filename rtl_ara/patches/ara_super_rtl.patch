@@ -1,0 +1,412 @@
+--- a/hardware/include/ara_pkg.sv
++++ b/hardware/include/ara_pkg.sv
+@@ -125,7 +125,7 @@
+ 
+   typedef enum logic [7:0] {
+     // Arithmetic and logic instructions
+-    VADD, VSUB, VADC, VSBC, VRSUB, VMINU, VMIN, VMAXU, VMAX, VAND, VOR, VXOR,
++    VADD, VSUB, VADC, VSBC, VRSUB, VMINU, VMIN, VMAXU, VMAX, VAND, VOR, VXOR, VCLMUL, VCLMULH,
+     // Fixed point
+     VSADDU, VSADD, VSSUBU, VSSUB, VAADDU, VAADD, VASUBU, VASUB, VSSRL, VSSRA, VNCLIP, VNCLIPU,
+     // Shifts,
+@@ -137,7 +137,7 @@
+     // Integer Reductions
+     VREDSUM, VREDAND, VREDOR, VREDXOR, VREDMINU, VREDMIN, VREDMAXU, VREDMAX, VWREDSUMU, VWREDSUM,
+     // Mul/Mul-Add
+-    VMUL, VMULH, VMULHU, VMULHSU, VMACC, VNMSAC, VMADD, VNMSUB,
++    VMUL, VMULH, VMULHU, VMULHSU, VMACC, VCMAC, VFCMAC, VNMSAC, VMADD, VNMSUB,
+     // Fixed point multiplication
+     VSMUL,
+     // Div
+--- a/hardware/src/lane/simd_alu.sv
++++ b/hardware/src/lane/simd_alu.sv
+@@ -121,6 +121,26 @@
+         VAND, VREDAND: res = operand_a_i & operand_b_i;
+         VOR, VREDOR  : res = operand_a_i | operand_b_i;
+         VXOR, VREDXOR: res = operand_a_i ^ operand_b_i;
++
++        // Zvbc-style 64-bit carry-less multiply (XOR tree). Low / high half.
++        // Commutative. Active for EW64; narrower EEWs still emit the 64-bit tree
++        // and the lane byte-strobes keep only the architecturally written bytes.
++        VCLMUL: begin
++          logic [63:0] clo;
++          clo = '0;
++          for (int i = 0; i < 64; i++) begin
++            clo = clo ^ ((operand_a_i << i) & {64{operand_b_i[i]}});
++          end
++          res = clo;
++        end
++        VCLMULH: begin
++          logic [127:0] chi;
++          chi = '0;
++          for (int i = 0; i < 64; i++) begin
++            chi = chi ^ (({64'b0, operand_a_i} << i) & {128{operand_b_i[i]}});
++          end
++          res = chi[127:64];
++        end
+ 
+         // Mask logical operations
+         VMAND   : res = operand_a_i & operand_b_i;
+--- a/hardware/src/lane/simd_mul.sv
++++ b/hardware/src/lane/simd_mul.sv
+@@ -53,6 +53,102 @@
+   mul_operand_t opa, opb, opc;
+   ara_op_e      op;
+ 
++  // Truncating IEEE-754 binary16 (round toward zero). Subnormals flush to +0.
++  // Overflow saturates to the max finite value of the result sign. NaN -> qNaN.
++  function automatic logic [15:0] fp16_mul(input logic [15:0] a, input logic [15:0] b);
++    logic        sa, sb, sr;
++    logic [4:0]  ea, eb;
++    logic [9:0]  fa, fb;
++    logic [10:0] siga, sigb;
++    logic [21:0] prod;
++    logic signed [8:0] exp;
++    logic [9:0]  mant;
++    sa = a[15]; sb = b[15]; sr = sa ^ sb;
++    ea = a[14:10]; eb = b[14:10];
++    fa = a[9:0];   fb = b[9:0];
++    if (ea == '0 || eb == '0) return 16'h0000;
++    if (ea == 5'h1f || eb == 5'h1f) begin
++      if ((ea == 5'h1f && fa != '0) || (eb == 5'h1f && fb != '0)) return 16'h7e00;
++      return {sr, 5'h1f, 10'h0};
++    end
++    siga = {1'b1, fa};
++    sigb = {1'b1, fb};
++    prod = siga * sigb;
++    exp  = $signed({4'b0, ea}) + $signed({4'b0, eb}) - 9'sd15;
++    if (prod[21]) begin
++      mant = prod[20:11];
++      exp  = exp + 9'sd1;
++    end else begin
++      mant = prod[19:10];
++    end
++    if (exp <= 0) return 16'h0000;
++    if (exp >= 9'sd31) return {sr, 5'h1e, 10'h3ff};
++    return {sr, exp[4:0], mant};
++  endfunction
++
++  function automatic logic [15:0] fp16_add(input logic [15:0] a, input logic [15:0] b);
++    logic        sa, sb, sign;
++    logic [4:0]  ea_b, eb_b;
++    logic [9:0]  fa, fb;
++    logic [11:0] siga, sigb, sig;
++    logic signed [8:0] ea, eb, exp;
++    int          shift;
++    sa = a[15]; sb = b[15];
++    ea_b = a[14:10]; eb_b = b[14:10];
++    fa = a[9:0]; fb = b[9:0];
++    if (ea_b == 5'h1f || eb_b == 5'h1f) begin
++      if ((ea_b == 5'h1f && fa != '0) || (eb_b == 5'h1f && fb != '0)) return 16'h7e00;
++      if (ea_b == 5'h1f && eb_b == 5'h1f && sa != sb) return 16'h7e00;
++      if (ea_b == 5'h1f) return {sa, 5'h1f, 10'h0};
++      return {sb, 5'h1f, 10'h0};
++    end
++    if (ea_b == '0 && eb_b == '0) return 16'h0000;
++    ea = (ea_b == '0) ? 9'sd0 : $signed({4'b0, ea_b});
++    eb = (eb_b == '0) ? 9'sd0 : $signed({4'b0, eb_b});
++    siga = (ea_b == '0) ? '0 : {1'b0, 1'b1, fa};
++    sigb = (eb_b == '0) ? '0 : {1'b0, 1'b1, fb};
++    if (ea < eb) begin
++      shift = eb - ea;
++      if (shift >= 16) siga = '0;
++      else siga = siga >> shift;
++      exp = eb;
++    end else if (eb < ea) begin
++      shift = ea - eb;
++      if (shift >= 16) sigb = '0;
++      else sigb = sigb >> shift;
++      exp = ea;
++    end else begin
++      exp = ea;
++    end
++    if (sa == sb) begin
++      sig  = siga + sigb;
++      sign = sa;
++      if (sig[11]) begin
++        sig = sig >> 1;
++        exp = exp + 9'sd1;
++      end
++    end else begin
++      if (siga >= sigb) begin
++        sig  = siga - sigb;
++        sign = sa;
++      end else begin
++        sig  = sigb - siga;
++        sign = sb;
++      end
++      if (sig == '0) return 16'h0000;
++      for (int nsh = 0; nsh < 12; nsh++) begin
++        if (sig != '0 && !sig[10] && exp > 9'sd1) begin
++          sig = sig << 1;
++          exp = exp - 9'sd1;
++        end
++      end
++      if (!sig[10]) return 16'h0000;
++    end
++    if (exp <= 0) return 16'h0000;
++    if (exp >= 9'sd31) return {sign, 5'h1e, 10'h3ff};
++    return {sign, exp[4:0], sig[9:0]};
++  endfunction
++
+   ///////////////////////
+   //  Pipeline stages  //
+   ///////////////////////
+@@ -225,6 +321,45 @@
+         // Single-Width integer multiply-add instructions
+         VMACC,
+         VMADD: for (int l = 0; l < 2; l++) result_o[32*l +: 32] = mul_res.w64[l][31:0] + opc.w32[l];
++        VCMAC: for (int l = 0; l < 2; l++) begin
++          logic signed [15:0] ar, ai, br, bi, cr, ci;
++          logic signed [31:0] p_rr, p_ii, p_ri, p_ir;
++          logic signed [32:0] re_sum, im_sum;
++          logic signed [15:0] res_re, res_im;
++          ar = $signed(opa.w32[l][15:0]);
++          ai = $signed(opa.w32[l][31:16]);
++          br = $signed(opb.w32[l][15:0]);
++          bi = $signed(opb.w32[l][31:16]);
++          cr = $signed(opc.w32[l][15:0]);
++          ci = $signed(opc.w32[l][31:16]);
++          p_rr = ar * br;
++          p_ii = ai * bi;
++          p_ri = ar * bi;
++          p_ir = ai * br;
++          re_sum = p_rr - p_ii;
++          im_sum = p_ri + p_ir;
++          res_re = cr + re_sum[30:15];
++          res_im = ci + im_sum[30:15];
++          result_o[32*l +: 32] = {res_im, res_re};
++        end
++        VFCMAC: for (int l = 0; l < 2; l++) begin
++          logic [15:0] ar, ai, br, bi, cr, ci;
++          logic [15:0] prr, pii, pri, pir, re_d, im_d;
++          ar = opa.w32[l][15:0];
++          ai = opa.w32[l][31:16];
++          br = opb.w32[l][15:0];
++          bi = opb.w32[l][31:16];
++          cr = opc.w32[l][15:0];
++          ci = opc.w32[l][31:16];
++          // (ar+j ai)*(br+j bi) + (cr+j ci), truncating FP16, same order as the C model.
++          prr  = fp16_mul(ar, br);
++          pii  = fp16_mul(ai, bi);
++          pri  = fp16_mul(ar, bi);
++          pir  = fp16_mul(ai, br);
++          re_d = fp16_add(cr, fp16_add(prr, {~pii[15], pii[14:0]}));
++          im_d = fp16_add(ci, fp16_add(pri, pir));
++          result_o[32*l +: 32] = {im_d, re_d};
++        end
+         VNMSAC,
+         VNMSUB: for (int l = 0; l < 2; l++) begin
+             result_o[32*l +: 32] = -mul_res.w64[l][31:0] + opc.w32[l];
+--- a/hardware/src/ara_dispatcher.sv
++++ b/hardware/src/ara_dispatcher.sv
+@@ -255,6 +255,10 @@
+   logic in_lane_op;
+   // If the vslideup offset is greater than csr_vl_q, the vslideup has no effects
+   logic null_vslideup;
++  // vcrot.vx second micro-op (vslideup) is injected on the following cycle.
++  logic vcrot_phase_d, vcrot_phase_q;
++  logic vcrot_arm;
++  `FF(vcrot_phase_q, vcrot_phase_d, 1'b0)
+   // Does the selected reg group for the selected EMUL have same EEW encoding?
+   logic is_same_eew;
+ 
+@@ -411,6 +415,8 @@
+     lsu_ex_flush_start = 1'b0;
+ 
+     null_vslideup = 1'b0;
++    vcrot_phase_d = vcrot_phase_q;
++    vcrot_arm     = 1'b0;
+ 
+     vfmvfs_result = ara_resp_i.resp;
+ 
+@@ -603,7 +609,35 @@
+       end
+     endcase
+ 
+-    if (state_d == NORMAL_OPERATION && state_q != RESHUFFLE) begin
++    // Second beat of vcrot.vx: vslideup by (vl - (rs1 mod vl)). The original
++    // instruction is still held because req_ready was withheld on the slidedown.
++    if (vcrot_phase_q && state_q == NORMAL_OPERATION && state_d == NORMAL_OPERATION) begin
++      if (ara_req_ready_i && acc_req_i.resp_ready && acc_req_i.req_valid) begin
++        automatic rvv_instruction_t insn_c = rvv_instruction_t'(instr.instr);
++        automatic logic [63:0] sh_mod_c;
++        automatic logic [63:0] up_cnt_c;
++        is_decoding           = 1'b1;
++        sh_mod_c              = (csr_vl_q == '0) ? '0 : (acc_req_i.rs1 % 64'(csr_vl_q));
++        up_cnt_c              = 64'(csr_vl_q) - sh_mod_c;
++        ara_req.op            = ara_pkg::VSLIDEUP;
++        ara_req.stride        = up_cnt_c;
++        ara_req.vs2           = insn_c.varith_type.rs2;
++        ara_req.use_vs2       = 1'b1;
++        ara_req.vd            = insn_c.varith_type.rd;
++        ara_req.use_vd        = 1'b1;
++        ara_req.use_vs1       = 1'b0;
++        ara_req.use_scalar_op = 1'b0;
++        ara_req.vm            = 1'b1;
++        ara_req.scale_vl      = 1'b1;
++        ara_req.eew_vs2       = csr_vtype_q.vsew;
++        ara_req.emul          = csr_vtype_q.vlmul;
++        ara_req.is_stride_np2 = ($countones(up_cnt_c[10:0]) > 1);
++        ara_req_valid         = 1'b1;
++        acc_resp_o.req_ready  = 1'b1;
++        acc_resp_o.resp_valid = 1'b1;
++        vcrot_phase_d         = 1'b0;
++      end
++    end else if (state_d == NORMAL_OPERATION && state_q != RESHUFFLE) begin
+       if (acc_req_i.req_valid && ara_req_ready_i && acc_req_i.resp_ready) begin
+         // Decoding
+         is_decoding = 1'b1;
+@@ -1734,6 +1768,15 @@
+                   6'b100001: ara_req.op = ara_pkg::VDIV;
+                   6'b100010: ara_req.op = ara_pkg::VREMU;
+                   6'b100011: ara_req.op = ara_pkg::VREM;
++                  // Carry-less multiply (custom Zvbc-style, EW64). OPMVV only.
++                  6'b001100: begin
++                    ara_req.op   = ara_pkg::VCLMUL;
++                    ara_req.emul = csr_vtype_q.vlmul;
++                  end
++                  6'b001101: begin
++                    ara_req.op   = ara_pkg::VCLMULH;
++                    ara_req.emul = csr_vtype_q.vlmul;
++                  end
+                   // Multiply instructions
+                   6'b100100: ara_req.op = ara_pkg::VMULHU;
+                   6'b100101: ara_req.op = ara_pkg::VMUL;
+@@ -1755,6 +1798,16 @@
+                   6'b101101: begin
+                     ara_req.op        = ara_pkg::VMACC;
+                     ara_req.use_vd_op = 1'b1;
++                  end
++                  6'b101110: begin // Custom VCMAC.VV packed Q15 complex MAC, EW32
++                    ara_req.op        = ara_pkg::VCMAC;
++                    ara_req.use_vd_op = 1'b1;
++                    ara_req.emul      = csr_vtype_q.vlmul;
++                  end
++                  6'b101010: begin // Custom VFCMAC.VV packed FP16 complex MAC, EW32
++                    ara_req.op        = ara_pkg::VFCMAC;
++                    ara_req.use_vd_op = 1'b1;
++                    ara_req.emul      = csr_vtype_q.vlmul;
+                   end
+                   6'b101111: begin
+                     ara_req.op        = ara_pkg::VNMSAC;
+@@ -1936,15 +1989,21 @@
+                   6'b001010: ara_req.op = ara_pkg::VASUBU;
+                   6'b001011: ara_req.op = ara_pkg::VASUB;
+                   // Slides
+-                  6'b001110: begin // vslide1up
+-                    ara_req.op      = ara_pkg::VSLIDEUP;
+-                    ara_req.stride  = 1;
+-                    ara_req.eew_vs2 = csr_vtype_q.vsew;
+-                    // Request will need reshuffling
+-                    ara_req.scale_vl = 1'b1;
+-                    // If stride > vl, the vslideup has no effects
+-                    if (|ara_req.stride[$bits(ara_req.stride)-1:$bits(csr_vl_q)] ||
+-                      (vlen_t'(ara_req.stride) >= csr_vl_q)) null_vslideup = 1'b1;
++                  6'b001110: begin // vcrot.vx (custom). Replaces the vslide1up.vx encoding.
++                    // One ISA instruction. The dispatcher issues vslidedown by (rs1 mod vl)
++                    // this cycle and vslideup by (vl - that) next cycle. sldu has no
++                    // single-pass wrap; this reuses the verified slide path.
++                    automatic logic [63:0] sh_mod_v;
++                    sh_mod_v = (csr_vl_q == '0) ? '0 : (acc_req_i.rs1 % 64'(csr_vl_q));
++                    ara_req.op            = ara_pkg::VSLIDEDOWN;
++                    ara_req.stride        = sh_mod_v;
++                    ara_req.use_scalar_op = 1'b0;
++                    ara_req.eew_vs2       = csr_vtype_q.vsew;
++                    ara_req.scale_vl      = 1'b1;
++                    ara_req.vm            = insn.varith_type.vm;
++                    ara_req.emul          = csr_vtype_q.vlmul;
++                    ara_req.is_stride_np2 = ($countones(sh_mod_v[10:0]) > 1);
++                    if (sh_mod_v != '0) vcrot_arm = 1'b1;
+                   end
+                   6'b001111: begin // vslide1down
+                     ara_req.op      = ara_pkg::VSLIDEDOWN;
+@@ -3697,6 +3756,15 @@
+       end
+     end
+ 
++    // Hold CVA6 until the vcrot slide-up micro-op is accepted next cycle.
++    // vcrot_arm is only set inside the decode handshake, so the slidedown
++    // request is already accepted by ara_req_ready_i this cycle.
++    if (vcrot_arm && ara_req_valid && !(|reshuffle_req_d)) begin
++      acc_resp_o.req_ready  = 1'b0;
++      acc_resp_o.resp_valid = 1'b0;
++      vcrot_phase_d         = 1'b1;
++    end
++
+     // Update the EEW
+     if (ara_req_valid_d && ara_req.use_vd && ara_req_ready_i) begin
+       unique case (ara_req.emul)
+--- a/hardware/src/ara_soc.sv
++++ b/hardware/src/ara_soc.sv
+@@ -232,8 +232,8 @@
+     .mem_addr_o  (l2_addr                       ),
+     .mem_strb_o  (l2_be                         ),
+     .mem_wdata_o (l2_wdata                      ),
+-    .mem_rdata_i (l2_rdata                      ),
+-    .mem_rvalid_i(l2_rvalid                     ),
++    .mem_rdata_i (l2_rdata_axi                  ),
++    .mem_rvalid_i(l2_rvalid_axi                 ),
+     .mem_atop_o  (/* Unused */                  ),
+     .busy_o      (/* Unused */                  )
+   );
+@@ -258,8 +258,57 @@
+   assign l2_rdata = '0;
+ `endif
+ 
+-  // One-cycle latency
+-  `FF(l2_rvalid, l2_req, 1'b0);
++  // Baseline SRAM response is 1 cycle (flat L2 when AXI_LAT=0).
++  logic                      l2_req_q;
++  logic                      l2_rvalid_axi;
++  logic [AxiDataWidth-1:0]   l2_rdata_axi;
++  `FF(l2_req_q, l2_req, 1'b0);
++
++  // Extra AXI response latency. 0 keeps the baseline: rvalid tracks l2_req_q
++  // and rdata is the SRAM bypass (no added data register).
++  localparam int unsigned AxiLatMax = 100;
++  int unsigned axi_lat;
++  initial begin
++    axi_lat = 0;
++    void'($value$plusargs("AXI_LAT=%d", axi_lat));
++    if (axi_lat > AxiLatMax) axi_lat = AxiLatMax;
++    $display("AXI_LAT %0d", axi_lat);
++  end
++
++  logic [AxiLatMax:0]                    lat_v_q, lat_v_d;
++  logic [AxiLatMax:0][AxiDataWidth-1:0]  lat_d_q, lat_d_d;
++
++  always_comb begin
++    lat_v_d[0] = l2_req_q;
++    lat_d_d[0] = l2_rdata;
++    for (int i = 1; i <= AxiLatMax; i++) begin
++      lat_v_d[i] = lat_v_q[i-1];
++      lat_d_d[i] = lat_d_q[i-1];
++    end
++  end
++
++  always_ff @(posedge clk_i or negedge rst_ni) begin
++    if (!rst_ni) begin
++      lat_v_q <= '0;
++      lat_d_q <= '0;
++    end else begin
++      lat_v_q <= lat_v_d;
++      lat_d_q <= lat_d_d;
++    end
++  end
++
++  always_comb begin
++    if (axi_lat == 0) begin
++      l2_rvalid_axi = l2_req_q;
++      l2_rdata_axi  = l2_rdata;
++    end else begin
++      l2_rvalid_axi = lat_v_q[axi_lat-1];
++      l2_rdata_axi  = lat_d_q[axi_lat-1];
++    end
++  end
++
++  // Existing name kept for any hierarchical reference. Same 1-cycle request valid.
++  assign l2_rvalid = l2_req_q;
+ 
+   ////////////
+   //  UART  //

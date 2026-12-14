@@ -1,0 +1,178 @@
+--- a/hardware/Makefile
++++ b/hardware/Makefile
+@@ -225,7 +225,7 @@
+   --cc                                                                          \
+   $(if $(trace),--trace-fst -Wno-INSECURE,)                                     \
+   --top-module $(veril_top) &&                                                  \
+-	cd $(veril_library) && OBJCACHE='' make -j44 -f V$(veril_top).mk
++	cd $(veril_library) && OBJCACHE='' make -j10 -f V$(veril_top).mk
+ 
+ # Simulation
+ .PHONY: simv
+--- a/hardware/src/ara_soc.sv
++++ b/hardware/src/ara_soc.sv
+@@ -214,6 +214,60 @@
+   logic [AxiDataWidth-1:0]   l2_rdata;
+   logic                      l2_rvalid;
+ 
++  // Runtime AXI read (R) and write (B) response latency.
++  // +AXI_LAT=0 is a continuous bypass, so the L2 port stays cycle-identical
++  // to the flat SRAM. +AXI_LAT=N holds each response beat for N cycles.
++  // Requests (AW/W/AR) are not delayed. R and B each have their own one-beat
++  // buffer, so a stalled read cannot block a write response or the reverse.
++  int axi_lat = 0;
++  initial begin
++    void'($value$plusargs("AXI_LAT=%d", axi_lat));
++    $display("[AXI_LAT] %0d", axi_lat);
++  end
++
++  soc_wide_req_t  l2_dram_axi_req;
++  soc_wide_resp_t l2_dram_axi_resp;
++
++  assign l2_dram_axi_req.aw       = l2mem_wide_axi_req_wo_atomics.aw;
++  assign l2_dram_axi_req.aw_valid = l2mem_wide_axi_req_wo_atomics.aw_valid;
++  assign l2_dram_axi_req.w        = l2mem_wide_axi_req_wo_atomics.w;
++  assign l2_dram_axi_req.w_valid  = l2mem_wide_axi_req_wo_atomics.w_valid;
++  assign l2_dram_axi_req.ar       = l2mem_wide_axi_req_wo_atomics.ar;
++  assign l2_dram_axi_req.ar_valid = l2mem_wide_axi_req_wo_atomics.ar_valid;
++
++  assign l2mem_wide_axi_resp_wo_atomics.aw_ready = l2_dram_axi_resp.aw_ready;
++  assign l2mem_wide_axi_resp_wo_atomics.ar_ready = l2_dram_axi_resp.ar_ready;
++  assign l2mem_wide_axi_resp_wo_atomics.w_ready  = l2_dram_axi_resp.w_ready;
++
++  ara_axi_resp_lat #(
++    .payload_t (soc_wide_r_chan_t)
++  ) i_l2_r_lat (
++    .clk_i     (clk_i),
++    .rst_ni    (rst_ni),
++    .lat_i     (axi_lat),
++    .payload_i (l2_dram_axi_resp.r),
++    .valid_i   (l2_dram_axi_resp.r_valid),
++    .ready_o   (l2_dram_axi_req.r_ready),
++    .payload_o (l2mem_wide_axi_resp_wo_atomics.r),
++    .valid_o   (l2mem_wide_axi_resp_wo_atomics.r_valid),
++    .ready_i   (l2mem_wide_axi_req_wo_atomics.r_ready)
++  );
++
++  ara_axi_resp_lat #(
++    .payload_t (soc_wide_b_chan_t)
++  ) i_l2_b_lat (
++    .clk_i     (clk_i),
++    .rst_ni    (rst_ni),
++    .lat_i     (axi_lat),
++    .payload_i (l2_dram_axi_resp.b),
++    .valid_i   (l2_dram_axi_resp.b_valid),
++    .ready_o   (l2_dram_axi_req.b_ready),
++    .payload_o (l2mem_wide_axi_resp_wo_atomics.b),
++    .valid_o   (l2mem_wide_axi_resp_wo_atomics.b_valid),
++    .ready_i   (l2mem_wide_axi_req_wo_atomics.b_ready)
++  );
++
++
+   axi_to_mem #(
+     .AddrWidth (AxiAddrWidth   ),
+     .DataWidth (AxiDataWidth   ),
+@@ -222,10 +276,10 @@
+     .axi_req_t (soc_wide_req_t ),
+     .axi_resp_t(soc_wide_resp_t)
+   ) i_axi_to_mem (
+-    .clk_i       (clk_i                         ),
+-    .rst_ni      (rst_ni                        ),
+-    .axi_req_i   (l2mem_wide_axi_req_wo_atomics ),
+-    .axi_resp_o  (l2mem_wide_axi_resp_wo_atomics),
++    .clk_i       (clk_i            ),
++    .rst_ni      (rst_ni           ),
++    .axi_req_i   (l2_dram_axi_req  ),
++    .axi_resp_o  (l2_dram_axi_resp ),
+     .mem_req_o   (l2_req                        ),
+     .mem_gnt_i   (l2_req                        ), // Always available
+     .mem_we_o    (l2_we                         ),
+@@ -623,3 +677,88 @@
+       "[ara] Cannot support alt-byte-precision floating-point on Ara if CVA6 does not support it.");
+ 
+ endmodule : ara_soc
++
++// One-beat ready/valid delay used for the L2 AXI R and B channels.
++// lat_i <= 0 is a wire. lat_i == N > 0 captures one payload and raises valid
++// exactly N cycles after the upstream handshake. valid stays asserted, and the
++// payload stays stable, until the downstream handshake. The next beat is not
++// accepted until this one completes, so order is preserved and the channel
++// cannot drop or overwrite data.
++module ara_axi_resp_lat #(
++  parameter type payload_t = logic
++) (
++  input  logic     clk_i,
++  input  logic     rst_ni,
++  input  int       lat_i,
++  input  payload_t payload_i,
++  input  logic     valid_i,
++  output logic     ready_o,
++  output payload_t payload_o,
++  output logic     valid_o,
++  input  logic     ready_i
++);
++  typedef enum logic [1:0] {
++    ST_IDLE = 2'd0,
++    ST_WAIT = 2'd1,
++    ST_SEND = 2'd2
++  } state_e;
++
++  state_e      state_q;
++  logic [31:0] cnt_q;
++  payload_t    hold_q;
++  logic        valid_q;
++  logic        bypass;
++
++  assign bypass    = (lat_i <= 0);
++  assign ready_o   = bypass ? ready_i : (state_q == ST_IDLE);
++  assign valid_o   = bypass ? valid_i : valid_q;
++  assign payload_o = bypass ? payload_i : hold_q;
++
++  always_ff @(posedge clk_i or negedge rst_ni) begin
++    if (!rst_ni) begin
++      state_q <= ST_IDLE;
++      cnt_q   <= '0;
++      hold_q  <= '0;
++      valid_q <= 1'b0;
++    end else if (bypass) begin
++      state_q <= ST_IDLE;
++      cnt_q   <= '0;
++      valid_q <= 1'b0;
++    end else begin
++      unique case (state_q)
++        ST_IDLE: begin
++          valid_q <= 1'b0;
++          if (valid_i) begin
++            hold_q <= payload_i;
++            if (lat_i == 1) begin
++              state_q <= ST_SEND;
++              valid_q <= 1'b1;
++            end else begin
++              cnt_q   <= 32'(lat_i) - 32'd1;
++              state_q <= ST_WAIT;
++            end
++          end
++        end
++        ST_WAIT: begin
++          if (cnt_q == 32'd1) begin
++            state_q <= ST_SEND;
++            valid_q <= 1'b1;
++          end else begin
++            cnt_q <= cnt_q - 32'd1;
++          end
++        end
++        ST_SEND: begin
++          valid_q <= 1'b1;
++          if (ready_i) begin
++            valid_q <= 1'b0;
++            state_q <= ST_IDLE;
++          end
++        end
++        default: begin
++          state_q <= ST_IDLE;
++          valid_q <= 1'b0;
++        end
++      endcase
++    end
++  end
++endmodule

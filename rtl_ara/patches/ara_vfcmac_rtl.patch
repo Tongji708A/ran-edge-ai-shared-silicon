@@ -1,0 +1,241 @@
+--- a/hardware/include/ara_pkg.sv
++++ b/hardware/include/ara_pkg.sv
+@@ -137,7 +137,7 @@
+     // Integer Reductions
+     VREDSUM, VREDAND, VREDOR, VREDXOR, VREDMINU, VREDMIN, VREDMAXU, VREDMAX, VWREDSUMU, VWREDSUM,
+     // Mul/Mul-Add
+-    VMUL, VMULH, VMULHU, VMULHSU, VMACC, VNMSAC, VMADD, VNMSUB,
++    VMUL, VMULH, VMULHU, VMULHSU, VMACC, VFCMAC, VNMSAC, VMADD, VNMSUB,
+     // Fixed point multiplication
+     VSMUL,
+     // Div
+--- a/hardware/src/ara_dispatcher.sv
++++ b/hardware/src/ara_dispatcher.sv
+@@ -1754,6 +1754,10 @@
+                   end
+                   6'b101101: begin
+                     ara_req.op        = ara_pkg::VMACC;
++                    ara_req.use_vd_op = 1'b1;
++                  end
++                  6'b101010: begin // Custom VFCMAC.VV (packed FP16 complex MAC, EW32)
++                    ara_req.op        = ara_pkg::VFCMAC;
+                     ara_req.use_vd_op = 1'b1;
+                   end
+                   6'b101111: begin
+--- a/hardware/src/lane/simd_mul.sv
++++ b/hardware/src/lane/simd_mul.sv
+@@ -204,8 +204,187 @@
+         assign vxsat.w32[l] = '0;
+     end: gen_mul
+ 
++    // Packed IEEE-754 binary16 complex MAC. Each 32-bit element is {Im, Re}.
++    // DAZ on inputs. Outputs (including subnormals) use round-to-nearest-even
++    // with a sticky bit. Helpers are pure combinational integer arithmetic.
++    function automatic logic [15:0] fp16_mul(input logic [15:0] a, input logic [15:0] b);
++      logic sa, sb, sr;
++      logic [4:0] ea, eb;
++      logic [9:0] fa, fb, mant;
++      logic [10:0] ma, mb;
++      logic [21:0] prod;
++      logic [22:0] norm, shifted;
++      logic signed [8:0] exp;
++      logic guard, sticky, sticky_out;
++      logic [10:0] mant_r;
++      logic [4:0] sh;
++      logic [15:0] res;
++      sa = a[15]; sb = b[15]; sr = sa ^ sb;
++      ea = a[14:10]; eb = b[14:10];
++      fa = a[9:0]; fb = b[9:0];
++      res = 16'h7e00;
++      if ((ea == 5'd31 && fa != 10'd0) || (eb == 5'd31 && fb != 10'd0)) begin
++        res = 16'h7e00;
++      end else if ((ea == 5'd31 && eb == 5'd0) || (eb == 5'd31 && ea == 5'd0)) begin
++        res = 16'h7e00;
++      end else if (ea == 5'd31 || eb == 5'd31) begin
++        res = {sr, 5'd31, 10'd0};
++      end else if (ea == 5'd0 || eb == 5'd0) begin
++        res = {sr, 15'd0};
++      end else begin
++        ma = {1'b1, fa};
++        mb = {1'b1, fb};
++        prod = {11'b0, ma} * {11'b0, mb};
++        if (prod[21]) begin
++          exp = $signed({4'b0, ea}) + $signed({4'b0, eb}) - 9'sd15 + 9'sd1;
++          norm = {1'b0, prod};
++        end else begin
++          exp = $signed({4'b0, ea}) + $signed({4'b0, eb}) - 9'sd15;
++          norm = {prod, 1'b0};
++        end
++        if (exp >= 9'sd1 && exp <= 9'sd30) begin
++          mant = norm[20:11];
++          guard = norm[10];
++          sticky = |norm[9:0];
++          mant_r = {1'b0, mant} + ((guard && (sticky || mant[0])) ? 11'd1 : 11'd0);
++          if (mant_r[10]) begin
++            exp = exp + 9'sd1;
++            mant = 10'd0;
++          end else begin
++            mant = mant_r[9:0];
++          end
++          if (exp >= 9'sd31) res = {sr, 5'd31, 10'd0};
++          else res = {sr, exp[4:0], mant};
++        end else if (exp >= 9'sd31) begin
++          res = {sr, 5'd31, 10'd0};
++        end else begin
++          sh = 5'(9'sd1 - exp);
++          if (sh >= 5'd24) begin
++            res = {sr, 15'd0};
++          end else begin
++            sticky_out = |(norm & ((23'b1 << sh) - 23'b1));
++            shifted = norm >> sh;
++            mant = shifted[20:11];
++            guard = shifted[10];
++            sticky = sticky_out | (|shifted[9:0]);
++            mant_r = {1'b0, mant} + ((guard && (sticky || mant[0])) ? 11'd1 : 11'd0);
++            if (mant_r[10]) res = {sr, 5'd1, 10'd0};
++            else if (mant_r[9:0] == 10'd0) res = {sr, 15'd0};
++            else res = {sr, 5'd0, mant_r[9:0]};
++          end
++        end
++      end
++      return res;
++    endfunction
++
++    function automatic logic [15:0] fp16_add(input logic [15:0] a, input logic [15:0] b);
++      logic sa, sb, sign;
++      logic [4:0] ea, eb, ea_e, eb_e, diff;
++      logic [9:0] fa, fb, mant;
++      logic [10:0] siga, sigb;
++      logic [47:0] sig_hi, sig_lo, sig_lo_raw;
++      logic [48:0] sum;
++      logic [5:0] lz;
++      logic signed [8:0] exp, shs;
++      logic guard, sticky, sticky_out;
++      logic [10:0] mant_r;
++      logic [15:0] res;
++      logic tmp_s;
++      logic [4:0] tmp_e;
++      logic [10:0] tmp_sig;
++      sa = a[15]; ea = a[14:10]; fa = a[9:0];
++      sb = b[15]; eb = b[14:10]; fb = b[9:0];
++      res = 16'h7e00;
++      if ((ea == 5'd31 && fa != 10'd0) || (eb == 5'd31 && fb != 10'd0)) begin
++        res = 16'h7e00;
++      end else if (ea == 5'd31 && eb == 5'd31) begin
++        res = (sa != sb) ? 16'h7e00 : {sa, 5'd31, 10'd0};
++      end else if (ea == 5'd31) begin
++        res = {sa, 5'd31, 10'd0};
++      end else if (eb == 5'd31) begin
++        res = {sb, 5'd31, 10'd0};
++      end else if ((a[14:0] == 15'd0) && (b[14:0] == 15'd0)) begin
++        res = 16'h0000;
++      end else begin
++        // Subnormal inputs keep their fraction. Effective biased exponent is 1
++        // and the integer bit is 0, i.e. (0.frac) * 2^(1-bias). Zeros are
++        // exact-zero only; a subnormal product must not be flushed here.
++        ea_e = (ea == 5'd0) ? 5'd1 : ea;
++        eb_e = (eb == 5'd0) ? 5'd1 : eb;
++        siga = (ea == 5'd0) ? {1'b0, fa} : {1'b1, fa};
++        sigb = (eb == 5'd0) ? {1'b0, fb} : {1'b1, fb};
++        if ((ea_e < eb_e) || ((ea_e == eb_e) && (siga < sigb))) begin
++          tmp_s = sa; sa = sb; sb = tmp_s;
++          tmp_e = ea_e; ea_e = eb_e; eb_e = tmp_e;
++          tmp_sig = siga; siga = sigb; sigb = tmp_sig;
++        end
++        diff = ea_e - eb_e;
++        sig_hi = {siga, 37'd0};
++        sig_lo_raw = {sigb, 37'd0};
++        sig_lo = sig_lo_raw >> diff;
++        if (sa == sb) begin
++          sum = {1'b0, sig_hi} + {1'b0, sig_lo};
++          sign = sa;
++        end else begin
++          sum = {1'b0, sig_hi} - {1'b0, sig_lo};
++          sign = sa;
++        end
++        if (sum == '0) begin
++          res = 16'h0000;
++        end else begin
++          exp = $signed({4'b0, ea_e});
++          if (sum[48]) begin
++            sticky_out = sum[0];
++            sum = sum >> 1;
++            if (sticky_out) sum = sum | 49'd1;
++            exp = exp + 9'sd1;
++          end
++          lz = 6'd48;
++          for (int i = 0; i < 48; i++) begin
++            if (sum[i]) lz = 6'(47 - i);
++          end
++          if ($signed({3'b0, lz}) < exp) begin
++            sum = sum << lz;
++            exp = exp - $signed({3'b0, lz});
++            mant = sum[46:37];
++            guard = sum[36];
++            sticky = |sum[35:0];
++            mant_r = {1'b0, mant} + ((guard && (sticky || mant[0])) ? 11'd1 : 11'd0);
++            if (mant_r[10]) begin
++              exp = exp + 9'sd1;
++              mant = 10'd0;
++            end else begin
++              mant = mant_r[9:0];
++            end
++            if (exp >= 9'sd31) res = {sign, 5'd31, 10'd0};
++            else if (exp <= 9'sd0) res = {sign, 15'd0};
++            else res = {sign, exp[4:0], mant};
++          end else begin
++            shs = exp - 9'sd1;
++            if (shs > 9'sd0) sum = sum << shs[5:0];
++            mant = sum[46:37];
++            guard = sum[36];
++            sticky = |sum[35:0];
++            mant_r = {1'b0, mant} + ((guard && (sticky || mant[0])) ? 11'd1 : 11'd0);
++            if (mant_r[10]) res = {sign, 5'd1, 10'd0};
++            else if (mant_r[9:0] == 10'd0) res = {sign, 15'd0};
++            else res = {sign, 5'd0, mant_r[9:0]};
++          end
++        end
++      end
++      return res;
++    endfunction
++
++    function automatic logic [15:0] fp16_sub(input logic [15:0] a, input logic [15:0] b);
++      return fp16_add(a, {~b[15], b[14:0]});
++    endfunction
++
++
+     always_comb begin : p_mul
++      logic [15:0] re_h, im_h;
+       r = '0;
++      re_h = '0;
++      im_h = '0;
+       unique case (op)
+         // Single-Width integer multiply instructions
+         VMUL: for (int l = 0; l < 2; l++) result_o[32*l +: 32] = mul_res.w64[l][31:0];
+@@ -225,6 +404,15 @@
+         // Single-Width integer multiply-add instructions
+         VMACC,
+         VMADD: for (int l = 0; l < 2; l++) result_o[32*l +: 32] = mul_res.w64[l][31:0] + opc.w32[l];
++        VFCMAC: for (int l = 0; l < 2; l++) begin
++          re_h = fp16_add(opc.w32[l][15:0],
++                          fp16_sub(fp16_mul(opa.w32[l][15:0], opb.w32[l][15:0]),
++                                   fp16_mul(opa.w32[l][31:16], opb.w32[l][31:16])));
++          im_h = fp16_add(opc.w32[l][31:16],
++                          fp16_add(fp16_mul(opa.w32[l][15:0], opb.w32[l][31:16]),
++                                   fp16_mul(opa.w32[l][31:16], opb.w32[l][15:0])));
++          result_o[32*l +: 32] = {im_h, re_h};
++        end
+         VNMSAC,
+         VNMSUB: for (int l = 0; l < 2; l++) begin
+             result_o[32*l +: 32] = -mul_res.w64[l][31:0] + opc.w32[l];
+--- a/hardware/Makefile
++++ b/hardware/Makefile
+@@ -225,7 +225,7 @@
+   --cc                                                                          \
+   $(if $(trace),--trace-fst -Wno-INSECURE,)                                     \
+   --top-module $(veril_top) &&                                                  \
+-	cd $(veril_library) && OBJCACHE='' make -j44 -f V$(veril_top).mk
++	cd $(veril_library) && OBJCACHE='' make -j10 -f V$(veril_top).mk
+ 
+ # Simulation
+ .PHONY: simv

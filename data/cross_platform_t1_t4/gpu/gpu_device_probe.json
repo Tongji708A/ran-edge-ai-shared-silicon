@@ -1,0 +1,15 @@
+{
+  "device_count_visible": 1,
+  "name": "NVIDIA GeForce RTX 5090",
+  "pci_bus_id": "0000:46:00.0",
+  "compute_capability": "12.0",
+  "multi_processor_count": 170,
+  "shared_mem_per_block": 49152,
+  "shared_mem_per_block_optin": 101376,
+  "shared_mem_per_multiprocessor": 102400,
+  "l2_cache_size_bytes": 100663296,
+  "total_global_mem_mib": 32109.0,
+  "nvml_init_rc": 0,
+  "idle_pre_context_watts": 9.346,
+  "idle_post_context_watts": 27.466
+}

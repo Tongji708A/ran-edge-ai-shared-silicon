@@ -1,0 +1,186 @@
+{
+  "date": "2026-11-19",
+  "campaign": "E5_Edge_AI_dApp_Shared_Silicon_and_Spectrum_Power_Audit",
+  "isolation_audit": {
+    "k3": "X100 pinned to idle CPU 4 (SPACEMIT_NO_HMP=1, 2.20 GHz); A100 registered via /proc/set_ai_thread (TID) on idle CPUs {8,10,12,14} (1.80 GHz, VLEN=1024, /dev/tcm O_RDWR + flock)",
+    "xeon6_gnrd": "Pinned to 100% OAI-free Core 9 (3.485 GHz active turbo), GCC 13 with native -mavx512fp16 -mamx-fp16 -mamx-bf16; oran-du verified active before and after; WireGuard user2 signed in and out",
+    "xeon6530": "Pinned to 100% idle Socket-0 Core 4 (2.100 GHz P1 locked), GCC 12.3 with native -mavx512fp16 -mamx-bf16 -mamx-int8",
+    "rtx5090": "Isolated GPU 1 (CUDA_VISIBLE_DEVICES=1, 0% co-tenant load, 2820-2895 MHz SM boost), native CUDA Graph capture eliminating Python eager overhead"
+  },
+  "native_codesign_findings_on_k3": {
+    "tcm_scalar_load_trap": "Linux /dev/tcm is mapped non-cacheable to scalar flh loads (~115-170 ns/read) and traps on misaligned vle16.v; placing small (<32 KB) scalar-broadcast weights in L1D while streaming 64B-aligned tensors from TCM via wide vle16.v accelerated Non-GEMM by 108x (929.42 -> 8.58 us) and dApp Actor by 30.4x (88.75 -> 2.92 us).",
+    "dwconv_vslide1down": "Replacing 9 unaligned row-offset loads with 3 64B-aligned vle16.v row loads + 6 in-register vfslide1down_vf shifts eliminated misaligned TCM traps and cut 3x3 DWConv latency by 99.9x (1227.96 -> 12.29 us).",
+    "lora_register_spill": "Reducing LoRA r=8 LMUL=2 accumulator tiling from 8-way (34/32 regs, spilling 256B vectors via vs2r.v) to 4-way (10/32 regs, 0 spills) reduced A100 latency by 22.4x (907.00 -> 40.58 us)."
+  },
+  "e5_workloads_us": {
+    "edge_slm_m1_gemv_512x512_fp16": {
+      "flops": 524288,
+      "weight_bytes": 524288,
+      "k3_x100_256b_1c": 32.79,
+      "k3_a100_1024b_1c_dram": 20.83,
+      "k3_a100_1024b_1c_tcm": 15.21,
+      "k3_a100_1024b_4pair_tcm": 3.76,
+      "xeon6_avx512_fp16_1c": 3.33,
+      "xeon6_amx_bf16_exact_r1_1c": 3.78,
+      "xeon6_amx_fp16_exact_r1_1c": 4.50,
+      "xeon6530_avx512_fp16_1c": 5.22,
+      "xeon6530_amx_bf16_exact_r1_1c": 5.55,
+      "rtx5090_b1_cudagraph_gpu": 6.81,
+      "rtx5090_b1_pcie_sync": 20.37,
+      "rtx5090_b64_cudagraph_per_stream": 0.071
+    },
+    "edge_slm_nongemm_rmsnorm_rope_attn_silu": {
+      "stages": "RMSNorm(512) + Planar_RoPE(512) + 8Head_KV_Attn_Softmax(L=256,dh=64) + Horner_SiLU(1024)",
+      "k3_x100_256b_1c": 23.21,
+      "k3_a100_1024b_1c_tcm": 8.58,
+      "xeon6_avx512_fp16_1c": 4.47,
+      "xeon6_amx_2d": null,
+      "xeon6530_avx512_fp16_1c": 5.59,
+      "xeon6530_amx_2d": null,
+      "rtx5090_b1_cudagraph_gpu": 18.80,
+      "rtx5090_b1_host_sync": 26.40
+    },
+    "edge_lora_r8_d512_t128": {
+      "shape": "T=128, d=512, r=8 (< K*=16)",
+      "k3_x100_256b_1c": 56.12,
+      "k3_a100_1024b_8way_spill_1c": 907.00,
+      "k3_a100_1024b_4way_tcm_1c": 40.58,
+      "xeon6_avx512_fp16_1c": 8.31,
+      "xeon6_amx_bf16_exact_1c": 11.05,
+      "xeon6_amx_fp16_exact_1c": 12.67,
+      "xeon6530_avx512_fp16_1c": 12.00,
+      "xeon6530_amx_bf16_exact_1c": 16.32,
+      "rtx5090_cudagraph_gpu": 6.16,
+      "rtx5090_host_sync": 12.89
+    },
+    "edge_dwconv3x3_c64_s256": {
+      "shape": "C=64, S=256, K=9 (< K*=16)",
+      "k3_x100_256b_1c": 13.62,
+      "k3_a100_1024b_unaligned_tcm_1c": 1227.96,
+      "k3_a100_1024b_vslide_tcm_1c": 12.29,
+      "xeon6_avx512_fp16_1c": 2.42,
+      "xeon6530_avx512_fp16_1c": 2.98,
+      "rtx5090_cudagraph_gpu": 4.74,
+      "rtx5090_host_sync": 13.12
+    },
+    "oran_dapp_ue_scheduler_16_32_8_n128": {
+      "shape": "Nctx=128 UE-PRB contexts, 16->32->8 FP16 MLP",
+      "k3_x100_256b_1c": 0.92,
+      "k3_a100_1024b_1c_tcm": 2.92,
+      "xeon6_avx512_fp16_1c": 0.70,
+      "xeon6_amx_bf16_exact_1c": 0.57,
+      "xeon6_amx_fp16_exact_1c": 0.65,
+      "xeon6530_avx512_fp16_1c": 1.01,
+      "xeon6530_amx_bf16_exact_1c": 0.81,
+      "rtx5090_resident_gpu": 6.15,
+      "rtx5090_pcie_e3_roundtrip": 18.40
+    }
+  },
+  "k3_guarded_slack_harvesting_1000slots_20mhz": {
+    "slot_budget_us": 500.0,
+    "guardrail_us": 465.0,
+    "phy_us": 248.0,
+    "deadline_misses_of_1000": 0,
+    "dapp_decisions_per_s": 2000,
+    "edge_slm_full_blocks_per_s_1core": 15988,
+    "equiv_32layer_slm_tokens_per_s_1core": 499.6
+  },
+  "spectrum_power_and_energy": [
+    {
+      "platform": "SpacemiT K3 (4x A100 1024b + TCM)",
+      "paradigm": "Ultra-Wide 1D Vector + Multi-Slice SRAM",
+      "active_power_w": 6.5,
+      "power_scope": "Active SoC envelope",
+      "realtime_served_bw_mhz": 40.0,
+      "slot_time_at_served_bw_us": 429.2,
+      "w_per_mhz": 0.163,
+      "uj_per_mhz_slot": 69.8,
+      "w_per_mhz_at_20m_1cell": 0.325,
+      "ai_cotenant_reuse": "Full (M=1 Edge-SLM, Non-GEMM, LoRA, dApp in slack)"
+    },
+    {
+      "platform": "Intel Xeon 6 SoC Pure-CPU (4C AVX512-FP16)",
+      "paradigm": "Med 1D Vector + OoO Cache",
+      "active_power_w": 29.4,
+      "power_scope": "RAPL PkgWatt (4C active PUSCH, idle 19.9 W)",
+      "realtime_served_bw_mhz": 40.0,
+      "slot_time_at_served_bw_us": 356.0,
+      "w_per_mhz": 0.735,
+      "uj_per_mhz_slot": 261.7,
+      "w_per_mhz_at_20m_1cell": 1.470,
+      "ai_cotenant_reuse": "Full (1D AVX512-FP16 + 2D AMX)"
+    },
+    {
+      "platform": "Intel Xeon 6 SoC + VRB2 (Legacy AVX2 Host + BBDEV)",
+      "paradigm": "Look-Aside FEC eASIC + Host Poll",
+      "active_power_w": 39.6,
+      "power_scope": "RAPL PkgWatt incl. DPDK BBDEV poll cores (+19.7 W delta)",
+      "realtime_served_bw_mhz": 40.0,
+      "slot_time_at_served_bw_us": 418.7,
+      "w_per_mhz": 0.990,
+      "uj_per_mhz_slot": 414.5,
+      "w_per_mhz_at_20m_1cell": 1.980,
+      "ai_cotenant_reuse": "None on VRB2 eASIC (0% AI offload; poll tax burns host)"
+    },
+    {
+      "platform": "Intel Xeon 6 SoC + VRB2 (Co-Designed AVX512-FP16 Host + BBDEV)",
+      "paradigm": "Co-Designed Host Vector + Look-Aside FEC",
+      "active_power_w": 39.6,
+      "power_scope": "RAPL PkgWatt incl. DPDK BBDEV poll cores",
+      "realtime_served_bw_mhz": 100.0,
+      "slot_time_at_served_bw_us": 268.1,
+      "w_per_mhz": 0.396,
+      "uj_per_mhz_slot": 106.2,
+      "w_per_mhz_at_20m_1cell": 1.980,
+      "ai_cotenant_reuse": "Host CPU only (VRB2 idle outside FEC)"
+    },
+    {
+      "platform": "Intel Xeon Gold 6530 (4C AVX512-FP16 @ 2.1 GHz)",
+      "paradigm": "Med 1D Vector + 2D AMX Server",
+      "active_power_w": 75.0,
+      "power_scope": "1-socket package active envelope",
+      "realtime_served_bw_mhz": 40.0,
+      "slot_time_at_served_bw_us": 379.0,
+      "w_per_mhz": 1.875,
+      "uj_per_mhz_slot": 710.6,
+      "w_per_mhz_at_20m_1cell": 3.750,
+      "ai_cotenant_reuse": "Full (1D AVX512-FP16 + 2D AMX)"
+    },
+    {
+      "platform": "AMD Threadripper 7960X Zen 4 (4C AVX-512)",
+      "paradigm": "Med 1D Vector + High-Clock OoO Cache",
+      "active_power_w": 85.0,
+      "power_scope": "Multi-CCD package active envelope",
+      "realtime_served_bw_mhz": 40.0,
+      "slot_time_at_served_bw_us": 305.0,
+      "w_per_mhz": 2.125,
+      "uj_per_mhz_slot": 648.1,
+      "w_per_mhz_at_20m_1cell": 4.250,
+      "ai_cotenant_reuse": "1D Vector + VNNI/BF16 (no FP16/AMX)"
+    },
+    {
+      "platform": "NVIDIA RTX 5090 (Single-Cell Edge, B=1, 100 MHz)",
+      "paradigm": "Discrete SIMT + Tensor Core GPU (Unbatched)",
+      "active_power_w": 108.9,
+      "power_scope": "Measured nvidia-smi B=1 CUDA Graph sync loop (25.5 W ctx floor; 3.5 W P8 unloaded)",
+      "realtime_served_bw_mhz": 100.0,
+      "slot_time_at_served_bw_us": 148.0,
+      "w_per_mhz": 1.089,
+      "uj_per_mhz_slot": 161.2,
+      "w_per_mhz_at_20m_1cell": 5.445,
+      "ai_cotenant_reuse": "High throughput if batched; PCIe/launch floor hurts B=1/dApp"
+    },
+    {
+      "platform": "NVIDIA RTX 5090 (Centralized O-Cloud Hub, B=64 x 40 MHz = 2,560 MHz)",
+      "paradigm": "Discrete SIMT + Tensor Core GPU (Centralized Multi-Cell)",
+      "active_power_w": 292.0,
+      "power_scope": "Measured nvidia-smi full multi-cell Tensor Core stream",
+      "realtime_served_bw_mhz": 2560.0,
+      "slot_time_at_served_bw_us": 499.0,
+      "w_per_mhz": 0.114,
+      "uj_per_mhz_slot": 56.9,
+      "w_per_mhz_at_20m_1cell": 5.445,
+      "ai_cotenant_reuse": "Full (cuPHY + batched LLM/AI via MIG/MPS)"
+    }
+  ]
+}

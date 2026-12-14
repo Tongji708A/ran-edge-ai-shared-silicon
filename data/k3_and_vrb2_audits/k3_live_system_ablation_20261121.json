@@ -1,0 +1,4395 @@
+{
+  "scope": "live 5G SA RFsim, K3 gNB and UE, Open5GS on BRJD313 WSL",
+  "status": "complete_as_measured_but_strict_cz_comparison_pending",
+  "config": {
+    "band": 78,
+    "prb": 106,
+    "center_frequency_hz": 3319680000,
+    "seed": 7,
+    "gnb_affinity": "4-7",
+    "gnb_pool": "existing four X100 pool",
+    "ue_layouts": {
+      "isolated": "0-3",
+      "shared": "0-7"
+    },
+    "random_traffic": "deterministic seeded payload per connection",
+    "qmczi": "adaptive live scheduler, recorded MAC snapshots; exact Qm/C/Z/I not held fixed",
+    "carrier": "RFsim live scheduler, seeded programs but OS and HARQ feedback differ across windows",
+    "rounds": 3,
+    "core_clock_khz": 2200000,
+    "frequency_a100_khz": 1800000,
+    "radio_slots": "recreated configuration, matched 7D1S2U; previous config hash not reproduced"
+  },
+  "timing": "TCP application window through UE TUN to UPF, includes drain; 12 RTT probes per window",
+  "board_power_w": null,
+  "power_scope": "unmeasured; sysfs exposes thermal/fan only",
+  "results": [
+    {
+      "run_id": "ue_isolated_dl_1",
+      "config": {
+        "band": 78,
+        "prb": 106,
+        "center_hz": 3319680000,
+        "numerology": 1,
+        "seed": 7,
+        "topology": "gnb-4-7_ue-0-3",
+        "direction": "dl",
+        "nominal_s": 8,
+        "gnB_cores": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "UE_affinity": "0-3",
+        "pool": "original 4 X100 worker configuration",
+        "traffic": "seeded xorshift TCP, acknowledged UL bytes, seeded Random(7) DL payload",
+        "freq_khz": 2200000
+      },
+      "cores": {
+        "gnb": "4-7",
+        "ue": "0-3"
+      },
+      "samples": 1,
+      "p50": 14.106001,
+      "p95": null,
+      "p99": null,
+      "max": 14.106001,
+      "unit": "Mbps",
+      "time_scope": "TCP connection window including drain",
+      "power_w": null,
+      "power_scope": "not measured",
+      "gnb_core_equivalent": 1.344440725926237,
+      "ue_core_equivalent": 3.176414193320579,
+      "ue_upf_icmp_rtt_ms": {
+        "samples": 12,
+        "p50": 106.0,
+        "p95": 237.0,
+        "p99": 237.0,
+        "max": 237.0
+      },
+      "raw_traffic": "bytes=16449536 duration_s=9.329100 mbps=14.106001\n",
+      "raw_ping": "PING 10.45.0.1 (10.45.0.1) from 10.45.0.17 oaitun_ue1: 56(84) bytes of data.\n64 bytes from 10.45.0.1: icmp_seq=1 ttl=64 time=114 ms\n64 bytes from 10.45.0.1: icmp_seq=2 ttl=64 time=81.9 ms\n64 bytes from 10.45.0.1: icmp_seq=3 ttl=64 time=237 ms\n64 bytes from 10.45.0.1: icmp_seq=4 ttl=64 time=61.7 ms\n64 bytes from 10.45.0.1: icmp_seq=5 ttl=64 time=87.8 ms\n64 bytes from 10.45.0.1: icmp_seq=6 ttl=64 time=119 ms\n64 bytes from 10.45.0.1: icmp_seq=7 ttl=64 time=78.8 ms\n64 bytes from 10.45.0.1: icmp_seq=8 ttl=64 time=101 ms\n64 bytes from 10.45.0.1: icmp_seq=9 ttl=64 time=121 ms\n64 bytes from 10.45.0.1: icmp_seq=10 ttl=64 time=113 ms\n64 bytes from 10.45.0.1: icmp_seq=11 ttl=64 time=117 ms\n64 bytes from 10.45.0.1: icmp_seq=12 ttl=64 time=106 ms\n\n--- 10.45.0.1 ping statistics ---\n12 packets transmitted, 12 received, 0% packet loss, time 5508ms\nrtt min/avg/max/mdev = 61.724/111.484/237.289/41.956 ms\n",
+      "thread_affinities": {
+        "gnb_start": {
+          "94462": "4-7",
+          "94464": "4-7",
+          "94465": "4-7",
+          "94466": "4-7",
+          "94467": "4-7",
+          "94468": "4-7",
+          "94469": "4-7",
+          "94470": "4-7",
+          "94471": "4-7",
+          "94472": "4-7",
+          "94473": "4-7",
+          "94474": "4-7",
+          "94475": "4-7",
+          "94476": "4-7",
+          "94477": "4-7",
+          "94478": "4-7",
+          "94479": "4-7",
+          "94520": "4-7",
+          "94521": "4-7",
+          "94522": "4-7",
+          "94523": "4-7",
+          "94524": "4-7",
+          "94525": "4-7",
+          "94526": "4-7",
+          "94527": "4-7",
+          "94528": "4-7",
+          "94529": "4-7",
+          "94530": "4-7"
+        },
+        "ue_start": {
+          "94566": "0-3",
+          "94570": "0-3",
+          "94571": "0-3",
+          "94572": "0-3",
+          "94573": "0-3",
+          "94574": "0-3",
+          "94575": "0-3",
+          "94576": "0-3",
+          "94577": "0-3",
+          "94578": "0-3",
+          "94579": "0-3",
+          "94580": "0-3",
+          "94581": "0-3",
+          "94582": "0-3",
+          "94583": "0-3",
+          "94584": "0-3",
+          "94585": "0-3",
+          "94586": "0-3",
+          "94587": "0-3",
+          "94588": "0-3",
+          "94594": "0-3",
+          "94597": "0-3",
+          "94598": "0-3",
+          "94599": "0-3",
+          "94600": "0-3",
+          "94601": "0-3",
+          "94602": "0-3",
+          "94603": "0-3",
+          "94604": "0-3",
+          "94863": "0-3"
+        },
+        "gnb_end": {
+          "94462": "4-7",
+          "94464": "4-7",
+          "94465": "4-7",
+          "94466": "4-7",
+          "94467": "4-7",
+          "94468": "4-7",
+          "94469": "4-7",
+          "94470": "4-7",
+          "94471": "4-7",
+          "94472": "4-7",
+          "94473": "4-7",
+          "94474": "4-7",
+          "94475": "4-7",
+          "94476": "4-7",
+          "94477": "4-7",
+          "94478": "4-7",
+          "94479": "4-7",
+          "94520": "4-7",
+          "94521": "4-7",
+          "94522": "4-7",
+          "94523": "4-7",
+          "94524": "4-7",
+          "94525": "4-7",
+          "94526": "4-7",
+          "94527": "4-7",
+          "94528": "4-7",
+          "94529": "4-7",
+          "94530": "4-7"
+        },
+        "ue_end": {
+          "94566": "0-3",
+          "94570": "0-3",
+          "94571": "0-3",
+          "94572": "0-3",
+          "94573": "0-3",
+          "94574": "0-3",
+          "94575": "0-3",
+          "94576": "0-3",
+          "94577": "0-3",
+          "94578": "0-3",
+          "94579": "0-3",
+          "94580": "0-3",
+          "94581": "0-3",
+          "94582": "0-3",
+          "94583": "0-3",
+          "94584": "0-3",
+          "94585": "0-3",
+          "94586": "0-3",
+          "94587": "0-3",
+          "94588": "0-3",
+          "94594": "0-3",
+          "94597": "0-3",
+          "94598": "0-3",
+          "94599": "0-3",
+          "94600": "0-3",
+          "94601": "0-3",
+          "94602": "0-3",
+          "94603": "0-3",
+          "94604": "0-3",
+          "94863": "0-3"
+        }
+      },
+      "temperature_c": 59.0,
+      "mac_before": "=== Cell 0 ===\nUE RNTI 9f85 PCI 0 CellID 12345678 CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (9 meas)\nUE 9f85: dlsch_rounds 1856/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 20.0+0.0) RSSI -128.0, BLER 0.00000 MCS (0) 12 (Qm 4) CCE fail 0\nUE 9f85: ulsch_rounds 1810/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 1 (Qm 2 deltaMCS 0) NPRB 5 SNR 23.1 (+3.1) RSSI -41.9 CCE fail 0\nUE 9f85: LCID 1,2,4, goodput DL    0.00 UL    0.13 Mbps\n\n",
+      "mac_after": "=== Cell 0 ===\nUE RNTI 9f85 PCI 0 CellID 12345678 CU-UE-ID 1 in-sync PH 55 dB PCMAX 19 dBm, average RSRP -43 (4 meas)\nUE 9f85: dlsch_rounds 4014/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 20.0+0.0) RSSI -128.0, BLER 0.00000 MCS (0) 28 (Qm 6) CCE fail 0\nUE 9f85: ulsch_rounds 2385/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 28 (Qm 6 deltaMCS 0) NPRB 26 SNR 23.0 (+3.0) RSSI -41.2 CCE fail 0\nUE 9f85: LCID 1,2,4, goodput DL   57.60 UL    1.13 Mbps\n\n"
+    },
+    {
+      "run_id": "ue_isolated_ul_1",
+      "config": {
+        "band": 78,
+        "prb": 106,
+        "center_hz": 3319680000,
+        "numerology": 1,
+        "seed": 7,
+        "topology": "gnb-4-7_ue-0-3",
+        "direction": "ul",
+        "nominal_s": 8,
+        "gnB_cores": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "UE_affinity": "0-3",
+        "pool": "original 4 X100 worker configuration",
+        "traffic": "seeded xorshift TCP, acknowledged UL bytes, seeded Random(7) DL payload",
+        "freq_khz": 2200000
+      },
+      "cores": {
+        "gnb": "4-7",
+        "ue": "0-3"
+      },
+      "samples": 1,
+      "p50": 11.847353,
+      "p95": null,
+      "p99": null,
+      "max": 11.847353,
+      "unit": "Mbps",
+      "time_scope": "TCP connection window including drain",
+      "power_w": null,
+      "power_scope": "not measured",
+      "gnb_core_equivalent": 2.582915711471033,
+      "ue_core_equivalent": 2.3439579921591625,
+      "ue_upf_icmp_rtt_ms": {
+        "samples": 12,
+        "p50": 159.0,
+        "p95": 481.0,
+        "p99": 481.0,
+        "max": 481.0
+      },
+      "raw_traffic": "bytes=13500416 duration_s=9.116241 mbps=11.847353\n",
+      "raw_ping": "PING 10.45.0.1 (10.45.0.1) from 10.45.0.17 oaitun_ue1: 56(84) bytes of data.\n64 bytes from 10.45.0.1: icmp_seq=1 ttl=64 time=62.5 ms\n64 bytes from 10.45.0.1: icmp_seq=2 ttl=64 time=236 ms\n64 bytes from 10.45.0.1: icmp_seq=3 ttl=64 time=154 ms\n64 bytes from 10.45.0.1: icmp_seq=4 ttl=64 time=481 ms\n64 bytes from 10.45.0.1: icmp_seq=5 ttl=64 time=154 ms\n64 bytes from 10.45.0.1: icmp_seq=6 ttl=64 time=159 ms\n64 bytes from 10.45.0.1: icmp_seq=7 ttl=64 time=137 ms\n64 bytes from 10.45.0.1: icmp_seq=8 ttl=64 time=159 ms\n64 bytes from 10.45.0.1: icmp_seq=9 ttl=64 time=179 ms\n64 bytes from 10.45.0.1: icmp_seq=10 ttl=64 time=197 ms\n64 bytes from 10.45.0.1: icmp_seq=11 ttl=64 time=215 ms\n64 bytes from 10.45.0.1: icmp_seq=12 ttl=64 time=265 ms\n\n--- 10.45.0.1 ping statistics ---\n12 packets transmitted, 12 received, 0% packet loss, time 5516ms\nrtt min/avg/max/mdev = 62.493/199.845/480.697/98.137 ms\n",
+      "thread_affinities": {
+        "gnb_start": {
+          "94462": "4-7",
+          "94464": "4-7",
+          "94465": "4-7",
+          "94466": "4-7",
+          "94467": "4-7",
+          "94468": "4-7",
+          "94469": "4-7",
+          "94470": "4-7",
+          "94471": "4-7",
+          "94472": "4-7",
+          "94473": "4-7",
+          "94474": "4-7",
+          "94475": "4-7",
+          "94476": "4-7",
+          "94477": "4-7",
+          "94478": "4-7",
+          "94479": "4-7",
+          "94520": "4-7",
+          "94521": "4-7",
+          "94522": "4-7",
+          "94523": "4-7",
+          "94524": "4-7",
+          "94525": "4-7",
+          "94526": "4-7",
+          "94527": "4-7",
+          "94528": "4-7",
+          "94529": "4-7",
+          "94530": "4-7"
+        },
+        "ue_start": {
+          "94566": "0-3",
+          "94570": "0-3",
+          "94571": "0-3",
+          "94572": "0-3",
+          "94573": "0-3",
+          "94574": "0-3",
+          "94575": "0-3",
+          "94576": "0-3",
+          "94577": "0-3",
+          "94578": "0-3",
+          "94579": "0-3",
+          "94580": "0-3",
+          "94581": "0-3",
+          "94582": "0-3",
+          "94583": "0-3",
+          "94584": "0-3",
+          "94585": "0-3",
+          "94586": "0-3",
+          "94587": "0-3",
+          "94588": "0-3",
+          "94594": "0-3",
+          "94597": "0-3",
+          "94598": "0-3",
+          "94599": "0-3",
+          "94600": "0-3",
+          "94601": "0-3",
+          "94602": "0-3",
+          "94603": "0-3",
+          "94604": "0-3",
+          "94863": "0-3"
+        },
+        "gnb_end": {
+          "94462": "4-7",
+          "94464": "4-7",
+          "94465": "4-7",
+          "94466": "4-7",
+          "94467": "4-7",
+          "94468": "4-7",
+          "94469": "4-7",
+          "94470": "4-7",
+          "94471": "4-7",
+          "94472": "4-7",
+          "94473": "4-7",
+          "94474": "4-7",
+          "94475": "4-7",
+          "94476": "4-7",
+          "94477": "4-7",
+          "94478": "4-7",
+          "94479": "4-7",
+          "94520": "4-7",
+          "94521": "4-7",
+          "94522": "4-7",
+          "94523": "4-7",
+          "94524": "4-7",
+          "94525": "4-7",
+          "94526": "4-7",
+          "94527": "4-7",
+          "94528": "4-7",
+          "94529": "4-7",
+          "94530": "4-7"
+        },
+        "ue_end": {
+          "94566": "0-3",
+          "94570": "0-3",
+          "94571": "0-3",
+          "94572": "0-3",
+          "94573": "0-3",
+          "94574": "0-3",
+          "94575": "0-3",
+          "94576": "0-3",
+          "94577": "0-3",
+          "94578": "0-3",
+          "94579": "0-3",
+          "94580": "0-3",
+          "94581": "0-3",
+          "94582": "0-3",
+          "94583": "0-3",
+          "94584": "0-3",
+          "94585": "0-3",
+          "94586": "0-3",
+          "94587": "0-3",
+          "94588": "0-3",
+          "94594": "0-3",
+          "94597": "0-3",
+          "94598": "0-3",
+          "94599": "0-3",
+          "94600": "0-3",
+          "94601": "0-3",
+          "94602": "0-3",
+          "94603": "0-3",
+          "94604": "0-3",
+          "94863": "0-3"
+        }
+      },
+      "temperature_c": 59.0,
+      "mac_before": "=== Cell 0 ===\nUE RNTI 9f85 PCI 0 CellID 12345678 CU-UE-ID 1 in-sync PH 48 dB PCMAX 19 dBm, average RSRP -43 (3 meas)\nUE 9f85: dlsch_rounds 4202/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 20.0+0.0) RSSI -128.0, BLER 0.00000 MCS (0) 26 (Qm 6) CCE fail 0\nUE 9f85: ulsch_rounds 2433/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 19 (Qm 6 deltaMCS 0) NPRB 5 SNR 22.6 (+2.6) RSSI -41.4 CCE fail 0\nUE 9f85: LCID 1,2,4, goodput DL   11.08 UL    0.63 Mbps\n\n",
+      "mac_after": "=== Cell 0 ===\nUE RNTI 9f85 PCI 0 CellID 12345678 CU-UE-ID 1 in-sync PH 61 dB PCMAX 19 dBm, average RSRP -43 (4 meas)\nUE 9f85: dlsch_rounds 5820/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 20.0+0.0) RSSI -128.0, BLER 0.00000 MCS (0) 28 (Qm 6) CCE fail 0\nUE 9f85: ulsch_rounds 4382/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 28 (Qm 6 deltaMCS 0) NPRB 106 SNR 22.5 (+2.5) RSSI -41.4 CCE fail 0\nUE 9f85: LCID 1,2,4, goodput DL    1.98 UL   28.93 Mbps\n\n"
+    },
+    {
+      "run_id": "ue_shared_dl_1",
+      "config": {
+        "band": 78,
+        "prb": 106,
+        "center_hz": 3319680000,
+        "numerology": 1,
+        "seed": 7,
+        "topology": "gnb-4-7_ue-0-7",
+        "direction": "dl",
+        "nominal_s": 8,
+        "gnB_cores": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "UE_affinity": "0-7",
+        "pool": "original 4 X100 worker configuration",
+        "traffic": "seeded xorshift TCP, acknowledged UL bytes, seeded Random(7) DL payload",
+        "freq_khz": 2200000
+      },
+      "cores": {
+        "gnb": "4-7",
+        "ue": "0-7"
+      },
+      "samples": 1,
+      "p50": 27.437336,
+      "p95": null,
+      "p99": null,
+      "max": 27.437336,
+      "unit": "Mbps",
+      "time_scope": "TCP connection window including drain",
+      "power_w": null,
+      "power_scope": "not measured",
+      "gnb_core_equivalent": 1.5783064738435282,
+      "ue_core_equivalent": 4.843152155755541,
+      "ue_upf_icmp_rtt_ms": {
+        "samples": 12,
+        "p50": 215.0,
+        "p95": 317.0,
+        "p99": 317.0,
+        "max": 317.0
+      },
+      "raw_traffic": "bytes=32374784 duration_s=9.439629 mbps=27.437336\n",
+      "raw_ping": "PING 10.45.0.1 (10.45.0.1) from 10.45.0.17 oaitun_ue1: 56(84) bytes of data.\n64 bytes from 10.45.0.1: icmp_seq=1 ttl=64 time=60.2 ms\n64 bytes from 10.45.0.1: icmp_seq=2 ttl=64 time=106 ms\n64 bytes from 10.45.0.1: icmp_seq=3 ttl=64 time=151 ms\n64 bytes from 10.45.0.1: icmp_seq=4 ttl=64 time=148 ms\n64 bytes from 10.45.0.1: icmp_seq=5 ttl=64 time=189 ms\n64 bytes from 10.45.0.1: icmp_seq=6 ttl=64 time=215 ms\n64 bytes from 10.45.0.1: icmp_seq=7 ttl=64 time=238 ms\n64 bytes from 10.45.0.1: icmp_seq=8 ttl=64 time=260 ms\n64 bytes from 10.45.0.1: icmp_seq=9 ttl=64 time=283 ms\n64 bytes from 10.45.0.1: icmp_seq=10 ttl=64 time=316 ms\n64 bytes from 10.45.0.1: icmp_seq=11 ttl=64 time=317 ms\n64 bytes from 10.45.0.1: icmp_seq=12 ttl=64 time=237 ms\n\n--- 10.45.0.1 ping statistics ---\n12 packets transmitted, 12 received, 0% packet loss, time 5519ms\nrtt min/avg/max/mdev = 60.221/210.012/317.021/78.133 ms\n",
+      "thread_affinities": {
+        "gnb_start": {
+          "94462": "4-7",
+          "94464": "4-7",
+          "94465": "4-7",
+          "94466": "4-7",
+          "94467": "4-7",
+          "94468": "4-7",
+          "94469": "4-7",
+          "94470": "4-7",
+          "94471": "4-7",
+          "94472": "4-7",
+          "94473": "4-7",
+          "94474": "4-7",
+          "94475": "4-7",
+          "94476": "4-7",
+          "94477": "4-7",
+          "94478": "4-7",
+          "94479": "4-7",
+          "94520": "4-7",
+          "94521": "4-7",
+          "94522": "4-7",
+          "94523": "4-7",
+          "94524": "4-7",
+          "94525": "4-7",
+          "94526": "4-7",
+          "94527": "4-7",
+          "94528": "4-7",
+          "94529": "4-7",
+          "94530": "4-7"
+        },
+        "ue_start": {
+          "94566": "0-7",
+          "94570": "0-7",
+          "94571": "0-7",
+          "94572": "0-7",
+          "94573": "0-7",
+          "94574": "0-7",
+          "94575": "0-7",
+          "94576": "0-7",
+          "94577": "0-7",
+          "94578": "0-7",
+          "94579": "0-7",
+          "94580": "0-7",
+          "94581": "0-7",
+          "94582": "0-7",
+          "94583": "0-7",
+          "94584": "0-7",
+          "94585": "0-7",
+          "94586": "0-7",
+          "94587": "0-7",
+          "94588": "0-7",
+          "94594": "0-7",
+          "94597": "0-7",
+          "94598": "0-7",
+          "94599": "0-7",
+          "94600": "0-7",
+          "94601": "0-7",
+          "94602": "0-7",
+          "94603": "0-7",
+          "94604": "0-7",
+          "94863": "0-7"
+        },
+        "gnb_end": {
+          "94462": "4-7",
+          "94464": "4-7",
+          "94465": "4-7",
+          "94466": "4-7",
+          "94467": "4-7",
+          "94468": "4-7",
+          "94469": "4-7",
+          "94470": "4-7",
+          "94471": "4-7",
+          "94472": "4-7",
+          "94473": "4-7",
+          "94474": "4-7",
+          "94475": "4-7",
+          "94476": "4-7",
+          "94477": "4-7",
+          "94478": "4-7",
+          "94479": "4-7",
+          "94520": "4-7",
+          "94521": "4-7",
+          "94522": "4-7",
+          "94523": "4-7",
+          "94524": "4-7",
+          "94525": "4-7",
+          "94526": "4-7",
+          "94527": "4-7",
+          "94528": "4-7",
+          "94529": "4-7",
+          "94530": "4-7"
+        },
+        "ue_end": {
+          "94566": "0-7",
+          "94570": "0-7",
+          "94571": "0-7",
+          "94572": "0-7",
+          "94573": "0-7",
+          "94574": "0-7",
+          "94575": "0-7",
+          "94576": "0-7",
+          "94577": "0-7",
+          "94578": "0-7",
+          "94579": "0-7",
+          "94580": "0-7",
+          "94581": "0-7",
+          "94582": "0-7",
+          "94583": "0-7",
+          "94584": "0-7",
+          "94585": "0-7",
+          "94586": "0-7",
+          "94587": "0-7",
+          "94588": "0-7",
+          "94594": "0-7",
+          "94597": "0-7",
+          "94598": "0-7",
+          "94599": "0-7",
+          "94600": "0-7",
+          "94601": "0-7",
+          "94602": "0-7",
+          "94603": "0-7",
+          "94604": "0-7",
+          "94863": "0-7"
+        }
+      },
+      "temperature_c": 59.0,
+      "mac_before": "=== Cell 0 ===\nUE RNTI 9f85 PCI 0 CellID 12345678 CU-UE-ID 1 in-sync PH 48 dB PCMAX 19 dBm, average RSRP -43 (3 meas)\nUE 9f85: dlsch_rounds 6032/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 20.0+0.0) RSSI -128.0, BLER 0.00000 MCS (0) 27 (Qm 6) CCE fail 0\nUE 9f85: ulsch_rounds 4617/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 22 (Qm 6 deltaMCS 0) NPRB 5 SNR 22.1 (+2.1) RSSI -41.3 CCE fail 0\nUE 9f85: LCID 1,2,4, goodput DL    0.54 UL   18.29 Mbps\n\n",
+      "mac_after": "=== Cell 0 ===\nUE RNTI 9f85 PCI 0 CellID 12345678 CU-UE-ID 1 in-sync PH 61 dB PCMAX 19 dBm, average RSRP -43 (4 meas)\nUE 9f85: dlsch_rounds 9584/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 20.0+0.0) RSSI -128.0, BLER 0.00000 MCS (0) 28 (Qm 6) CCE fail 0\nUE 9f85: ulsch_rounds 5202/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 28 (Qm 6 deltaMCS 0) NPRB 19 SNR 24.3 (+4.3) RSSI -41.4 CCE fail 0\nUE 9f85: LCID 1,2,4, goodput DL   87.50 UL    3.87 Mbps\n\n"
+    },
+    {
+      "run_id": "ue_shared_ul_1",
+      "config": {
+        "band": 78,
+        "prb": 106,
+        "center_hz": 3319680000,
+        "numerology": 1,
+        "seed": 7,
+        "topology": "gnb-4-7_ue-0-7",
+        "direction": "ul",
+        "nominal_s": 8,
+        "gnB_cores": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "UE_affinity": "0-7",
+        "pool": "original 4 X100 worker configuration",
+        "traffic": "seeded xorshift TCP, acknowledged UL bytes, seeded Random(7) DL payload",
+        "freq_khz": 2200000
+      },
+      "cores": {
+        "gnb": "4-7",
+        "ue": "0-7"
+      },
+      "samples": 1,
+      "p50": 11.685654,
+      "p95": null,
+      "p99": null,
+      "max": 11.685654,
+      "unit": "Mbps",
+      "time_scope": "TCP connection window including drain",
+      "power_w": null,
+      "power_scope": "not measured",
+      "gnb_core_equivalent": 2.6577776043466557,
+      "ue_core_equivalent": 2.4500510066262793,
+      "ue_upf_icmp_rtt_ms": {
+        "samples": 12,
+        "p50": 136.0,
+        "p95": 233.0,
+        "p99": 233.0,
+        "max": 233.0
+      },
+      "raw_traffic": "bytes=12910592 duration_s=8.838593 mbps=11.685654\n",
+      "raw_ping": "PING 10.45.0.1 (10.45.0.1) from 10.45.0.17 oaitun_ue1: 56(84) bytes of data.\n64 bytes from 10.45.0.1: icmp_seq=1 ttl=64 time=51.4 ms\n64 bytes from 10.45.0.1: icmp_seq=2 ttl=64 time=202 ms\n64 bytes from 10.45.0.1: icmp_seq=3 ttl=64 time=101 ms\n64 bytes from 10.45.0.1: icmp_seq=4 ttl=64 time=134 ms\n64 bytes from 10.45.0.1: icmp_seq=5 ttl=64 time=123 ms\n64 bytes from 10.45.0.1: icmp_seq=6 ttl=64 time=147 ms\n64 bytes from 10.45.0.1: icmp_seq=7 ttl=64 time=128 ms\n64 bytes from 10.45.0.1: icmp_seq=8 ttl=64 time=137 ms\n64 bytes from 10.45.0.1: icmp_seq=9 ttl=64 time=136 ms\n64 bytes from 10.45.0.1: icmp_seq=10 ttl=64 time=182 ms\n64 bytes from 10.45.0.1: icmp_seq=11 ttl=64 time=208 ms\n64 bytes from 10.45.0.1: icmp_seq=12 ttl=64 time=233 ms\n\n--- 10.45.0.1 ping statistics ---\n12 packets transmitted, 12 received, 0% packet loss, time 5513ms\nrtt min/avg/max/mdev = 51.360/148.534/233.025/48.138 ms\n",
+      "thread_affinities": {
+        "gnb_start": {
+          "94462": "4-7",
+          "94464": "4-7",
+          "94465": "4-7",
+          "94466": "4-7",
+          "94467": "4-7",
+          "94468": "4-7",
+          "94469": "4-7",
+          "94470": "4-7",
+          "94471": "4-7",
+          "94472": "4-7",
+          "94473": "4-7",
+          "94474": "4-7",
+          "94475": "4-7",
+          "94476": "4-7",
+          "94477": "4-7",
+          "94478": "4-7",
+          "94479": "4-7",
+          "94520": "4-7",
+          "94521": "4-7",
+          "94522": "4-7",
+          "94523": "4-7",
+          "94524": "4-7",
+          "94525": "4-7",
+          "94526": "4-7",
+          "94527": "4-7",
+          "94528": "4-7",
+          "94529": "4-7",
+          "94530": "4-7"
+        },
+        "ue_start": {
+          "94566": "0-7",
+          "94570": "0-7",
+          "94571": "0-7",
+          "94572": "0-7",
+          "94573": "0-7",
+          "94574": "0-7",
+          "94575": "0-7",
+          "94576": "0-7",
+          "94577": "0-7",
+          "94578": "0-7",
+          "94579": "0-7",
+          "94580": "0-7",
+          "94581": "0-7",
+          "94582": "0-7",
+          "94583": "0-7",
+          "94584": "0-7",
+          "94585": "0-7",
+          "94586": "0-7",
+          "94587": "0-7",
+          "94588": "0-7",
+          "94594": "0-7",
+          "94597": "0-7",
+          "94598": "0-7",
+          "94599": "0-7",
+          "94600": "0-7",
+          "94601": "0-7",
+          "94602": "0-7",
+          "94603": "0-7",
+          "94604": "0-7",
+          "94863": "0-7"
+        },
+        "gnb_end": {
+          "94462": "4-7",
+          "94464": "4-7",
+          "94465": "4-7",
+          "94466": "4-7",
+          "94467": "4-7",
+          "94468": "4-7",
+          "94469": "4-7",
+          "94470": "4-7",
+          "94471": "4-7",
+          "94472": "4-7",
+          "94473": "4-7",
+          "94474": "4-7",
+          "94475": "4-7",
+          "94476": "4-7",
+          "94477": "4-7",
+          "94478": "4-7",
+          "94479": "4-7",
+          "94520": "4-7",
+          "94521": "4-7",
+          "94522": "4-7",
+          "94523": "4-7",
+          "94524": "4-7",
+          "94525": "4-7",
+          "94526": "4-7",
+          "94527": "4-7",
+          "94528": "4-7",
+          "94529": "4-7",
+          "94530": "4-7"
+        },
+        "ue_end": {
+          "94566": "0-7",
+          "94570": "0-7",
+          "94571": "0-7",
+          "94572": "0-7",
+          "94573": "0-7",
+          "94574": "0-7",
+          "94575": "0-7",
+          "94576": "0-7",
+          "94577": "0-7",
+          "94578": "0-7",
+          "94579": "0-7",
+          "94580": "0-7",
+          "94581": "0-7",
+          "94582": "0-7",
+          "94583": "0-7",
+          "94584": "0-7",
+          "94585": "0-7",
+          "94586": "0-7",
+          "94587": "0-7",
+          "94588": "0-7",
+          "94594": "0-7",
+          "94597": "0-7",
+          "94598": "0-7",
+          "94599": "0-7",
+          "94600": "0-7",
+          "94601": "0-7",
+          "94602": "0-7",
+          "94603": "0-7",
+          "94604": "0-7",
+          "94863": "0-7"
+        }
+      },
+      "temperature_c": 59.0,
+      "mac_before": "=== Cell 0 ===\nUE RNTI 9f85 PCI 0 CellID 12345678 CU-UE-ID 1 in-sync PH 48 dB PCMAX 19 dBm, average RSRP -43 (4 meas)\nUE 9f85: dlsch_rounds 9792/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 20.0+0.0) RSSI -128.0, BLER 0.00000 MCS (0) 26 (Qm 6) CCE fail 0\nUE 9f85: ulsch_rounds 5255/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 18 (Qm 6 deltaMCS 0) NPRB 5 SNR 22.2 (+2.2) RSSI -41.3 CCE fail 0\nUE 9f85: LCID 1,2,4, goodput DL   13.72 UL    1.88 Mbps\n\n",
+      "mac_after": "=== Cell 0 ===\nUE RNTI 9f85 PCI 0 CellID 12345678 CU-UE-ID 1 in-sync PH 61 dB PCMAX 19 dBm, average RSRP -43 (5 meas)\nUE 9f85: dlsch_rounds 11538/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 20.0+0.0) RSSI -128.0, BLER 0.00000 MCS (0) 28 (Qm 6) CCE fail 0\nUE 9f85: ulsch_rounds 7304/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 28 (Qm 6 deltaMCS 0) NPRB 94 SNR 23.6 (+3.6) RSSI -41.5 CCE fail 0\nUE 9f85: LCID 1,2,4, goodput DL    2.21 UL   29.17 Mbps\n\n"
+    },
+    {
+      "run_id": "ue_shared_dl_2",
+      "config": {
+        "band": 78,
+        "prb": 106,
+        "center_hz": 3319680000,
+        "numerology": 1,
+        "seed": 7,
+        "topology": "gnb-4-7_ue-0-7",
+        "direction": "dl",
+        "nominal_s": 8,
+        "gnB_cores": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "UE_affinity": "0-7",
+        "pool": "original 4 X100 worker configuration",
+        "traffic": "seeded xorshift TCP, acknowledged UL bytes, seeded Random(7) DL payload",
+        "freq_khz": 2200000
+      },
+      "cores": {
+        "gnb": "4-7",
+        "ue": "0-7"
+      },
+      "samples": 1,
+      "p50": 24.714996,
+      "p95": null,
+      "p99": null,
+      "max": 24.714996,
+      "unit": "Mbps",
+      "time_scope": "TCP connection window including drain",
+      "power_w": null,
+      "power_scope": "not measured",
+      "gnb_core_equivalent": 1.5651129991752755,
+      "ue_core_equivalent": 4.565092317401887,
+      "ue_upf_icmp_rtt_ms": {
+        "samples": 12,
+        "p50": 114.0,
+        "p95": 233.0,
+        "p99": 233.0,
+        "max": 233.0
+      },
+      "raw_traffic": "bytes=28573696 duration_s=9.249023 mbps=24.714996\n",
+      "raw_ping": "PING 10.45.0.1 (10.45.0.1) from 10.45.0.17 oaitun_ue1: 56(84) bytes of data.\n64 bytes from 10.45.0.1: icmp_seq=1 ttl=64 time=24.8 ms\n64 bytes from 10.45.0.1: icmp_seq=2 ttl=64 time=44.7 ms\n64 bytes from 10.45.0.1: icmp_seq=3 ttl=64 time=187 ms\n64 bytes from 10.45.0.1: icmp_seq=4 ttl=64 time=65.2 ms\n64 bytes from 10.45.0.1: icmp_seq=5 ttl=64 time=71.3 ms\n64 bytes from 10.45.0.1: icmp_seq=6 ttl=64 time=108 ms\n64 bytes from 10.45.0.1: icmp_seq=7 ttl=64 time=114 ms\n64 bytes from 10.45.0.1: icmp_seq=8 ttl=64 time=127 ms\n64 bytes from 10.45.0.1: icmp_seq=9 ttl=64 time=150 ms\n64 bytes from 10.45.0.1: icmp_seq=10 ttl=64 time=179 ms\n64 bytes from 10.45.0.1: icmp_seq=11 ttl=64 time=205 ms\n64 bytes from 10.45.0.1: icmp_seq=12 ttl=64 time=233 ms\n\n--- 10.45.0.1 ping statistics ---\n12 packets transmitted, 12 received, 0% packet loss, time 5516ms\nrtt min/avg/max/mdev = 24.831/125.660/232.969/63.716 ms\n",
+      "thread_affinities": {
+        "gnb_start": {
+          "94462": "4-7",
+          "94464": "4-7",
+          "94465": "4-7",
+          "94466": "4-7",
+          "94467": "4-7",
+          "94468": "4-7",
+          "94469": "4-7",
+          "94470": "4-7",
+          "94471": "4-7",
+          "94472": "4-7",
+          "94473": "4-7",
+          "94474": "4-7",
+          "94475": "4-7",
+          "94476": "4-7",
+          "94477": "4-7",
+          "94478": "4-7",
+          "94479": "4-7",
+          "94520": "4-7",
+          "94521": "4-7",
+          "94522": "4-7",
+          "94523": "4-7",
+          "94524": "4-7",
+          "94525": "4-7",
+          "94526": "4-7",
+          "94527": "4-7",
+          "94528": "4-7",
+          "94529": "4-7",
+          "94530": "4-7"
+        },
+        "ue_start": {
+          "94566": "0-7",
+          "94570": "0-7",
+          "94571": "0-7",
+          "94572": "0-7",
+          "94573": "0-7",
+          "94574": "0-7",
+          "94575": "0-7",
+          "94576": "0-7",
+          "94577": "0-7",
+          "94578": "0-7",
+          "94579": "0-7",
+          "94580": "0-7",
+          "94581": "0-7",
+          "94582": "0-7",
+          "94583": "0-7",
+          "94584": "0-7",
+          "94585": "0-7",
+          "94586": "0-7",
+          "94587": "0-7",
+          "94588": "0-7",
+          "94594": "0-7",
+          "94597": "0-7",
+          "94598": "0-7",
+          "94599": "0-7",
+          "94600": "0-7",
+          "94601": "0-7",
+          "94602": "0-7",
+          "94603": "0-7",
+          "94604": "0-7",
+          "94863": "0-7"
+        },
+        "gnb_end": {
+          "94462": "4-7",
+          "94464": "4-7",
+          "94465": "4-7",
+          "94466": "4-7",
+          "94467": "4-7",
+          "94468": "4-7",
+          "94469": "4-7",
+          "94470": "4-7",
+          "94471": "4-7",
+          "94472": "4-7",
+          "94473": "4-7",
+          "94474": "4-7",
+          "94475": "4-7",
+          "94476": "4-7",
+          "94477": "4-7",
+          "94478": "4-7",
+          "94479": "4-7",
+          "94520": "4-7",
+          "94521": "4-7",
+          "94522": "4-7",
+          "94523": "4-7",
+          "94524": "4-7",
+          "94525": "4-7",
+          "94526": "4-7",
+          "94527": "4-7",
+          "94528": "4-7",
+          "94529": "4-7",
+          "94530": "4-7"
+        },
+        "ue_end": {
+          "94566": "0-7",
+          "94570": "0-7",
+          "94571": "0-7",
+          "94572": "0-7",
+          "94573": "0-7",
+          "94574": "0-7",
+          "94575": "0-7",
+          "94576": "0-7",
+          "94577": "0-7",
+          "94578": "0-7",
+          "94579": "0-7",
+          "94580": "0-7",
+          "94581": "0-7",
+          "94582": "0-7",
+          "94583": "0-7",
+          "94584": "0-7",
+          "94585": "0-7",
+          "94586": "0-7",
+          "94587": "0-7",
+          "94588": "0-7",
+          "94594": "0-7",
+          "94597": "0-7",
+          "94598": "0-7",
+          "94599": "0-7",
+          "94600": "0-7",
+          "94601": "0-7",
+          "94602": "0-7",
+          "94603": "0-7",
+          "94604": "0-7",
+          "94863": "0-7"
+        }
+      },
+      "temperature_c": 59.0,
+      "mac_before": "=== Cell 0 ===\nUE RNTI 9f85 PCI 0 CellID 12345678 CU-UE-ID 1 in-sync PH 48 dB PCMAX 19 dBm, average RSRP -43 (6 meas)\nUE 9f85: dlsch_rounds 11634/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 20.0+0.0) RSSI -128.0, BLER 0.00000 MCS (0) 27 (Qm 6) CCE fail 0\nUE 9f85: ulsch_rounds 7429/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 19 (Qm 6 deltaMCS 0) NPRB 5 SNR 22.4 (+2.4) RSSI -41.6 CCE fail 0\nUE 9f85: LCID 1,2,4, goodput DL    0.32 UL   14.55 Mbps\n\n",
+      "mac_after": "=== Cell 0 ===\nUE RNTI 9f85 PCI 0 CellID 12345678 CU-UE-ID 1 in-sync PH 48 dB PCMAX 19 dBm, average RSRP -43 (4 meas)\nUE 9f85: dlsch_rounds 14698/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 20.0+0.0) RSSI -128.0, BLER 0.00000 MCS (0) 28 (Qm 6) CCE fail 0\nUE 9f85: ulsch_rounds 8017/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 28 (Qm 6 deltaMCS 0) NPRB 5 SNR 21.9 (+1.9) RSSI -41.4 CCE fail 0\nUE 9f85: LCID 1,2,4, goodput DL   85.99 UL    4.00 Mbps\n\n"
+    },
+    {
+      "run_id": "ue_shared_ul_2",
+      "config": {
+        "band": 78,
+        "prb": 106,
+        "center_hz": 3319680000,
+        "numerology": 1,
+        "seed": 7,
+        "topology": "gnb-4-7_ue-0-7",
+        "direction": "ul",
+        "nominal_s": 8,
+        "gnB_cores": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "UE_affinity": "0-7",
+        "pool": "original 4 X100 worker configuration",
+        "traffic": "seeded xorshift TCP, acknowledged UL bytes, seeded Random(7) DL payload",
+        "freq_khz": 2200000
+      },
+      "cores": {
+        "gnb": "4-7",
+        "ue": "0-7"
+      },
+      "samples": 1,
+      "p50": 12.238622,
+      "p95": null,
+      "p99": null,
+      "max": 12.238622,
+      "unit": "Mbps",
+      "time_scope": "TCP connection window including drain",
+      "power_w": null,
+      "power_scope": "not measured",
+      "gnb_core_equivalent": 2.610426084728145,
+      "ue_core_equivalent": 2.450648144058267,
+      "ue_upf_icmp_rtt_ms": {
+        "samples": 12,
+        "p50": 234.0,
+        "p95": 419.0,
+        "p99": 419.0,
+        "max": 419.0
+      },
+      "raw_traffic": "bytes=14090240 duration_s=9.210344 mbps=12.238622\n",
+      "raw_ping": "PING 10.45.0.1 (10.45.0.1) from 10.45.0.17 oaitun_ue1: 56(84) bytes of data.\n64 bytes from 10.45.0.1: icmp_seq=1 ttl=64 time=93.0 ms\n64 bytes from 10.45.0.1: icmp_seq=2 ttl=64 time=234 ms\n64 bytes from 10.45.0.1: icmp_seq=3 ttl=64 time=419 ms\n64 bytes from 10.45.0.1: icmp_seq=4 ttl=64 time=212 ms\n64 bytes from 10.45.0.1: icmp_seq=5 ttl=64 time=227 ms\n64 bytes from 10.45.0.1: icmp_seq=6 ttl=64 time=200 ms\n64 bytes from 10.45.0.1: icmp_seq=7 ttl=64 time=214 ms\n64 bytes from 10.45.0.1: icmp_seq=8 ttl=64 time=244 ms\n64 bytes from 10.45.0.1: icmp_seq=9 ttl=64 time=269 ms\n64 bytes from 10.45.0.1: icmp_seq=10 ttl=64 time=281 ms\n64 bytes from 10.45.0.1: icmp_seq=11 ttl=64 time=317 ms\n64 bytes from 10.45.0.1: icmp_seq=12 ttl=64 time=347 ms\n\n--- 10.45.0.1 ping statistics ---\n12 packets transmitted, 12 received, 0% packet loss, time 5514ms\nrtt min/avg/max/mdev = 92.998/254.721/418.693/78.657 ms\n",
+      "thread_affinities": {
+        "gnb_start": {
+          "94462": "4-7",
+          "94464": "4-7",
+          "94465": "4-7",
+          "94466": "4-7",
+          "94467": "4-7",
+          "94468": "4-7",
+          "94469": "4-7",
+          "94470": "4-7",
+          "94471": "4-7",
+          "94472": "4-7",
+          "94473": "4-7",
+          "94474": "4-7",
+          "94475": "4-7",
+          "94476": "4-7",
+          "94477": "4-7",
+          "94478": "4-7",
+          "94479": "4-7",
+          "94520": "4-7",
+          "94521": "4-7",
+          "94522": "4-7",
+          "94523": "4-7",
+          "94524": "4-7",
+          "94525": "4-7",
+          "94526": "4-7",
+          "94527": "4-7",
+          "94528": "4-7",
+          "94529": "4-7",
+          "94530": "4-7"
+        },
+        "ue_start": {
+          "94566": "0-7",
+          "94570": "0-7",
+          "94571": "0-7",
+          "94572": "0-7",
+          "94573": "0-7",
+          "94574": "0-7",
+          "94575": "0-7",
+          "94576": "0-7",
+          "94577": "0-7",
+          "94578": "0-7",
+          "94579": "0-7",
+          "94580": "0-7",
+          "94581": "0-7",
+          "94582": "0-7",
+          "94583": "0-7",
+          "94584": "0-7",
+          "94585": "0-7",
+          "94586": "0-7",
+          "94587": "0-7",
+          "94588": "0-7",
+          "94594": "0-7",
+          "94597": "0-7",
+          "94598": "0-7",
+          "94599": "0-7",
+          "94600": "0-7",
+          "94601": "0-7",
+          "94602": "0-7",
+          "94603": "0-7",
+          "94604": "0-7",
+          "94863": "0-7"
+        },
+        "gnb_end": {
+          "94462": "4-7",
+          "94464": "4-7",
+          "94465": "4-7",
+          "94466": "4-7",
+          "94467": "4-7",
+          "94468": "4-7",
+          "94469": "4-7",
+          "94470": "4-7",
+          "94471": "4-7",
+          "94472": "4-7",
+          "94473": "4-7",
+          "94474": "4-7",
+          "94475": "4-7",
+          "94476": "4-7",
+          "94477": "4-7",
+          "94478": "4-7",
+          "94479": "4-7",
+          "94520": "4-7",
+          "94521": "4-7",
+          "94522": "4-7",
+          "94523": "4-7",
+          "94524": "4-7",
+          "94525": "4-7",
+          "94526": "4-7",
+          "94527": "4-7",
+          "94528": "4-7",
+          "94529": "4-7",
+          "94530": "4-7"
+        },
+        "ue_end": {
+          "94566": "0-7",
+          "94570": "0-7",
+          "94571": "0-7",
+          "94572": "0-7",
+          "94573": "0-7",
+          "94574": "0-7",
+          "94575": "0-7",
+          "94576": "0-7",
+          "94577": "0-7",
+          "94578": "0-7",
+          "94579": "0-7",
+          "94580": "0-7",
+          "94581": "0-7",
+          "94582": "0-7",
+          "94583": "0-7",
+          "94584": "0-7",
+          "94585": "0-7",
+          "94586": "0-7",
+          "94587": "0-7",
+          "94588": "0-7",
+          "94594": "0-7",
+          "94597": "0-7",
+          "94598": "0-7",
+          "94599": "0-7",
+          "94600": "0-7",
+          "94601": "0-7",
+          "94602": "0-7",
+          "94603": "0-7",
+          "94604": "0-7",
+          "94863": "0-7"
+        }
+      },
+      "temperature_c": 60.0,
+      "mac_before": "=== Cell 0 ===\nUE RNTI 9f85 PCI 0 CellID 12345678 CU-UE-ID 1 in-sync PH 48 dB PCMAX 19 dBm, average RSRP -43 (3 meas)\nUE 9f85: dlsch_rounds 15045/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 20.0+0.0) RSSI -128.0, BLER 0.00000 MCS (0) 28 (Qm 6) CCE fail 0\nUE 9f85: ulsch_rounds 8079/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 22 (Qm 6 deltaMCS 0) NPRB 5 SNR 21.7 (+1.7) RSSI -41.2 CCE fail 0\nUE 9f85: LCID 1,2,4, goodput DL   20.71 UL    2.13 Mbps\n\n",
+      "mac_after": "=== Cell 0 ===\nUE RNTI 9f85 PCI 0 CellID 12345678 CU-UE-ID 1 in-sync PH 61 dB PCMAX 19 dBm, average RSRP -43 (11 meas)\nUE 9f85: dlsch_rounds 16960/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 20.0+0.0) RSSI -128.0, BLER 0.00000 MCS (0) 28 (Qm 6) CCE fail 0\nUE 9f85: ulsch_rounds 10280/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 28 (Qm 6 deltaMCS 0) NPRB 106 SNR 23.5 (+3.5) RSSI -41.5 CCE fail 0\nUE 9f85: LCID 1,2,4, goodput DL    2.10 UL   30.79 Mbps\n\n"
+    },
+    {
+      "run_id": "ue_isolated_dl_2",
+      "config": {
+        "band": 78,
+        "prb": 106,
+        "center_hz": 3319680000,
+        "numerology": 1,
+        "seed": 7,
+        "topology": "gnb-4-7_ue-0-3",
+        "direction": "dl",
+        "nominal_s": 8,
+        "gnB_cores": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "UE_affinity": "0-3",
+        "pool": "original 4 X100 worker configuration",
+        "traffic": "seeded xorshift TCP, acknowledged UL bytes, seeded Random(7) DL payload",
+        "freq_khz": 2200000
+      },
+      "cores": {
+        "gnb": "4-7",
+        "ue": "0-3"
+      },
+      "samples": 1,
+      "p50": 21.112862,
+      "p95": null,
+      "p99": null,
+      "max": 21.112862,
+      "unit": "Mbps",
+      "time_scope": "TCP connection window including drain",
+      "power_w": null,
+      "power_scope": "not measured",
+      "gnb_core_equivalent": 1.2476953684910195,
+      "ue_core_equivalent": 3.6314286381778853,
+      "ue_upf_icmp_rtt_ms": {
+        "samples": 12,
+        "p50": 165.0,
+        "p95": 323.0,
+        "p99": 323.0,
+        "max": 323.0
+      },
+      "raw_traffic": "bytes=25559040 duration_s=9.684728 mbps=21.112862\n",
+      "raw_ping": "PING 10.45.0.1 (10.45.0.1) from 10.45.0.17 oaitun_ue1: 56(84) bytes of data.\n64 bytes from 10.45.0.1: icmp_seq=1 ttl=64 time=60.5 ms\n64 bytes from 10.45.0.1: icmp_seq=2 ttl=64 time=187 ms\n64 bytes from 10.45.0.1: icmp_seq=3 ttl=64 time=124 ms\n64 bytes from 10.45.0.1: icmp_seq=4 ttl=64 time=120 ms\n64 bytes from 10.45.0.1: icmp_seq=5 ttl=64 time=152 ms\n64 bytes from 10.45.0.1: icmp_seq=6 ttl=64 time=149 ms\n64 bytes from 10.45.0.1: icmp_seq=7 ttl=64 time=165 ms\n64 bytes from 10.45.0.1: icmp_seq=8 ttl=64 time=222 ms\n64 bytes from 10.45.0.1: icmp_seq=9 ttl=64 time=253 ms\n64 bytes from 10.45.0.1: icmp_seq=10 ttl=64 time=269 ms\n64 bytes from 10.45.0.1: icmp_seq=11 ttl=64 time=320 ms\n64 bytes from 10.45.0.1: icmp_seq=12 ttl=64 time=323 ms\n\n--- 10.45.0.1 ping statistics ---\n12 packets transmitted, 12 received, 0% packet loss, time 5522ms\nrtt min/avg/max/mdev = 60.511/195.474/322.990/79.261 ms\n",
+      "thread_affinities": {
+        "gnb_start": {
+          "94462": "4-7",
+          "94464": "4-7",
+          "94465": "4-7",
+          "94466": "4-7",
+          "94467": "4-7",
+          "94468": "4-7",
+          "94469": "4-7",
+          "94470": "4-7",
+          "94471": "4-7",
+          "94472": "4-7",
+          "94473": "4-7",
+          "94474": "4-7",
+          "94475": "4-7",
+          "94476": "4-7",
+          "94477": "4-7",
+          "94478": "4-7",
+          "94479": "4-7",
+          "94520": "4-7",
+          "94521": "4-7",
+          "94522": "4-7",
+          "94523": "4-7",
+          "94524": "4-7",
+          "94525": "4-7",
+          "94526": "4-7",
+          "94527": "4-7",
+          "94528": "4-7",
+          "94529": "4-7",
+          "94530": "4-7"
+        },
+        "ue_start": {
+          "94566": "0-3",
+          "94570": "0-3",
+          "94571": "0-3",
+          "94572": "0-3",
+          "94573": "0-3",
+          "94574": "0-3",
+          "94575": "0-3",
+          "94576": "0-3",
+          "94577": "0-3",
+          "94578": "0-3",
+          "94579": "0-3",
+          "94580": "0-3",
+          "94581": "0-3",
+          "94582": "0-3",
+          "94583": "0-3",
+          "94584": "0-3",
+          "94585": "0-3",
+          "94586": "0-3",
+          "94587": "0-3",
+          "94588": "0-3",
+          "94594": "0-3",
+          "94597": "0-3",
+          "94598": "0-3",
+          "94599": "0-3",
+          "94600": "0-3",
+          "94601": "0-3",
+          "94602": "0-3",
+          "94603": "0-3",
+          "94604": "0-3",
+          "94863": "0-3"
+        },
+        "gnb_end": {
+          "94462": "4-7",
+          "94464": "4-7",
+          "94465": "4-7",
+          "94466": "4-7",
+          "94467": "4-7",
+          "94468": "4-7",
+          "94469": "4-7",
+          "94470": "4-7",
+          "94471": "4-7",
+          "94472": "4-7",
+          "94473": "4-7",
+          "94474": "4-7",
+          "94475": "4-7",
+          "94476": "4-7",
+          "94477": "4-7",
+          "94478": "4-7",
+          "94479": "4-7",
+          "94520": "4-7",
+          "94521": "4-7",
+          "94522": "4-7",
+          "94523": "4-7",
+          "94524": "4-7",
+          "94525": "4-7",
+          "94526": "4-7",
+          "94527": "4-7",
+          "94528": "4-7",
+          "94529": "4-7",
+          "94530": "4-7"
+        },
+        "ue_end": {
+          "94566": "0-3",
+          "94570": "0-3",
+          "94571": "0-3",
+          "94572": "0-3",
+          "94573": "0-3",
+          "94574": "0-3",
+          "94575": "0-3",
+          "94576": "0-3",
+          "94577": "0-3",
+          "94578": "0-3",
+          "94579": "0-3",
+          "94580": "0-3",
+          "94581": "0-3",
+          "94582": "0-3",
+          "94583": "0-3",
+          "94584": "0-3",
+          "94585": "0-3",
+          "94586": "0-3",
+          "94587": "0-3",
+          "94588": "0-3",
+          "94594": "0-3",
+          "94597": "0-3",
+          "94598": "0-3",
+          "94599": "0-3",
+          "94600": "0-3",
+          "94601": "0-3",
+          "94602": "0-3",
+          "94603": "0-3",
+          "94604": "0-3",
+          "94863": "0-3"
+        }
+      },
+      "temperature_c": 59.0,
+      "mac_before": "=== Cell 0 ===\nUE RNTI 9f85 PCI 0 CellID 12345678 CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (13 meas)\nUE 9f85: dlsch_rounds 16988/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 20.0+0.0) RSSI -128.0, BLER 0.00000 MCS (0) 26 (Qm 6) CCE fail 0\nUE 9f85: ulsch_rounds 10320/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 15 (Qm 4 deltaMCS 0) NPRB 5 SNR 22.3 (+2.3) RSSI -41.2 CCE fail 0\nUE 9f85: LCID 1,2,4, goodput DL    0.21 UL   12.76 Mbps\n\n",
+      "mac_after": "=== Cell 0 ===\nUE RNTI 9f85 PCI 0 CellID 12345678 CU-UE-ID 1 in-sync PH 61 dB PCMAX 19 dBm, average RSRP -43 (15 meas)\nUE 9f85: dlsch_rounds 19690/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 20.0+0.0) RSSI -128.0, BLER 0.00000 MCS (0) 28 (Qm 6) CCE fail 0\nUE 9f85: ulsch_rounds 10788/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 28 (Qm 6 deltaMCS 0) NPRB 7 SNR 22.7 (+2.7) RSSI -41.2 CCE fail 0\nUE 9f85: LCID 1,2,4, goodput DL   85.58 UL    4.39 Mbps\n\n"
+    },
+    {
+      "run_id": "ue_isolated_ul_2",
+      "config": {
+        "band": 78,
+        "prb": 106,
+        "center_hz": 3319680000,
+        "numerology": 1,
+        "seed": 7,
+        "topology": "gnb-4-7_ue-0-3",
+        "direction": "ul",
+        "nominal_s": 8,
+        "gnB_cores": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "UE_affinity": "0-3",
+        "pool": "original 4 X100 worker configuration",
+        "traffic": "seeded xorshift TCP, acknowledged UL bytes, seeded Random(7) DL payload",
+        "freq_khz": 2200000
+      },
+      "cores": {
+        "gnb": "4-7",
+        "ue": "0-3"
+      },
+      "samples": 1,
+      "p50": 11.971567,
+      "p95": null,
+      "p99": null,
+      "max": 11.971567,
+      "unit": "Mbps",
+      "time_scope": "TCP connection window including drain",
+      "power_w": null,
+      "power_scope": "not measured",
+      "gnb_core_equivalent": 2.6975946045349337,
+      "ue_core_equivalent": 2.452565943793484,
+      "ue_upf_icmp_rtt_ms": {
+        "samples": 12,
+        "p50": 137.0,
+        "p95": 230.0,
+        "p99": 230.0,
+        "max": 230.0
+      },
+      "raw_traffic": "bytes=13041664 duration_s=8.715092 mbps=11.971567\n",
+      "raw_ping": "PING 10.45.0.1 (10.45.0.1) from 10.45.0.17 oaitun_ue1: 56(84) bytes of data.\n64 bytes from 10.45.0.1: icmp_seq=1 ttl=64 time=111 ms\n64 bytes from 10.45.0.1: icmp_seq=2 ttl=64 time=97.3 ms\n64 bytes from 10.45.0.1: icmp_seq=3 ttl=64 time=107 ms\n64 bytes from 10.45.0.1: icmp_seq=4 ttl=64 time=137 ms\n64 bytes from 10.45.0.1: icmp_seq=5 ttl=64 time=191 ms\n64 bytes from 10.45.0.1: icmp_seq=6 ttl=64 time=132 ms\n64 bytes from 10.45.0.1: icmp_seq=7 ttl=64 time=134 ms\n64 bytes from 10.45.0.1: icmp_seq=8 ttl=64 time=151 ms\n64 bytes from 10.45.0.1: icmp_seq=9 ttl=64 time=176 ms\n64 bytes from 10.45.0.1: icmp_seq=10 ttl=64 time=171 ms\n64 bytes from 10.45.0.1: icmp_seq=11 ttl=64 time=222 ms\n64 bytes from 10.45.0.1: icmp_seq=12 ttl=64 time=230 ms\n\n--- 10.45.0.1 ping statistics ---\n12 packets transmitted, 12 received, 0% packet loss, time 5511ms\nrtt min/avg/max/mdev = 97.323/155.019/230.374/41.787 ms\n",
+      "thread_affinities": {
+        "gnb_start": {
+          "94462": "4-7",
+          "94464": "4-7",
+          "94465": "4-7",
+          "94466": "4-7",
+          "94467": "4-7",
+          "94468": "4-7",
+          "94469": "4-7",
+          "94470": "4-7",
+          "94471": "4-7",
+          "94472": "4-7",
+          "94473": "4-7",
+          "94474": "4-7",
+          "94475": "4-7",
+          "94476": "4-7",
+          "94477": "4-7",
+          "94478": "4-7",
+          "94479": "4-7",
+          "94520": "4-7",
+          "94521": "4-7",
+          "94522": "4-7",
+          "94523": "4-7",
+          "94524": "4-7",
+          "94525": "4-7",
+          "94526": "4-7",
+          "94527": "4-7",
+          "94528": "4-7",
+          "94529": "4-7",
+          "94530": "4-7"
+        },
+        "ue_start": {
+          "94566": "0-3",
+          "94570": "0-3",
+          "94571": "0-3",
+          "94572": "0-3",
+          "94573": "0-3",
+          "94574": "0-3",
+          "94575": "0-3",
+          "94576": "0-3",
+          "94577": "0-3",
+          "94578": "0-3",
+          "94579": "0-3",
+          "94580": "0-3",
+          "94581": "0-3",
+          "94582": "0-3",
+          "94583": "0-3",
+          "94584": "0-3",
+          "94585": "0-3",
+          "94586": "0-3",
+          "94587": "0-3",
+          "94588": "0-3",
+          "94594": "0-3",
+          "94597": "0-3",
+          "94598": "0-3",
+          "94599": "0-3",
+          "94600": "0-3",
+          "94601": "0-3",
+          "94602": "0-3",
+          "94603": "0-3",
+          "94604": "0-3",
+          "94863": "0-3"
+        },
+        "gnb_end": {
+          "94462": "4-7",
+          "94464": "4-7",
+          "94465": "4-7",
+          "94466": "4-7",
+          "94467": "4-7",
+          "94468": "4-7",
+          "94469": "4-7",
+          "94470": "4-7",
+          "94471": "4-7",
+          "94472": "4-7",
+          "94473": "4-7",
+          "94474": "4-7",
+          "94475": "4-7",
+          "94476": "4-7",
+          "94477": "4-7",
+          "94478": "4-7",
+          "94479": "4-7",
+          "94520": "4-7",
+          "94521": "4-7",
+          "94522": "4-7",
+          "94523": "4-7",
+          "94524": "4-7",
+          "94525": "4-7",
+          "94526": "4-7",
+          "94527": "4-7",
+          "94528": "4-7",
+          "94529": "4-7",
+          "94530": "4-7"
+        },
+        "ue_end": {
+          "94566": "0-3",
+          "94570": "0-3",
+          "94571": "0-3",
+          "94572": "0-3",
+          "94573": "0-3",
+          "94574": "0-3",
+          "94575": "0-3",
+          "94576": "0-3",
+          "94577": "0-3",
+          "94578": "0-3",
+          "94579": "0-3",
+          "94580": "0-3",
+          "94581": "0-3",
+          "94582": "0-3",
+          "94583": "0-3",
+          "94584": "0-3",
+          "94585": "0-3",
+          "94586": "0-3",
+          "94587": "0-3",
+          "94588": "0-3",
+          "94594": "0-3",
+          "94597": "0-3",
+          "94598": "0-3",
+          "94599": "0-3",
+          "94600": "0-3",
+          "94601": "0-3",
+          "94602": "0-3",
+          "94603": "0-3",
+          "94604": "0-3",
+          "94863": "0-3"
+        }
+      },
+      "temperature_c": 59.0,
+      "mac_before": "=== Cell 0 ===\nUE RNTI 9f85 PCI 0 CellID 12345678 CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (7 meas)\nUE 9f85: dlsch_rounds 19981/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 20.0+0.0) RSSI -128.0, BLER 0.00000 MCS (0) 26 (Qm 6) CCE fail 0\nUE 9f85: ulsch_rounds 10855/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 13 (Qm 4 deltaMCS 0) NPRB 5 SNR 22.1 (+2.1) RSSI -41.2 CCE fail 0\nUE 9f85: LCID 1,2,4, goodput DL    6.09 UL    1.57 Mbps\n\n",
+      "mac_after": "=== Cell 0 ===\nUE RNTI 9f85 PCI 0 CellID 12345678 CU-UE-ID 1 in-sync PH 61 dB PCMAX 19 dBm, average RSRP -43 (2 meas)\nUE 9f85: dlsch_rounds 21642/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 20.0+0.0) RSSI -128.0, BLER 0.00000 MCS (0) 28 (Qm 6) CCE fail 0\nUE 9f85: ulsch_rounds 12861/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 28 (Qm 6 deltaMCS 0) NPRB 106 SNR 24.1 (+4.1) RSSI -41.4 CCE fail 0\nUE 9f85: LCID 1,2,4, goodput DL    2.07 UL   28.62 Mbps\n\n"
+    },
+    {
+      "run_id": "ue_isolated_dl_3",
+      "config": {
+        "band": 78,
+        "prb": 106,
+        "center_hz": 3319680000,
+        "numerology": 1,
+        "seed": 7,
+        "topology": "gnb-4-7_ue-0-3",
+        "direction": "dl",
+        "nominal_s": 8,
+        "gnB_cores": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "UE_affinity": "0-3",
+        "pool": "original 4 X100 worker configuration",
+        "traffic": "seeded xorshift TCP, acknowledged UL bytes, seeded Random(7) DL payload",
+        "freq_khz": 2200000
+      },
+      "cores": {
+        "gnb": "4-7",
+        "ue": "0-3"
+      },
+      "samples": 1,
+      "p50": 20.678006,
+      "p95": null,
+      "p99": null,
+      "max": 20.678006,
+      "unit": "Mbps",
+      "time_scope": "TCP connection window including drain",
+      "power_w": null,
+      "power_scope": "not measured",
+      "gnb_core_equivalent": 1.2483541161214098,
+      "ue_core_equivalent": 3.5770944357299537,
+      "ue_upf_icmp_rtt_ms": {
+        "samples": 12,
+        "p50": 130.0,
+        "p95": 258.0,
+        "p99": 258.0,
+        "max": 258.0
+      },
+      "raw_traffic": "bytes=24838144 duration_s=9.609493 mbps=20.678006\n",
+      "raw_ping": "PING 10.45.0.1 (10.45.0.1) from 10.45.0.17 oaitun_ue1: 56(84) bytes of data.\n64 bytes from 10.45.0.1: icmp_seq=1 ttl=64 time=86.7 ms\n64 bytes from 10.45.0.1: icmp_seq=2 ttl=64 time=87.6 ms\n64 bytes from 10.45.0.1: icmp_seq=3 ttl=64 time=130 ms\n64 bytes from 10.45.0.1: icmp_seq=4 ttl=64 time=98.3 ms\n64 bytes from 10.45.0.1: icmp_seq=5 ttl=64 time=85.3 ms\n64 bytes from 10.45.0.1: icmp_seq=6 ttl=64 time=128 ms\n64 bytes from 10.45.0.1: icmp_seq=7 ttl=64 time=140 ms\n64 bytes from 10.45.0.1: icmp_seq=8 ttl=64 time=198 ms\n64 bytes from 10.45.0.1: icmp_seq=9 ttl=64 time=235 ms\n64 bytes from 10.45.0.1: icmp_seq=10 ttl=64 time=211 ms\n64 bytes from 10.45.0.1: icmp_seq=11 ttl=64 time=245 ms\n64 bytes from 10.45.0.1: icmp_seq=12 ttl=64 time=258 ms\n\n--- 10.45.0.1 ping statistics ---\n12 packets transmitted, 12 received, 0% packet loss, time 5514ms\nrtt min/avg/max/mdev = 85.262/158.579/258.208/63.825 ms\n",
+      "thread_affinities": {
+        "gnb_start": {
+          "94462": "4-7",
+          "94464": "4-7",
+          "94465": "4-7",
+          "94466": "4-7",
+          "94467": "4-7",
+          "94468": "4-7",
+          "94469": "4-7",
+          "94470": "4-7",
+          "94471": "4-7",
+          "94472": "4-7",
+          "94473": "4-7",
+          "94474": "4-7",
+          "94475": "4-7",
+          "94476": "4-7",
+          "94477": "4-7",
+          "94478": "4-7",
+          "94479": "4-7",
+          "94520": "4-7",
+          "94521": "4-7",
+          "94522": "4-7",
+          "94523": "4-7",
+          "94524": "4-7",
+          "94525": "4-7",
+          "94526": "4-7",
+          "94527": "4-7",
+          "94528": "4-7",
+          "94529": "4-7",
+          "94530": "4-7"
+        },
+        "ue_start": {
+          "94566": "0-3",
+          "94570": "0-3",
+          "94571": "0-3",
+          "94572": "0-3",
+          "94573": "0-3",
+          "94574": "0-3",
+          "94575": "0-3",
+          "94576": "0-3",
+          "94577": "0-3",
+          "94578": "0-3",
+          "94579": "0-3",
+          "94580": "0-3",
+          "94581": "0-3",
+          "94582": "0-3",
+          "94583": "0-3",
+          "94584": "0-3",
+          "94585": "0-3",
+          "94586": "0-3",
+          "94587": "0-3",
+          "94588": "0-3",
+          "94594": "0-3",
+          "94597": "0-3",
+          "94598": "0-3",
+          "94599": "0-3",
+          "94600": "0-3",
+          "94601": "0-3",
+          "94602": "0-3",
+          "94603": "0-3",
+          "94604": "0-3",
+          "94863": "0-3"
+        },
+        "gnb_end": {
+          "94462": "4-7",
+          "94464": "4-7",
+          "94465": "4-7",
+          "94466": "4-7",
+          "94467": "4-7",
+          "94468": "4-7",
+          "94469": "4-7",
+          "94470": "4-7",
+          "94471": "4-7",
+          "94472": "4-7",
+          "94473": "4-7",
+          "94474": "4-7",
+          "94475": "4-7",
+          "94476": "4-7",
+          "94477": "4-7",
+          "94478": "4-7",
+          "94479": "4-7",
+          "94520": "4-7",
+          "94521": "4-7",
+          "94522": "4-7",
+          "94523": "4-7",
+          "94524": "4-7",
+          "94525": "4-7",
+          "94526": "4-7",
+          "94527": "4-7",
+          "94528": "4-7",
+          "94529": "4-7",
+          "94530": "4-7"
+        },
+        "ue_end": {
+          "94566": "0-3",
+          "94570": "0-3",
+          "94571": "0-3",
+          "94572": "0-3",
+          "94573": "0-3",
+          "94574": "0-3",
+          "94575": "0-3",
+          "94576": "0-3",
+          "94577": "0-3",
+          "94578": "0-3",
+          "94579": "0-3",
+          "94580": "0-3",
+          "94581": "0-3",
+          "94582": "0-3",
+          "94583": "0-3",
+          "94584": "0-3",
+          "94585": "0-3",
+          "94586": "0-3",
+          "94587": "0-3",
+          "94588": "0-3",
+          "94594": "0-3",
+          "94597": "0-3",
+          "94598": "0-3",
+          "94599": "0-3",
+          "94600": "0-3",
+          "94601": "0-3",
+          "94602": "0-3",
+          "94603": "0-3",
+          "94604": "0-3",
+          "94863": "0-3"
+        }
+      },
+      "temperature_c": 59.0,
+      "mac_before": "=== Cell 0 ===\nUE RNTI 9f85 PCI 0 CellID 12345678 CU-UE-ID 1 in-sync PH 48 dB PCMAX 19 dBm, average RSRP -43 (2 meas)\nUE 9f85: dlsch_rounds 21838/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 20.0+0.0) RSSI -128.0, BLER 0.00000 MCS (0) 27 (Qm 6) CCE fail 0\nUE 9f85: ulsch_rounds 13079/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 20 (Qm 6 deltaMCS 0) NPRB 5 SNR 22.1 (+2.1) RSSI -41.4 CCE fail 0\nUE 9f85: LCID 1,2,4, goodput DL    0.47 UL   16.90 Mbps\n\n",
+      "mac_after": "=== Cell 0 ===\nUE RNTI 9f85 PCI 0 CellID 12345678 CU-UE-ID 1 in-sync PH 61 dB PCMAX 19 dBm, average RSRP -43 (14 meas)\nUE 9f85: dlsch_rounds 24605/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 20.0+0.0) RSSI -128.0, BLER 0.00000 MCS (0) 28 (Qm 6) CCE fail 0\nUE 9f85: ulsch_rounds 13596/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 28 (Qm 6 deltaMCS 0) NPRB 57 SNR 24.4 (+4.4) RSSI -41.7 CCE fail 0\nUE 9f85: LCID 1,2,4, goodput DL   85.22 UL    3.90 Mbps\n\n"
+    },
+    {
+      "run_id": "ue_isolated_ul_3",
+      "config": {
+        "band": 78,
+        "prb": 106,
+        "center_hz": 3319680000,
+        "numerology": 1,
+        "seed": 7,
+        "topology": "gnb-4-7_ue-0-3",
+        "direction": "ul",
+        "nominal_s": 8,
+        "gnB_cores": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "UE_affinity": "0-3",
+        "pool": "original 4 X100 worker configuration",
+        "traffic": "seeded xorshift TCP, acknowledged UL bytes, seeded Random(7) DL payload",
+        "freq_khz": 2200000
+      },
+      "cores": {
+        "gnb": "4-7",
+        "ue": "0-3"
+      },
+      "samples": 1,
+      "p50": 11.561688,
+      "p95": null,
+      "p99": null,
+      "max": 11.561688,
+      "unit": "Mbps",
+      "time_scope": "TCP connection window including drain",
+      "power_w": null,
+      "power_scope": "not measured",
+      "gnb_core_equivalent": 2.5351171801874273,
+      "ue_core_equivalent": 2.3359967733103657,
+      "ue_upf_icmp_rtt_ms": {
+        "samples": 12,
+        "p50": 157.0,
+        "p95": 251.0,
+        "p99": 251.0,
+        "max": 251.0
+      },
+      "raw_traffic": "bytes=13697024 duration_s=9.477526 mbps=11.561688\n",
+      "raw_ping": "PING 10.45.0.1 (10.45.0.1) from 10.45.0.17 oaitun_ue1: 56(84) bytes of data.\n64 bytes from 10.45.0.1: icmp_seq=1 ttl=64 time=53.2 ms\n64 bytes from 10.45.0.1: icmp_seq=2 ttl=64 time=132 ms\n64 bytes from 10.45.0.1: icmp_seq=3 ttl=64 time=157 ms\n64 bytes from 10.45.0.1: icmp_seq=4 ttl=64 time=151 ms\n64 bytes from 10.45.0.1: icmp_seq=5 ttl=64 time=175 ms\n64 bytes from 10.45.0.1: icmp_seq=6 ttl=64 time=150 ms\n64 bytes from 10.45.0.1: icmp_seq=7 ttl=64 time=148 ms\n64 bytes from 10.45.0.1: icmp_seq=8 ttl=64 time=167 ms\n64 bytes from 10.45.0.1: icmp_seq=9 ttl=64 time=182 ms\n64 bytes from 10.45.0.1: icmp_seq=10 ttl=64 time=202 ms\n64 bytes from 10.45.0.1: icmp_seq=11 ttl=64 time=251 ms\n64 bytes from 10.45.0.1: icmp_seq=12 ttl=64 time=247 ms\n\n--- 10.45.0.1 ping statistics ---\n12 packets transmitted, 12 received, 0% packet loss, time 5506ms\nrtt min/avg/max/mdev = 53.205/167.851/251.322/50.120 ms\n",
+      "thread_affinities": {
+        "gnb_start": {
+          "94462": "4-7",
+          "94464": "4-7",
+          "94465": "4-7",
+          "94466": "4-7",
+          "94467": "4-7",
+          "94468": "4-7",
+          "94469": "4-7",
+          "94470": "4-7",
+          "94471": "4-7",
+          "94472": "4-7",
+          "94473": "4-7",
+          "94474": "4-7",
+          "94475": "4-7",
+          "94476": "4-7",
+          "94477": "4-7",
+          "94478": "4-7",
+          "94479": "4-7",
+          "94520": "4-7",
+          "94521": "4-7",
+          "94522": "4-7",
+          "94523": "4-7",
+          "94524": "4-7",
+          "94525": "4-7",
+          "94526": "4-7",
+          "94527": "4-7",
+          "94528": "4-7",
+          "94529": "4-7",
+          "94530": "4-7"
+        },
+        "ue_start": {
+          "94566": "0-3",
+          "94570": "0-3",
+          "94571": "0-3",
+          "94572": "0-3",
+          "94573": "0-3",
+          "94574": "0-3",
+          "94575": "0-3",
+          "94576": "0-3",
+          "94577": "0-3",
+          "94578": "0-3",
+          "94579": "0-3",
+          "94580": "0-3",
+          "94581": "0-3",
+          "94582": "0-3",
+          "94583": "0-3",
+          "94584": "0-3",
+          "94585": "0-3",
+          "94586": "0-3",
+          "94587": "0-3",
+          "94588": "0-3",
+          "94594": "0-3",
+          "94597": "0-3",
+          "94598": "0-3",
+          "94599": "0-3",
+          "94600": "0-3",
+          "94601": "0-3",
+          "94602": "0-3",
+          "94603": "0-3",
+          "94604": "0-3",
+          "94863": "0-3"
+        },
+        "gnb_end": {
+          "94462": "4-7",
+          "94464": "4-7",
+          "94465": "4-7",
+          "94466": "4-7",
+          "94467": "4-7",
+          "94468": "4-7",
+          "94469": "4-7",
+          "94470": "4-7",
+          "94471": "4-7",
+          "94472": "4-7",
+          "94473": "4-7",
+          "94474": "4-7",
+          "94475": "4-7",
+          "94476": "4-7",
+          "94477": "4-7",
+          "94478": "4-7",
+          "94479": "4-7",
+          "94520": "4-7",
+          "94521": "4-7",
+          "94522": "4-7",
+          "94523": "4-7",
+          "94524": "4-7",
+          "94525": "4-7",
+          "94526": "4-7",
+          "94527": "4-7",
+          "94528": "4-7",
+          "94529": "4-7",
+          "94530": "4-7"
+        },
+        "ue_end": {
+          "94566": "0-3",
+          "94570": "0-3",
+          "94571": "0-3",
+          "94572": "0-3",
+          "94573": "0-3",
+          "94574": "0-3",
+          "94575": "0-3",
+          "94576": "0-3",
+          "94577": "0-3",
+          "94578": "0-3",
+          "94579": "0-3",
+          "94580": "0-3",
+          "94581": "0-3",
+          "94582": "0-3",
+          "94583": "0-3",
+          "94584": "0-3",
+          "94585": "0-3",
+          "94586": "0-3",
+          "94587": "0-3",
+          "94588": "0-3",
+          "94594": "0-3",
+          "94597": "0-3",
+          "94598": "0-3",
+          "94599": "0-3",
+          "94600": "0-3",
+          "94601": "0-3",
+          "94602": "0-3",
+          "94603": "0-3",
+          "94604": "0-3",
+          "94863": "0-3"
+        }
+      },
+      "temperature_c": 59.0,
+      "mac_before": "=== Cell 0 ===\nUE RNTI 9f85 PCI 0 CellID 12345678 CU-UE-ID 1 in-sync PH 48 dB PCMAX 19 dBm, average RSRP -43 (15 meas)\nUE 9f85: dlsch_rounds 24776/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 20.0+0.0) RSSI -128.0, BLER 0.00000 MCS (0) 27 (Qm 6) CCE fail 0\nUE 9f85: ulsch_rounds 13640/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 18 (Qm 6 deltaMCS 0) NPRB 5 SNR 22.2 (+2.2) RSSI -41.6 CCE fail 0\nUE 9f85: LCID 1,2,4, goodput DL   12.13 UL    1.86 Mbps\n\n",
+      "mac_after": "=== Cell 0 ===\nUE RNTI 9f85 PCI 0 CellID 12345678 CU-UE-ID 1 in-sync PH 61 dB PCMAX 19 dBm, average RSRP -43 (4 meas)\nUE 9f85: dlsch_rounds 26715/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 20.0+0.0) RSSI -128.0, BLER 0.00000 MCS (0) 28 (Qm 6) CCE fail 0\nUE 9f85: ulsch_rounds 15861/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 28 (Qm 6 deltaMCS 0) NPRB 106 SNR 22.8 (+2.8) RSSI -41.5 CCE fail 0\nUE 9f85: LCID 1,2,4, goodput DL    2.25 UL   30.42 Mbps\n\n"
+    },
+    {
+      "run_id": "ue_shared_dl_3",
+      "config": {
+        "band": 78,
+        "prb": 106,
+        "center_hz": 3319680000,
+        "numerology": 1,
+        "seed": 7,
+        "topology": "gnb-4-7_ue-0-7",
+        "direction": "dl",
+        "nominal_s": 8,
+        "gnB_cores": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "UE_affinity": "0-7",
+        "pool": "original 4 X100 worker configuration",
+        "traffic": "seeded xorshift TCP, acknowledged UL bytes, seeded Random(7) DL payload",
+        "freq_khz": 2200000
+      },
+      "cores": {
+        "gnb": "4-7",
+        "ue": "0-7"
+      },
+      "samples": 1,
+      "p50": 22.116876,
+      "p95": null,
+      "p99": null,
+      "max": 22.116876,
+      "unit": "Mbps",
+      "time_scope": "TCP connection window including drain",
+      "power_w": null,
+      "power_scope": "not measured",
+      "gnb_core_equivalent": 1.5564979324194494,
+      "ue_core_equivalent": 4.231328968337531,
+      "ue_upf_icmp_rtt_ms": {
+        "samples": 12,
+        "p50": 85.4,
+        "p95": 306.0,
+        "p99": 306.0,
+        "max": 306.0
+      },
+      "raw_traffic": "bytes=25559040 duration_s=9.245081 mbps=22.116876\n",
+      "raw_ping": "PING 10.45.0.1 (10.45.0.1) from 10.45.0.17 oaitun_ue1: 56(84) bytes of data.\n64 bytes from 10.45.0.1: icmp_seq=1 ttl=64 time=122 ms\n64 bytes from 10.45.0.1: icmp_seq=2 ttl=64 time=43.7 ms\n64 bytes from 10.45.0.1: icmp_seq=3 ttl=64 time=306 ms\n64 bytes from 10.45.0.1: icmp_seq=4 ttl=64 time=57.0 ms\n64 bytes from 10.45.0.1: icmp_seq=5 ttl=64 time=70.6 ms\n64 bytes from 10.45.0.1: icmp_seq=6 ttl=64 time=78.4 ms\n64 bytes from 10.45.0.1: icmp_seq=7 ttl=64 time=88.4 ms\n64 bytes from 10.45.0.1: icmp_seq=8 ttl=64 time=80.9 ms\n64 bytes from 10.45.0.1: icmp_seq=9 ttl=64 time=111 ms\n64 bytes from 10.45.0.1: icmp_seq=10 ttl=64 time=85.4 ms\n64 bytes from 10.45.0.1: icmp_seq=11 ttl=64 time=107 ms\n64 bytes from 10.45.0.1: icmp_seq=12 ttl=64 time=106 ms\n\n--- 10.45.0.1 ping statistics ---\n12 packets transmitted, 12 received, 0% packet loss, time 5507ms\nrtt min/avg/max/mdev = 43.699/104.708/305.855/64.464 ms\n",
+      "thread_affinities": {
+        "gnb_start": {
+          "94462": "4-7",
+          "94464": "4-7",
+          "94465": "4-7",
+          "94466": "4-7",
+          "94467": "4-7",
+          "94468": "4-7",
+          "94469": "4-7",
+          "94470": "4-7",
+          "94471": "4-7",
+          "94472": "4-7",
+          "94473": "4-7",
+          "94474": "4-7",
+          "94475": "4-7",
+          "94476": "4-7",
+          "94477": "4-7",
+          "94478": "4-7",
+          "94479": "4-7",
+          "94520": "4-7",
+          "94521": "4-7",
+          "94522": "4-7",
+          "94523": "4-7",
+          "94524": "4-7",
+          "94525": "4-7",
+          "94526": "4-7",
+          "94527": "4-7",
+          "94528": "4-7",
+          "94529": "4-7",
+          "94530": "4-7"
+        },
+        "ue_start": {
+          "94566": "0-7",
+          "94570": "0-7",
+          "94571": "0-7",
+          "94572": "0-7",
+          "94573": "0-7",
+          "94574": "0-7",
+          "94575": "0-7",
+          "94576": "0-7",
+          "94577": "0-7",
+          "94578": "0-7",
+          "94579": "0-7",
+          "94580": "0-7",
+          "94581": "0-7",
+          "94582": "0-7",
+          "94583": "0-7",
+          "94584": "0-7",
+          "94585": "0-7",
+          "94586": "0-7",
+          "94587": "0-7",
+          "94588": "0-7",
+          "94594": "0-7",
+          "94597": "0-7",
+          "94598": "0-7",
+          "94599": "0-7",
+          "94600": "0-7",
+          "94601": "0-7",
+          "94602": "0-7",
+          "94603": "0-7",
+          "94604": "0-7",
+          "94863": "0-7"
+        },
+        "gnb_end": {
+          "94462": "4-7",
+          "94464": "4-7",
+          "94465": "4-7",
+          "94466": "4-7",
+          "94467": "4-7",
+          "94468": "4-7",
+          "94469": "4-7",
+          "94470": "4-7",
+          "94471": "4-7",
+          "94472": "4-7",
+          "94473": "4-7",
+          "94474": "4-7",
+          "94475": "4-7",
+          "94476": "4-7",
+          "94477": "4-7",
+          "94478": "4-7",
+          "94479": "4-7",
+          "94520": "4-7",
+          "94521": "4-7",
+          "94522": "4-7",
+          "94523": "4-7",
+          "94524": "4-7",
+          "94525": "4-7",
+          "94526": "4-7",
+          "94527": "4-7",
+          "94528": "4-7",
+          "94529": "4-7",
+          "94530": "4-7"
+        },
+        "ue_end": {
+          "94566": "0-7",
+          "94570": "0-7",
+          "94571": "0-7",
+          "94572": "0-7",
+          "94573": "0-7",
+          "94574": "0-7",
+          "94575": "0-7",
+          "94576": "0-7",
+          "94577": "0-7",
+          "94578": "0-7",
+          "94579": "0-7",
+          "94580": "0-7",
+          "94581": "0-7",
+          "94582": "0-7",
+          "94583": "0-7",
+          "94584": "0-7",
+          "94585": "0-7",
+          "94586": "0-7",
+          "94587": "0-7",
+          "94588": "0-7",
+          "94594": "0-7",
+          "94597": "0-7",
+          "94598": "0-7",
+          "94599": "0-7",
+          "94600": "0-7",
+          "94601": "0-7",
+          "94602": "0-7",
+          "94603": "0-7",
+          "94604": "0-7",
+          "94863": "0-7"
+        }
+      },
+      "temperature_c": 60.0,
+      "mac_before": "=== Cell 0 ===\nUE RNTI 9f85 PCI 0 CellID 12345678 CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -43 (8 meas)\nUE 9f85: dlsch_rounds 26740/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 20.0+0.0) RSSI -128.0, BLER 0.00000 MCS (0) 26 (Qm 6) CCE fail 0\nUE 9f85: ulsch_rounds 15898/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 14 (Qm 4 deltaMCS 0) NPRB 5 SNR 22.2 (+2.2) RSSI -41.3 CCE fail 0\nUE 9f85: LCID 1,2,4, goodput DL    0.19 UL   11.81 Mbps\n\n",
+      "mac_after": "=== Cell 0 ===\nUE RNTI 9f85 PCI 0 CellID 12345678 CU-UE-ID 1 in-sync PH 61 dB PCMAX 19 dBm, average RSRP -43 (8 meas)\nUE 9f85: dlsch_rounds 29669/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 20.0+0.0) RSSI -128.0, BLER 0.00000 MCS (0) 28 (Qm 6) CCE fail 0\nUE 9f85: ulsch_rounds 16536/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 28 (Qm 6 deltaMCS 0) NPRB 97 SNR 21.5 (+1.5) RSSI -41.0 CCE fail 0\nUE 9f85: LCID 1,2,4, goodput DL   72.90 UL    2.80 Mbps\n\n"
+    },
+    {
+      "run_id": "ue_shared_ul_3",
+      "config": {
+        "band": 78,
+        "prb": 106,
+        "center_hz": 3319680000,
+        "numerology": 1,
+        "seed": 7,
+        "topology": "gnb-4-7_ue-0-7",
+        "direction": "ul",
+        "nominal_s": 8,
+        "gnB_cores": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "UE_affinity": "0-7",
+        "pool": "original 4 X100 worker configuration",
+        "traffic": "seeded xorshift TCP, acknowledged UL bytes, seeded Random(7) DL payload",
+        "freq_khz": 2200000
+      },
+      "cores": {
+        "gnb": "4-7",
+        "ue": "0-7"
+      },
+      "samples": 1,
+      "p50": 11.651051,
+      "p95": null,
+      "p99": null,
+      "max": 11.651051,
+      "unit": "Mbps",
+      "time_scope": "TCP connection window including drain",
+      "power_w": null,
+      "power_scope": "not measured",
+      "gnb_core_equivalent": 2.622186474867117,
+      "ue_core_equivalent": 2.3904894541481876,
+      "ue_upf_icmp_rtt_ms": {
+        "samples": 12,
+        "p50": 112.0,
+        "p95": 218.0,
+        "p99": 218.0,
+        "max": 218.0
+      },
+      "raw_traffic": "bytes=12976128 duration_s=8.909842 mbps=11.651051\n",
+      "raw_ping": "PING 10.45.0.1 (10.45.0.1) from 10.45.0.17 oaitun_ue1: 56(84) bytes of data.\n64 bytes from 10.45.0.1: icmp_seq=1 ttl=64 time=55.9 ms\n64 bytes from 10.45.0.1: icmp_seq=2 ttl=64 time=181 ms\n64 bytes from 10.45.0.1: icmp_seq=3 ttl=64 time=50.3 ms\n64 bytes from 10.45.0.1: icmp_seq=4 ttl=64 time=82.2 ms\n64 bytes from 10.45.0.1: icmp_seq=5 ttl=64 time=92.4 ms\n64 bytes from 10.45.0.1: icmp_seq=6 ttl=64 time=98.6 ms\n64 bytes from 10.45.0.1: icmp_seq=7 ttl=64 time=112 ms\n64 bytes from 10.45.0.1: icmp_seq=8 ttl=64 time=124 ms\n64 bytes from 10.45.0.1: icmp_seq=9 ttl=64 time=135 ms\n64 bytes from 10.45.0.1: icmp_seq=10 ttl=64 time=168 ms\n64 bytes from 10.45.0.1: icmp_seq=11 ttl=64 time=202 ms\n64 bytes from 10.45.0.1: icmp_seq=12 ttl=64 time=218 ms\n\n--- 10.45.0.1 ping statistics ---\n12 packets transmitted, 12 received, 0% packet loss, time 5515ms\nrtt min/avg/max/mdev = 50.262/126.565/217.522/52.933 ms\n",
+      "thread_affinities": {
+        "gnb_start": {
+          "94462": "4-7",
+          "94464": "4-7",
+          "94465": "4-7",
+          "94466": "4-7",
+          "94467": "4-7",
+          "94468": "4-7",
+          "94469": "4-7",
+          "94470": "4-7",
+          "94471": "4-7",
+          "94472": "4-7",
+          "94473": "4-7",
+          "94474": "4-7",
+          "94475": "4-7",
+          "94476": "4-7",
+          "94477": "4-7",
+          "94478": "4-7",
+          "94479": "4-7",
+          "94520": "4-7",
+          "94521": "4-7",
+          "94522": "4-7",
+          "94523": "4-7",
+          "94524": "4-7",
+          "94525": "4-7",
+          "94526": "4-7",
+          "94527": "4-7",
+          "94528": "4-7",
+          "94529": "4-7",
+          "94530": "4-7"
+        },
+        "ue_start": {
+          "94566": "0-7",
+          "94570": "0-7",
+          "94571": "0-7",
+          "94572": "0-7",
+          "94573": "0-7",
+          "94574": "0-7",
+          "94575": "0-7",
+          "94576": "0-7",
+          "94577": "0-7",
+          "94578": "0-7",
+          "94579": "0-7",
+          "94580": "0-7",
+          "94581": "0-7",
+          "94582": "0-7",
+          "94583": "0-7",
+          "94584": "0-7",
+          "94585": "0-7",
+          "94586": "0-7",
+          "94587": "0-7",
+          "94588": "0-7",
+          "94594": "0-7",
+          "94597": "0-7",
+          "94598": "0-7",
+          "94599": "0-7",
+          "94600": "0-7",
+          "94601": "0-7",
+          "94602": "0-7",
+          "94603": "0-7",
+          "94604": "0-7",
+          "94863": "0-7"
+        },
+        "gnb_end": {
+          "94462": "4-7",
+          "94464": "4-7",
+          "94465": "4-7",
+          "94466": "4-7",
+          "94467": "4-7",
+          "94468": "4-7",
+          "94469": "4-7",
+          "94470": "4-7",
+          "94471": "4-7",
+          "94472": "4-7",
+          "94473": "4-7",
+          "94474": "4-7",
+          "94475": "4-7",
+          "94476": "4-7",
+          "94477": "4-7",
+          "94478": "4-7",
+          "94479": "4-7",
+          "94520": "4-7",
+          "94521": "4-7",
+          "94522": "4-7",
+          "94523": "4-7",
+          "94524": "4-7",
+          "94525": "4-7",
+          "94526": "4-7",
+          "94527": "4-7",
+          "94528": "4-7",
+          "94529": "4-7",
+          "94530": "4-7"
+        },
+        "ue_end": {
+          "94566": "0-7",
+          "94570": "0-7",
+          "94571": "0-7",
+          "94572": "0-7",
+          "94573": "0-7",
+          "94574": "0-7",
+          "94575": "0-7",
+          "94576": "0-7",
+          "94577": "0-7",
+          "94578": "0-7",
+          "94579": "0-7",
+          "94580": "0-7",
+          "94581": "0-7",
+          "94582": "0-7",
+          "94583": "0-7",
+          "94584": "0-7",
+          "94585": "0-7",
+          "94586": "0-7",
+          "94587": "0-7",
+          "94588": "0-7",
+          "94594": "0-7",
+          "94597": "0-7",
+          "94598": "0-7",
+          "94599": "0-7",
+          "94600": "0-7",
+          "94601": "0-7",
+          "94602": "0-7",
+          "94603": "0-7",
+          "94604": "0-7",
+          "94863": "0-7"
+        }
+      },
+      "temperature_c": 60.0,
+      "mac_before": "=== Cell 0 ===\nUE RNTI 9f85 PCI 0 CellID 12345678 CU-UE-ID 1 in-sync PH 48 dB PCMAX 19 dBm, average RSRP -43 (10 meas)\nUE 9f85: dlsch_rounds 29889/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 20.0+0.0) RSSI -128.0, BLER 0.00000 MCS (0) 27 (Qm 6) CCE fail 0\nUE 9f85: ulsch_rounds 16589/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 18 (Qm 6 deltaMCS 0) NPRB 5 SNR 22.2 (+2.2) RSSI -41.1 CCE fail 0\nUE 9f85: LCID 1,2,4, goodput DL   11.25 UL    1.32 Mbps\n\n",
+      "mac_after": "=== Cell 0 ===\nUE RNTI 9f85 PCI 0 CellID 12345678 CU-UE-ID 1 in-sync PH 61 dB PCMAX 19 dBm, average RSRP -43 (11 meas)\nUE 9f85: dlsch_rounds 31617/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 20.0+0.0) RSSI -128.0, BLER 0.00000 MCS (0) 28 (Qm 6) CCE fail 0\nUE 9f85: ulsch_rounds 18613/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 28 (Qm 6 deltaMCS 0) NPRB 94 SNR 23.3 (+3.3) RSSI -41.4 CCE fail 0\nUE 9f85: LCID 1,2,4, goodput DL    2.14 UL   29.07 Mbps\n\n"
+    }
+  ],
+  "summary": [
+    {
+      "layout": "isolated",
+      "direction": "dl",
+      "mbps": [
+        14.106001,
+        21.112862,
+        20.678006
+      ],
+      "median_mbps": 20.678006,
+      "gnb_core_equiv_median": 1.2483541161214098,
+      "ue_core_equiv_median": 3.5770944357299537,
+      "icmp_rtt_p50_ms": [
+        106.0,
+        165.0,
+        130.0
+      ],
+      "icmp_rtt_p95_ms": [
+        237.0,
+        323.0,
+        258.0
+      ]
+    },
+    {
+      "layout": "isolated",
+      "direction": "ul",
+      "mbps": [
+        11.847353,
+        11.971567,
+        11.561688
+      ],
+      "median_mbps": 11.847353,
+      "gnb_core_equiv_median": 2.582915711471033,
+      "ue_core_equiv_median": 2.3439579921591625,
+      "icmp_rtt_p50_ms": [
+        159.0,
+        137.0,
+        157.0
+      ],
+      "icmp_rtt_p95_ms": [
+        481.0,
+        230.0,
+        251.0
+      ]
+    },
+    {
+      "layout": "shared",
+      "direction": "dl",
+      "mbps": [
+        27.437336,
+        24.714996,
+        22.116876
+      ],
+      "median_mbps": 24.714996,
+      "gnb_core_equiv_median": 1.5651129991752755,
+      "ue_core_equiv_median": 4.565092317401887,
+      "icmp_rtt_p50_ms": [
+        215.0,
+        114.0,
+        85.4
+      ],
+      "icmp_rtt_p95_ms": [
+        317.0,
+        233.0,
+        306.0
+      ]
+    },
+    {
+      "layout": "shared",
+      "direction": "ul",
+      "mbps": [
+        11.685654,
+        12.238622,
+        11.651051
+      ],
+      "median_mbps": 11.685654,
+      "gnb_core_equiv_median": 2.622186474867117,
+      "ue_core_equiv_median": 2.4500510066262793,
+      "icmp_rtt_p50_ms": [
+        136.0,
+        234.0,
+        112.0
+      ],
+      "icmp_rtt_p95_ms": [
+        233.0,
+        419.0,
+        218.0
+      ]
+    }
+  ],
+  "pending": {
+    "8_core_unified_vs_4_plus_4": "complete",
+    "ue_separate_host_vs_same_board": "complete at observed adaptive scheduler operating points; decoded C/Z and queue-trajectory pairing unavailable"
+  },
+  "remote_ue": {
+    "architecture": "x86-64 Threadripper 7960X WSL2",
+    "same_board_ue_architecture": "K3 X100 RISC-V",
+    "RFsim_transport": "remote tunnel through Windows SSH, WSL HTTP proxy and USB, shared links",
+    "warning": "UE implementation, ISA, CPU, transport and core placement change together. Runs did not alternate with local UE windows. OAI scheduler adapts MCS, C and Z.",
+    "results": [
+      {
+        "run_id": "ue_remote_dl_1",
+        "config": {
+          "band": 78,
+          "prb": 106,
+          "center_hz": 3319680000,
+          "numerology": 1,
+          "seed": 7,
+          "direction": "dl",
+          "UE_cores": "BRJD313 WSL CPUs 0-3",
+          "gnb_cores": "K3 CPUs 4-7",
+          "MCS": "adaptive",
+          "transport": "RFsim TCP via two SSH/HTTP proxy relays"
+        },
+        "cores": {
+          "UE": "0-3",
+          "gnb": "4-7"
+        },
+        "samples": 1,
+        "p50": 1.296093,
+        "p95": null,
+        "p99": null,
+        "max": 1.296093,
+        "unit": "Mbps",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "time_scope": "single TCP application window with drain",
+        "ue_core_equivalent": 0.13492468224974788,
+        "icmp_rtt_ms": {
+          "samples": 12,
+          "p50": 448.0,
+          "p95": 3286.0,
+          "p99": 3286.0,
+          "max": 3286.0
+        },
+        "raw_traffic": "bytes=1900544 duration_s=11.730914 mbps=1.296093\n",
+        "raw_ping": "PING 10.45.0.1 (10.45.0.1) from 10.45.0.19 oaitun_ue1: 56(84) bytes of data.\n64 bytes from 10.45.0.1: icmp_seq=1 ttl=64 time=420 ms\n64 bytes from 10.45.0.1: icmp_seq=2 ttl=64 time=531 ms\n64 bytes from 10.45.0.1: icmp_seq=3 ttl=64 time=515 ms\n64 bytes from 10.45.0.1: icmp_seq=4 ttl=64 time=522 ms\n64 bytes from 10.45.0.1: icmp_seq=5 ttl=64 time=458 ms\n64 bytes from 10.45.0.1: icmp_seq=6 ttl=64 time=464 ms\n64 bytes from 10.45.0.1: icmp_seq=7 ttl=64 time=3286 ms\n64 bytes from 10.45.0.1: icmp_seq=8 ttl=64 time=396 ms\n64 bytes from 10.45.0.1: icmp_seq=9 ttl=64 time=412 ms\n64 bytes from 10.45.0.1: icmp_seq=10 ttl=64 time=406 ms\n64 bytes from 10.45.0.1: icmp_seq=11 ttl=64 time=448 ms\n64 bytes from 10.45.0.1: icmp_seq=12 ttl=64 time=383 ms\n\n--- 10.45.0.1 ping statistics ---\n12 packets transmitted, 12 received, 0% packet loss, time 5688ms\nrtt min/avg/max/mdev = 383.479/686.831/3286.150/785.202 ms, pipe 2\n"
+      },
+      {
+        "run_id": "ue_remote_ul_1",
+        "config": {
+          "band": 78,
+          "prb": 106,
+          "center_hz": 3319680000,
+          "numerology": 1,
+          "seed": 7,
+          "direction": "ul",
+          "UE_cores": "BRJD313 WSL CPUs 0-3",
+          "gnb_cores": "K3 CPUs 4-7",
+          "MCS": "adaptive",
+          "transport": "RFsim TCP via two SSH/HTTP proxy relays"
+        },
+        "cores": {
+          "UE": "0-3",
+          "gnb": "4-7"
+        },
+        "samples": 1,
+        "p50": 1.548012,
+        "p95": null,
+        "p99": null,
+        "max": 1.548012,
+        "unit": "Mbps",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "time_scope": "single TCP application window with drain",
+        "ue_core_equivalent": 0.10277589403585688,
+        "icmp_rtt_ms": {
+          "samples": 12,
+          "p50": 506.0,
+          "p95": 607.0,
+          "p99": 607.0,
+          "max": 607.0
+        },
+        "raw_traffic": "bytes=2031616 duration_s=10.499227 mbps=1.548012\n",
+        "raw_ping": "PING 10.45.0.1 (10.45.0.1) from 10.45.0.19 oaitun_ue1: 56(84) bytes of data.\n64 bytes from 10.45.0.1: icmp_seq=1 ttl=64 time=157 ms\n64 bytes from 10.45.0.1: icmp_seq=2 ttl=64 time=108 ms\n64 bytes from 10.45.0.1: icmp_seq=3 ttl=64 time=447 ms\n64 bytes from 10.45.0.1: icmp_seq=4 ttl=64 time=506 ms\n64 bytes from 10.45.0.1: icmp_seq=5 ttl=64 time=506 ms\n64 bytes from 10.45.0.1: icmp_seq=6 ttl=64 time=471 ms\n64 bytes from 10.45.0.1: icmp_seq=7 ttl=64 time=587 ms\n64 bytes from 10.45.0.1: icmp_seq=8 ttl=64 time=489 ms\n64 bytes from 10.45.0.1: icmp_seq=9 ttl=64 time=550 ms\n64 bytes from 10.45.0.1: icmp_seq=10 ttl=64 time=606 ms\n64 bytes from 10.45.0.1: icmp_seq=11 ttl=64 time=593 ms\n64 bytes from 10.45.0.1: icmp_seq=12 ttl=64 time=607 ms\n\n--- 10.45.0.1 ping statistics ---\n12 packets transmitted, 12 received, 0% packet loss, time 5921ms\nrtt min/avg/max/mdev = 107.740/468.998/606.800/159.539 ms, pipe 2\n"
+      },
+      {
+        "run_id": "ue_remote_dl_2",
+        "config": {
+          "band": 78,
+          "prb": 106,
+          "center_hz": 3319680000,
+          "numerology": 1,
+          "seed": 7,
+          "direction": "dl",
+          "UE_cores": "BRJD313 WSL CPUs 0-3",
+          "gnb_cores": "K3 CPUs 4-7",
+          "MCS": "adaptive",
+          "transport": "RFsim TCP via two SSH/HTTP proxy relays"
+        },
+        "cores": {
+          "UE": "0-3",
+          "gnb": "4-7"
+        },
+        "samples": 1,
+        "p50": 4.636224,
+        "p95": null,
+        "p99": null,
+        "max": 4.636224,
+        "unit": "Mbps",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "time_scope": "single TCP application window with drain",
+        "ue_core_equivalent": 0.14062490040444808,
+        "icmp_rtt_ms": {
+          "samples": 12,
+          "p50": 309.0,
+          "p95": 363.0,
+          "p99": 363.0,
+          "max": 363.0
+        },
+        "raw_traffic": "bytes=5505024 duration_s=9.499151 mbps=4.636224\n",
+        "raw_ping": "PING 10.45.0.1 (10.45.0.1) from 10.45.0.19 oaitun_ue1: 56(84) bytes of data.\n64 bytes from 10.45.0.1: icmp_seq=1 ttl=64 time=328 ms\n64 bytes from 10.45.0.1: icmp_seq=2 ttl=64 time=192 ms\n64 bytes from 10.45.0.1: icmp_seq=3 ttl=64 time=110 ms\n64 bytes from 10.45.0.1: icmp_seq=4 ttl=64 time=313 ms\n64 bytes from 10.45.0.1: icmp_seq=5 ttl=64 time=210 ms\n64 bytes from 10.45.0.1: icmp_seq=6 ttl=64 time=363 ms\n64 bytes from 10.45.0.1: icmp_seq=7 ttl=64 time=313 ms\n64 bytes from 10.45.0.1: icmp_seq=8 ttl=64 time=269 ms\n64 bytes from 10.45.0.1: icmp_seq=9 ttl=64 time=309 ms\n64 bytes from 10.45.0.1: icmp_seq=10 ttl=64 time=344 ms\n64 bytes from 10.45.0.1: icmp_seq=11 ttl=64 time=231 ms\n64 bytes from 10.45.0.1: icmp_seq=12 ttl=64 time=358 ms\n\n--- 10.45.0.1 ping statistics ---\n12 packets transmitted, 12 received, 0% packet loss, time 5709ms\nrtt min/avg/max/mdev = 109.666/278.448/363.365/74.511 ms\n"
+      },
+      {
+        "run_id": "ue_remote_ul_2",
+        "config": {
+          "band": 78,
+          "prb": 106,
+          "center_hz": 3319680000,
+          "numerology": 1,
+          "seed": 7,
+          "direction": "ul",
+          "UE_cores": "BRJD313 WSL CPUs 0-3",
+          "gnb_cores": "K3 CPUs 4-7",
+          "MCS": "adaptive",
+          "transport": "RFsim TCP via two SSH/HTTP proxy relays"
+        },
+        "cores": {
+          "UE": "0-3",
+          "gnb": "4-7"
+        },
+        "samples": 1,
+        "p50": 2.869519,
+        "p95": null,
+        "p99": null,
+        "max": 2.869519,
+        "unit": "Mbps",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "time_scope": "single TCP application window with drain",
+        "ue_core_equivalent": 0.10449737127964684,
+        "icmp_rtt_ms": {
+          "samples": 12,
+          "p50": 281.0,
+          "p95": 387.0,
+          "p99": 387.0,
+          "max": 387.0
+        },
+        "raw_traffic": "bytes=3670016 duration_s=10.231726 mbps=2.869519\n",
+        "raw_ping": "PING 10.45.0.1 (10.45.0.1) from 10.45.0.19 oaitun_ue1: 56(84) bytes of data.\n64 bytes from 10.45.0.1: icmp_seq=1 ttl=64 time=387 ms\n64 bytes from 10.45.0.1: icmp_seq=2 ttl=64 time=232 ms\n64 bytes from 10.45.0.1: icmp_seq=3 ttl=64 time=152 ms\n64 bytes from 10.45.0.1: icmp_seq=4 ttl=64 time=204 ms\n64 bytes from 10.45.0.1: icmp_seq=5 ttl=64 time=204 ms\n64 bytes from 10.45.0.1: icmp_seq=6 ttl=64 time=281 ms\n64 bytes from 10.45.0.1: icmp_seq=7 ttl=64 time=221 ms\n64 bytes from 10.45.0.1: icmp_seq=8 ttl=64 time=323 ms\n64 bytes from 10.45.0.1: icmp_seq=9 ttl=64 time=330 ms\n64 bytes from 10.45.0.1: icmp_seq=10 ttl=64 time=285 ms\n64 bytes from 10.45.0.1: icmp_seq=11 ttl=64 time=342 ms\n64 bytes from 10.45.0.1: icmp_seq=12 ttl=64 time=349 ms\n\n--- 10.45.0.1 ping statistics ---\n12 packets transmitted, 12 received, 0% packet loss, time 5711ms\nrtt min/avg/max/mdev = 151.561/275.743/386.655/69.551 ms\n"
+      },
+      {
+        "run_id": "ue_remote_dl_3",
+        "config": {
+          "band": 78,
+          "prb": 106,
+          "center_hz": 3319680000,
+          "numerology": 1,
+          "seed": 7,
+          "direction": "dl",
+          "UE_cores": "BRJD313 WSL CPUs 0-3",
+          "gnb_cores": "K3 CPUs 4-7",
+          "MCS": "adaptive",
+          "transport": "RFsim TCP via two SSH/HTTP proxy relays"
+        },
+        "cores": {
+          "UE": "0-3",
+          "gnb": "4-7"
+        },
+        "samples": 1,
+        "p50": 4.920577,
+        "p95": null,
+        "p99": null,
+        "max": 4.920577,
+        "unit": "Mbps",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "time_scope": "single TCP application window with drain",
+        "ue_core_equivalent": 0.14145426272320016,
+        "icmp_rtt_ms": {
+          "samples": 12,
+          "p50": 292.0,
+          "p95": 354.0,
+          "p99": 354.0,
+          "max": 354.0
+        },
+        "raw_traffic": "bytes=5701632 duration_s=9.269860 mbps=4.920577\n",
+        "raw_ping": "PING 10.45.0.1 (10.45.0.1) from 10.45.0.19 oaitun_ue1: 56(84) bytes of data.\n64 bytes from 10.45.0.1: icmp_seq=1 ttl=64 time=316 ms\n64 bytes from 10.45.0.1: icmp_seq=2 ttl=64 time=187 ms\n64 bytes from 10.45.0.1: icmp_seq=3 ttl=64 time=318 ms\n64 bytes from 10.45.0.1: icmp_seq=4 ttl=64 time=318 ms\n64 bytes from 10.45.0.1: icmp_seq=5 ttl=64 time=212 ms\n64 bytes from 10.45.0.1: icmp_seq=6 ttl=64 time=164 ms\n64 bytes from 10.45.0.1: icmp_seq=7 ttl=64 time=333 ms\n64 bytes from 10.45.0.1: icmp_seq=8 ttl=64 time=245 ms\n64 bytes from 10.45.0.1: icmp_seq=9 ttl=64 time=292 ms\n64 bytes from 10.45.0.1: icmp_seq=10 ttl=64 time=348 ms\n64 bytes from 10.45.0.1: icmp_seq=11 ttl=64 time=354 ms\n64 bytes from 10.45.0.1: icmp_seq=12 ttl=64 time=292 ms\n\n--- 10.45.0.1 ping statistics ---\n12 packets transmitted, 12 received, 0% packet loss, time 5699ms\nrtt min/avg/max/mdev = 163.571/281.704/354.467/61.543 ms\n"
+      },
+      {
+        "run_id": "ue_remote_ul_3",
+        "config": {
+          "band": 78,
+          "prb": 106,
+          "center_hz": 3319680000,
+          "numerology": 1,
+          "seed": 7,
+          "direction": "ul",
+          "UE_cores": "BRJD313 WSL CPUs 0-3",
+          "gnb_cores": "K3 CPUs 4-7",
+          "MCS": "adaptive",
+          "transport": "RFsim TCP via two SSH/HTTP proxy relays"
+        },
+        "cores": {
+          "UE": "0-3",
+          "gnb": "4-7"
+        },
+        "samples": 1,
+        "p50": 2.930877,
+        "p95": null,
+        "p99": null,
+        "max": 2.930877,
+        "unit": "Mbps",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "time_scope": "single TCP application window with drain",
+        "ue_core_equivalent": 0.10497303773758096,
+        "icmp_rtt_ms": {
+          "samples": 12,
+          "p50": 279.0,
+          "p95": 445.0,
+          "p99": 445.0,
+          "max": 445.0
+        },
+        "raw_traffic": "bytes=3538944 duration_s=9.659754 mbps=2.930877\n",
+        "raw_ping": "PING 10.45.0.1 (10.45.0.1) from 10.45.0.19 oaitun_ue1: 56(84) bytes of data.\n64 bytes from 10.45.0.1: icmp_seq=1 ttl=64 time=250 ms\n64 bytes from 10.45.0.1: icmp_seq=2 ttl=64 time=113 ms\n64 bytes from 10.45.0.1: icmp_seq=3 ttl=64 time=214 ms\n64 bytes from 10.45.0.1: icmp_seq=4 ttl=64 time=158 ms\n64 bytes from 10.45.0.1: icmp_seq=5 ttl=64 time=231 ms\n64 bytes from 10.45.0.1: icmp_seq=6 ttl=64 time=279 ms\n64 bytes from 10.45.0.1: icmp_seq=7 ttl=64 time=311 ms\n64 bytes from 10.45.0.1: icmp_seq=8 ttl=64 time=308 ms\n64 bytes from 10.45.0.1: icmp_seq=9 ttl=64 time=305 ms\n64 bytes from 10.45.0.1: icmp_seq=10 ttl=64 time=445 ms\n64 bytes from 10.45.0.1: icmp_seq=11 ttl=64 time=414 ms\n64 bytes from 10.45.0.1: icmp_seq=12 ttl=64 time=419 ms\n\n--- 10.45.0.1 ping statistics ---\n12 packets transmitted, 12 received, 0% packet loss, time 5705ms\nrtt min/avg/max/mdev = 113.362/287.367/445.102/98.449 ms\n"
+      }
+    ],
+    "summary": [
+      {
+        "direction": "dl",
+        "mbps": [
+          1.296093,
+          4.636224,
+          4.920577
+        ],
+        "median_mbps": 4.636224,
+        "ue_core_equiv_median": 0.14062490040444808,
+        "icmp_rtt_p50_ms": [
+          448.0,
+          309.0,
+          292.0
+        ]
+      },
+      {
+        "direction": "ul",
+        "mbps": [
+          1.548012,
+          2.869519,
+          2.930877
+        ],
+        "median_mbps": 2.869519,
+        "ue_core_equiv_median": 0.10449737127964684,
+        "icmp_rtt_p50_ms": [
+          506.0,
+          281.0,
+          279.0
+        ]
+      }
+    ],
+    "gnb_tick_series_file": "remote_gnb_watch.jsonl"
+  },
+  "pool": {
+    "results": [
+      {
+        "run_id": "pool_unified_1_dl",
+        "config": {
+          "pool": "unified",
+          "band": 78,
+          "prb": 106,
+          "center_hz": 3319680000,
+          "numerology": 1,
+          "seed": 7,
+          "gnb_worker_cores": "4-11",
+          "symbol_pool": "4-11",
+          "ldpc_pool": "4-11",
+          "ue_cores": "0-3",
+          "direction": "dl",
+          "nominal_s": 8,
+          "core0_clock_khz": 1800000,
+          "core8_clock_khz": 1800000,
+          "business": "seeded TCP, 7D1S2U, fixed MCS9, scheduler-varying C/Z",
+          "MCS": 9,
+          "I_max": 8
+        },
+        "cores": {
+          "gnb": "4-11",
+          "ue": "0-3"
+        },
+        "samples": 1,
+        "p50": 5.765043,
+        "p95": null,
+        "p99": null,
+        "max": 5.765043,
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "time_scope": "single TCP application window with drain, Mbps",
+        "gnb_core_equivalent": 0.8958928810143512,
+        "ue_core_equivalent": 3.7097147149093734,
+        "latency_ms": {
+          "samples": 12,
+          "p50": 151.0,
+          "p95": 272.0,
+          "p99": 272.0,
+          "max": 272.0
+        },
+        "raw_tcp": "bytes=7733248 duration_s=10.731227 mbps=5.765043\n",
+        "raw_ping": "PING 10.45.0.1 (10.45.0.1) from 10.45.0.20 oaitun_ue1: 56(84) bytes of data.\n64 bytes from 10.45.0.1: icmp_seq=1 ttl=64 time=109 ms\n64 bytes from 10.45.0.1: icmp_seq=2 ttl=64 time=82.3 ms\n64 bytes from 10.45.0.1: icmp_seq=3 ttl=64 time=102 ms\n64 bytes from 10.45.0.1: icmp_seq=4 ttl=64 time=101 ms\n64 bytes from 10.45.0.1: icmp_seq=5 ttl=64 time=144 ms\n64 bytes from 10.45.0.1: icmp_seq=6 ttl=64 time=193 ms\n64 bytes from 10.45.0.1: icmp_seq=7 ttl=64 time=151 ms\n64 bytes from 10.45.0.1: icmp_seq=8 ttl=64 time=186 ms\n64 bytes from 10.45.0.1: icmp_seq=9 ttl=64 time=196 ms\n64 bytes from 10.45.0.1: icmp_seq=10 ttl=64 time=230 ms\n64 bytes from 10.45.0.1: icmp_seq=11 ttl=64 time=237 ms\n64 bytes from 10.45.0.1: icmp_seq=12 ttl=64 time=272 ms\n\n--- 10.45.0.1 ping statistics ---\n12 packets transmitted, 12 received, 0% packet loss, time 5510ms\nrtt min/avg/max/mdev = 82.297/166.991/271.620/58.850 ms\n",
+        "worker_threads_start": [
+          {
+            "tid": 134358,
+            "name": "Tpool0_-1",
+            "cpus": "4-7"
+          },
+          {
+            "tid": 134359,
+            "name": "Tpool1_-1",
+            "cpus": "4-7"
+          },
+          {
+            "tid": 134386,
+            "name": "Tpool0_4",
+            "cpus": "4"
+          },
+          {
+            "tid": 134387,
+            "name": "Tpool1_5",
+            "cpus": "5"
+          },
+          {
+            "tid": 134388,
+            "name": "Tpool2_6",
+            "cpus": "6"
+          },
+          {
+            "tid": 134389,
+            "name": "Tpool3_7",
+            "cpus": "7"
+          },
+          {
+            "tid": 134390,
+            "name": "Tpool4_8",
+            "cpus": "8"
+          },
+          {
+            "tid": 134391,
+            "name": "Tpool5_9",
+            "cpus": "9"
+          },
+          {
+            "tid": 134392,
+            "name": "Tpool6_10",
+            "cpus": "10"
+          },
+          {
+            "tid": 134393,
+            "name": "Tpool7_11",
+            "cpus": "11"
+          }
+        ],
+        "worker_threads_end": [
+          {
+            "tid": 134358,
+            "name": "Tpool0_-1",
+            "cpus": "4-7"
+          },
+          {
+            "tid": 134359,
+            "name": "Tpool1_-1",
+            "cpus": "4-7"
+          },
+          {
+            "tid": 134386,
+            "name": "Tpool0_4",
+            "cpus": "4"
+          },
+          {
+            "tid": 134387,
+            "name": "Tpool1_5",
+            "cpus": "5"
+          },
+          {
+            "tid": 134388,
+            "name": "Tpool2_6",
+            "cpus": "6"
+          },
+          {
+            "tid": 134389,
+            "name": "Tpool3_7",
+            "cpus": "7"
+          },
+          {
+            "tid": 134390,
+            "name": "Tpool4_8",
+            "cpus": "8"
+          },
+          {
+            "tid": 134391,
+            "name": "Tpool5_9",
+            "cpus": "9"
+          },
+          {
+            "tid": 134392,
+            "name": "Tpool6_10",
+            "cpus": "10"
+          },
+          {
+            "tid": 134393,
+            "name": "Tpool7_11",
+            "cpus": "11"
+          }
+        ]
+      },
+      {
+        "run_id": "pool_unified_1_ul",
+        "config": {
+          "pool": "unified",
+          "band": 78,
+          "prb": 106,
+          "center_hz": 3319680000,
+          "numerology": 1,
+          "seed": 7,
+          "gnb_worker_cores": "4-11",
+          "symbol_pool": "4-11",
+          "ldpc_pool": "4-11",
+          "ue_cores": "0-3",
+          "direction": "ul",
+          "nominal_s": 8,
+          "core0_clock_khz": 1800000,
+          "core8_clock_khz": 1800000,
+          "business": "seeded TCP, 7D1S2U, fixed MCS9, scheduler-varying C/Z",
+          "MCS": 9,
+          "I_max": 8
+        },
+        "cores": {
+          "gnb": "4-11",
+          "ue": "0-3"
+        },
+        "samples": 1,
+        "p50": 3.534964,
+        "p95": null,
+        "p99": null,
+        "max": 3.534964,
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "time_scope": "single TCP application window with drain, Mbps",
+        "gnb_core_equivalent": 1.7312036972899278,
+        "ue_core_equivalent": 2.2903123487928405,
+        "latency_ms": {
+          "samples": 12,
+          "p50": 252.0,
+          "p95": 848.0,
+          "p99": 848.0,
+          "max": 848.0
+        },
+        "raw_tcp": "bytes=4325376 duration_s=9.788788 mbps=3.534964\n",
+        "raw_ping": "PING 10.45.0.1 (10.45.0.1) from 10.45.0.20 oaitun_ue1: 56(84) bytes of data.\n64 bytes from 10.45.0.1: icmp_seq=1 ttl=64 time=23.1 ms\n64 bytes from 10.45.0.1: icmp_seq=2 ttl=64 time=157 ms\n64 bytes from 10.45.0.1: icmp_seq=3 ttl=64 time=185 ms\n64 bytes from 10.45.0.1: icmp_seq=4 ttl=64 time=206 ms\n64 bytes from 10.45.0.1: icmp_seq=5 ttl=64 time=237 ms\n64 bytes from 10.45.0.1: icmp_seq=6 ttl=64 time=252 ms\n64 bytes from 10.45.0.1: icmp_seq=7 ttl=64 time=288 ms\n64 bytes from 10.45.0.1: icmp_seq=8 ttl=64 time=305 ms\n64 bytes from 10.45.0.1: icmp_seq=9 ttl=64 time=341 ms\n64 bytes from 10.45.0.1: icmp_seq=10 ttl=64 time=354 ms\n64 bytes from 10.45.0.1: icmp_seq=11 ttl=64 time=848 ms\n64 bytes from 10.45.0.1: icmp_seq=12 ttl=64 time=602 ms\n\n--- 10.45.0.1 ping statistics ---\n12 packets transmitted, 12 received, 0% packet loss, time 5519ms\nrtt min/avg/max/mdev = 23.136/316.530/848.111/207.803 ms, pipe 2\n",
+        "worker_threads_start": [
+          {
+            "tid": 134358,
+            "name": "Tpool0_-1",
+            "cpus": "4-7"
+          },
+          {
+            "tid": 134359,
+            "name": "Tpool1_-1",
+            "cpus": "4-7"
+          },
+          {
+            "tid": 134386,
+            "name": "Tpool0_4",
+            "cpus": "4"
+          },
+          {
+            "tid": 134387,
+            "name": "Tpool1_5",
+            "cpus": "5"
+          },
+          {
+            "tid": 134388,
+            "name": "Tpool2_6",
+            "cpus": "6"
+          },
+          {
+            "tid": 134389,
+            "name": "Tpool3_7",
+            "cpus": "7"
+          },
+          {
+            "tid": 134390,
+            "name": "Tpool4_8",
+            "cpus": "8"
+          },
+          {
+            "tid": 134391,
+            "name": "Tpool5_9",
+            "cpus": "9"
+          },
+          {
+            "tid": 134392,
+            "name": "Tpool6_10",
+            "cpus": "10"
+          },
+          {
+            "tid": 134393,
+            "name": "Tpool7_11",
+            "cpus": "11"
+          }
+        ],
+        "worker_threads_end": [
+          {
+            "tid": 134358,
+            "name": "Tpool0_-1",
+            "cpus": "4-7"
+          },
+          {
+            "tid": 134359,
+            "name": "Tpool1_-1",
+            "cpus": "4-7"
+          },
+          {
+            "tid": 134386,
+            "name": "Tpool0_4",
+            "cpus": "4"
+          },
+          {
+            "tid": 134387,
+            "name": "Tpool1_5",
+            "cpus": "5"
+          },
+          {
+            "tid": 134388,
+            "name": "Tpool2_6",
+            "cpus": "6"
+          },
+          {
+            "tid": 134389,
+            "name": "Tpool3_7",
+            "cpus": "7"
+          },
+          {
+            "tid": 134390,
+            "name": "Tpool4_8",
+            "cpus": "8"
+          },
+          {
+            "tid": 134391,
+            "name": "Tpool5_9",
+            "cpus": "9"
+          },
+          {
+            "tid": 134392,
+            "name": "Tpool6_10",
+            "cpus": "10"
+          },
+          {
+            "tid": 134393,
+            "name": "Tpool7_11",
+            "cpus": "11"
+          }
+        ]
+      },
+      {
+        "run_id": "pool_split_1_dl",
+        "config": {
+          "pool": "split",
+          "band": 78,
+          "prb": 106,
+          "center_hz": 3319680000,
+          "numerology": 1,
+          "seed": 7,
+          "gnb_worker_cores": "4-11",
+          "symbol_pool": "8-11",
+          "ldpc_pool": "4-7",
+          "ue_cores": "0-3",
+          "direction": "dl",
+          "nominal_s": 8,
+          "core0_clock_khz": 1800000,
+          "core8_clock_khz": 1800000,
+          "business": "seeded TCP, 7D1S2U, fixed MCS9, scheduler-varying C/Z",
+          "MCS": 9,
+          "I_max": 8
+        },
+        "cores": {
+          "gnb": "4-11",
+          "ue": "0-3"
+        },
+        "samples": 1,
+        "p50": 6.125996,
+        "p95": null,
+        "p99": null,
+        "max": 6.125996,
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "time_scope": "single TCP application window with drain, Mbps",
+        "gnb_core_equivalent": 0.8354861297076681,
+        "ue_core_equivalent": 3.8205239523525405,
+        "latency_ms": {
+          "samples": 12,
+          "p50": 259.0,
+          "p95": 426.0,
+          "p99": 426.0,
+          "max": 426.0
+        },
+        "raw_tcp": "bytes=8454144 duration_s=11.040352 mbps=6.125996\n",
+        "raw_ping": "PING 10.45.0.1 (10.45.0.1) from 10.45.0.21 oaitun_ue1: 56(84) bytes of data.\n64 bytes from 10.45.0.1: icmp_seq=1 ttl=64 time=34.6 ms\n64 bytes from 10.45.0.1: icmp_seq=2 ttl=64 time=159 ms\n64 bytes from 10.45.0.1: icmp_seq=3 ttl=64 time=175 ms\n64 bytes from 10.45.0.1: icmp_seq=4 ttl=64 time=208 ms\n64 bytes from 10.45.0.1: icmp_seq=5 ttl=64 time=234 ms\n64 bytes from 10.45.0.1: icmp_seq=6 ttl=64 time=259 ms\n64 bytes from 10.45.0.1: icmp_seq=7 ttl=64 time=272 ms\n64 bytes from 10.45.0.1: icmp_seq=8 ttl=64 time=306 ms\n64 bytes from 10.45.0.1: icmp_seq=9 ttl=64 time=426 ms\n64 bytes from 10.45.0.1: icmp_seq=10 ttl=64 time=377 ms\n64 bytes from 10.45.0.1: icmp_seq=11 ttl=64 time=370 ms\n64 bytes from 10.45.0.1: icmp_seq=12 ttl=64 time=400 ms\n\n--- 10.45.0.1 ping statistics ---\n12 packets transmitted, 12 received, 0% packet loss, time 5513ms\nrtt min/avg/max/mdev = 34.638/268.379/426.287/110.358 ms\n",
+        "worker_threads_start": [
+          {
+            "tid": 134989,
+            "name": "Tpool0_-1",
+            "cpus": "4-7"
+          },
+          {
+            "tid": 134990,
+            "name": "Tpool1_-1",
+            "cpus": "4-7"
+          },
+          {
+            "tid": 135012,
+            "name": "Tpool0_8",
+            "cpus": "8"
+          },
+          {
+            "tid": 135013,
+            "name": "Tpool1_9",
+            "cpus": "9"
+          },
+          {
+            "tid": 135014,
+            "name": "Tpool2_10",
+            "cpus": "10"
+          },
+          {
+            "tid": 135015,
+            "name": "Tpool3_11",
+            "cpus": "11"
+          },
+          {
+            "tid": 135016,
+            "name": "Tpool-ldpc0_4",
+            "cpus": "4"
+          },
+          {
+            "tid": 135017,
+            "name": "Tpool-ldpc1_5",
+            "cpus": "5"
+          },
+          {
+            "tid": 135018,
+            "name": "Tpool-ldpc2_6",
+            "cpus": "6"
+          },
+          {
+            "tid": 135019,
+            "name": "Tpool-ldpc3_7",
+            "cpus": "7"
+          }
+        ],
+        "worker_threads_end": [
+          {
+            "tid": 134989,
+            "name": "Tpool0_-1",
+            "cpus": "4-7"
+          },
+          {
+            "tid": 134990,
+            "name": "Tpool1_-1",
+            "cpus": "4-7"
+          },
+          {
+            "tid": 135012,
+            "name": "Tpool0_8",
+            "cpus": "8"
+          },
+          {
+            "tid": 135013,
+            "name": "Tpool1_9",
+            "cpus": "9"
+          },
+          {
+            "tid": 135014,
+            "name": "Tpool2_10",
+            "cpus": "10"
+          },
+          {
+            "tid": 135015,
+            "name": "Tpool3_11",
+            "cpus": "11"
+          },
+          {
+            "tid": 135016,
+            "name": "Tpool-ldpc0_4",
+            "cpus": "4"
+          },
+          {
+            "tid": 135017,
+            "name": "Tpool-ldpc1_5",
+            "cpus": "5"
+          },
+          {
+            "tid": 135018,
+            "name": "Tpool-ldpc2_6",
+            "cpus": "6"
+          },
+          {
+            "tid": 135019,
+            "name": "Tpool-ldpc3_7",
+            "cpus": "7"
+          }
+        ]
+      },
+      {
+        "run_id": "pool_split_1_ul",
+        "config": {
+          "pool": "split",
+          "band": 78,
+          "prb": 106,
+          "center_hz": 3319680000,
+          "numerology": 1,
+          "seed": 7,
+          "gnb_worker_cores": "4-11",
+          "symbol_pool": "8-11",
+          "ldpc_pool": "4-7",
+          "ue_cores": "0-3",
+          "direction": "ul",
+          "nominal_s": 8,
+          "core0_clock_khz": 1800000,
+          "core8_clock_khz": 1800000,
+          "business": "seeded TCP, 7D1S2U, fixed MCS9, scheduler-varying C/Z",
+          "MCS": 9,
+          "I_max": 8
+        },
+        "cores": {
+          "gnb": "4-11",
+          "ue": "0-3"
+        },
+        "samples": 1,
+        "p50": 3.344346,
+        "p95": null,
+        "p99": null,
+        "max": 3.344346,
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "time_scope": "single TCP application window with drain, Mbps",
+        "gnb_core_equivalent": 1.3946940486251678,
+        "ue_core_equivalent": 2.249159383971142,
+        "latency_ms": {
+          "samples": 12,
+          "p50": 245.0,
+          "p95": 441.0,
+          "p99": 441.0,
+          "max": 441.0
+        },
+        "raw_tcp": "bytes=3866624 duration_s=9.249339 mbps=3.344346\n",
+        "raw_ping": "PING 10.45.0.1 (10.45.0.1) from 10.45.0.21 oaitun_ue1: 56(84) bytes of data.\n64 bytes from 10.45.0.1: icmp_seq=1 ttl=64 time=59.2 ms\n64 bytes from 10.45.0.1: icmp_seq=2 ttl=64 time=161 ms\n64 bytes from 10.45.0.1: icmp_seq=3 ttl=64 time=441 ms\n64 bytes from 10.45.0.1: icmp_seq=4 ttl=64 time=188 ms\n64 bytes from 10.45.0.1: icmp_seq=5 ttl=64 time=196 ms\n64 bytes from 10.45.0.1: icmp_seq=6 ttl=64 time=237 ms\n64 bytes from 10.45.0.1: icmp_seq=7 ttl=64 time=245 ms\n64 bytes from 10.45.0.1: icmp_seq=8 ttl=64 time=280 ms\n64 bytes from 10.45.0.1: icmp_seq=9 ttl=64 time=303 ms\n64 bytes from 10.45.0.1: icmp_seq=10 ttl=64 time=339 ms\n64 bytes from 10.45.0.1: icmp_seq=11 ttl=64 time=367 ms\n64 bytes from 10.45.0.1: icmp_seq=12 ttl=64 time=380 ms\n\n--- 10.45.0.1 ping statistics ---\n12 packets transmitted, 12 received, 0% packet loss, time 5506ms\nrtt min/avg/max/mdev = 59.166/266.419/441.327/102.869 ms\n",
+        "worker_threads_start": [
+          {
+            "tid": 134989,
+            "name": "Tpool0_-1",
+            "cpus": "4-7"
+          },
+          {
+            "tid": 134990,
+            "name": "Tpool1_-1",
+            "cpus": "4-7"
+          },
+          {
+            "tid": 135012,
+            "name": "Tpool0_8",
+            "cpus": "8"
+          },
+          {
+            "tid": 135013,
+            "name": "Tpool1_9",
+            "cpus": "9"
+          },
+          {
+            "tid": 135014,
+            "name": "Tpool2_10",
+            "cpus": "10"
+          },
+          {
+            "tid": 135015,
+            "name": "Tpool3_11",
+            "cpus": "11"
+          },
+          {
+            "tid": 135016,
+            "name": "Tpool-ldpc0_4",
+            "cpus": "4"
+          },
+          {
+            "tid": 135017,
+            "name": "Tpool-ldpc1_5",
+            "cpus": "5"
+          },
+          {
+            "tid": 135018,
+            "name": "Tpool-ldpc2_6",
+            "cpus": "6"
+          },
+          {
+            "tid": 135019,
+            "name": "Tpool-ldpc3_7",
+            "cpus": "7"
+          }
+        ],
+        "worker_threads_end": [
+          {
+            "tid": 134989,
+            "name": "Tpool0_-1",
+            "cpus": "4-7"
+          },
+          {
+            "tid": 134990,
+            "name": "Tpool1_-1",
+            "cpus": "4-7"
+          },
+          {
+            "tid": 135012,
+            "name": "Tpool0_8",
+            "cpus": "8"
+          },
+          {
+            "tid": 135013,
+            "name": "Tpool1_9",
+            "cpus": "9"
+          },
+          {
+            "tid": 135014,
+            "name": "Tpool2_10",
+            "cpus": "10"
+          },
+          {
+            "tid": 135015,
+            "name": "Tpool3_11",
+            "cpus": "11"
+          },
+          {
+            "tid": 135016,
+            "name": "Tpool-ldpc0_4",
+            "cpus": "4"
+          },
+          {
+            "tid": 135017,
+            "name": "Tpool-ldpc1_5",
+            "cpus": "5"
+          },
+          {
+            "tid": 135018,
+            "name": "Tpool-ldpc2_6",
+            "cpus": "6"
+          },
+          {
+            "tid": 135019,
+            "name": "Tpool-ldpc3_7",
+            "cpus": "7"
+          }
+        ]
+      },
+      {
+        "run_id": "pool_split_2_dl",
+        "config": {
+          "pool": "split",
+          "band": 78,
+          "prb": 106,
+          "center_hz": 3319680000,
+          "numerology": 1,
+          "seed": 7,
+          "gnb_worker_cores": "4-11",
+          "symbol_pool": "8-11",
+          "ldpc_pool": "4-7",
+          "ue_cores": "0-3",
+          "direction": "dl",
+          "nominal_s": 8,
+          "core0_clock_khz": 1800000,
+          "core8_clock_khz": 1800000,
+          "business": "seeded TCP, 7D1S2U, fixed MCS9, scheduler-varying C/Z",
+          "MCS": 9,
+          "I_max": 8
+        },
+        "cores": {
+          "gnb": "4-11",
+          "ue": "0-3"
+        },
+        "samples": 1,
+        "p50": 6.124055,
+        "p95": null,
+        "p99": null,
+        "max": 6.124055,
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "time_scope": "single TCP application window with drain, Mbps",
+        "gnb_core_equivalent": 0.8391423818468583,
+        "ue_core_equivalent": 3.814034525543338,
+        "latency_ms": {
+          "samples": 12,
+          "p50": 210.0,
+          "p95": 361.0,
+          "p99": 361.0,
+          "max": 361.0
+        },
+        "raw_tcp": "bytes=8323072 duration_s=10.872629 mbps=6.124055\n",
+        "raw_ping": "PING 10.45.0.1 (10.45.0.1) from 10.45.0.22 oaitun_ue1: 56(84) bytes of data.\n64 bytes from 10.45.0.1: icmp_seq=1 ttl=64 time=57.0 ms\n64 bytes from 10.45.0.1: icmp_seq=2 ttl=64 time=111 ms\n64 bytes from 10.45.0.1: icmp_seq=3 ttl=64 time=150 ms\n64 bytes from 10.45.0.1: icmp_seq=4 ttl=64 time=143 ms\n64 bytes from 10.45.0.1: icmp_seq=5 ttl=64 time=181 ms\n64 bytes from 10.45.0.1: icmp_seq=6 ttl=64 time=210 ms\n64 bytes from 10.45.0.1: icmp_seq=7 ttl=64 time=278 ms\n64 bytes from 10.45.0.1: icmp_seq=8 ttl=64 time=325 ms\n64 bytes from 10.45.0.1: icmp_seq=9 ttl=64 time=298 ms\n64 bytes from 10.45.0.1: icmp_seq=10 ttl=64 time=312 ms\n64 bytes from 10.45.0.1: icmp_seq=11 ttl=64 time=331 ms\n64 bytes from 10.45.0.1: icmp_seq=12 ttl=64 time=361 ms\n\n--- 10.45.0.1 ping statistics ---\n12 packets transmitted, 12 received, 0% packet loss, time 5508ms\nrtt min/avg/max/mdev = 56.955/229.769/360.505/96.081 ms\n",
+        "worker_threads_start": [
+          {
+            "tid": 135621,
+            "name": "Tpool0_-1",
+            "cpus": "4-7"
+          },
+          {
+            "tid": 135622,
+            "name": "Tpool1_-1",
+            "cpus": "4-7"
+          },
+          {
+            "tid": 135644,
+            "name": "Tpool0_8",
+            "cpus": "8"
+          },
+          {
+            "tid": 135645,
+            "name": "Tpool1_9",
+            "cpus": "9"
+          },
+          {
+            "tid": 135646,
+            "name": "Tpool2_10",
+            "cpus": "10"
+          },
+          {
+            "tid": 135647,
+            "name": "Tpool3_11",
+            "cpus": "11"
+          },
+          {
+            "tid": 135648,
+            "name": "Tpool-ldpc0_4",
+            "cpus": "4"
+          },
+          {
+            "tid": 135649,
+            "name": "Tpool-ldpc1_5",
+            "cpus": "5"
+          },
+          {
+            "tid": 135650,
+            "name": "Tpool-ldpc2_6",
+            "cpus": "6"
+          },
+          {
+            "tid": 135651,
+            "name": "Tpool-ldpc3_7",
+            "cpus": "7"
+          }
+        ],
+        "worker_threads_end": [
+          {
+            "tid": 135621,
+            "name": "Tpool0_-1",
+            "cpus": "4-7"
+          },
+          {
+            "tid": 135622,
+            "name": "Tpool1_-1",
+            "cpus": "4-7"
+          },
+          {
+            "tid": 135644,
+            "name": "Tpool0_8",
+            "cpus": "8"
+          },
+          {
+            "tid": 135645,
+            "name": "Tpool1_9",
+            "cpus": "9"
+          },
+          {
+            "tid": 135646,
+            "name": "Tpool2_10",
+            "cpus": "10"
+          },
+          {
+            "tid": 135647,
+            "name": "Tpool3_11",
+            "cpus": "11"
+          },
+          {
+            "tid": 135648,
+            "name": "Tpool-ldpc0_4",
+            "cpus": "4"
+          },
+          {
+            "tid": 135649,
+            "name": "Tpool-ldpc1_5",
+            "cpus": "5"
+          },
+          {
+            "tid": 135650,
+            "name": "Tpool-ldpc2_6",
+            "cpus": "6"
+          },
+          {
+            "tid": 135651,
+            "name": "Tpool-ldpc3_7",
+            "cpus": "7"
+          }
+        ]
+      },
+      {
+        "run_id": "pool_split_2_ul",
+        "config": {
+          "pool": "split",
+          "band": 78,
+          "prb": 106,
+          "center_hz": 3319680000,
+          "numerology": 1,
+          "seed": 7,
+          "gnb_worker_cores": "4-11",
+          "symbol_pool": "8-11",
+          "ldpc_pool": "4-7",
+          "ue_cores": "0-3",
+          "direction": "ul",
+          "nominal_s": 8,
+          "core0_clock_khz": 1800000,
+          "core8_clock_khz": 1800000,
+          "business": "seeded TCP, 7D1S2U, fixed MCS9, scheduler-varying C/Z",
+          "MCS": 9,
+          "I_max": 8
+        },
+        "cores": {
+          "gnb": "4-11",
+          "ue": "0-3"
+        },
+        "samples": 1,
+        "p50": 3.346497,
+        "p95": null,
+        "p99": null,
+        "max": 3.346497,
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "time_scope": "single TCP application window with drain, Mbps",
+        "gnb_core_equivalent": 1.409778166517563,
+        "ue_core_equivalent": 2.2517290159655525,
+        "latency_ms": {
+          "samples": 12,
+          "p50": 199.0,
+          "p95": 341.0,
+          "p99": 341.0,
+          "max": 341.0
+        },
+        "raw_tcp": "bytes=3997696 duration_s=9.556731 mbps=3.346497\n",
+        "raw_ping": "PING 10.45.0.1 (10.45.0.1) from 10.45.0.22 oaitun_ue1: 56(84) bytes of data.\n64 bytes from 10.45.0.1: icmp_seq=1 ttl=64 time=120 ms\n64 bytes from 10.45.0.1: icmp_seq=2 ttl=64 time=341 ms\n64 bytes from 10.45.0.1: icmp_seq=3 ttl=64 time=86.4 ms\n64 bytes from 10.45.0.1: icmp_seq=4 ttl=64 time=76.9 ms\n64 bytes from 10.45.0.1: icmp_seq=5 ttl=64 time=145 ms\n64 bytes from 10.45.0.1: icmp_seq=6 ttl=64 time=158 ms\n64 bytes from 10.45.0.1: icmp_seq=7 ttl=64 time=199 ms\n64 bytes from 10.45.0.1: icmp_seq=8 ttl=64 time=213 ms\n64 bytes from 10.45.0.1: icmp_seq=9 ttl=64 time=234 ms\n64 bytes from 10.45.0.1: icmp_seq=10 ttl=64 time=262 ms\n64 bytes from 10.45.0.1: icmp_seq=11 ttl=64 time=294 ms\n64 bytes from 10.45.0.1: icmp_seq=12 ttl=64 time=324 ms\n\n--- 10.45.0.1 ping statistics ---\n12 packets transmitted, 12 received, 0% packet loss, time 5510ms\nrtt min/avg/max/mdev = 76.888/204.393/340.832/85.690 ms\n",
+        "worker_threads_start": [
+          {
+            "tid": 135621,
+            "name": "Tpool0_-1",
+            "cpus": "4-7"
+          },
+          {
+            "tid": 135622,
+            "name": "Tpool1_-1",
+            "cpus": "4-7"
+          },
+          {
+            "tid": 135644,
+            "name": "Tpool0_8",
+            "cpus": "8"
+          },
+          {
+            "tid": 135645,
+            "name": "Tpool1_9",
+            "cpus": "9"
+          },
+          {
+            "tid": 135646,
+            "name": "Tpool2_10",
+            "cpus": "10"
+          },
+          {
+            "tid": 135647,
+            "name": "Tpool3_11",
+            "cpus": "11"
+          },
+          {
+            "tid": 135648,
+            "name": "Tpool-ldpc0_4",
+            "cpus": "4"
+          },
+          {
+            "tid": 135649,
+            "name": "Tpool-ldpc1_5",
+            "cpus": "5"
+          },
+          {
+            "tid": 135650,
+            "name": "Tpool-ldpc2_6",
+            "cpus": "6"
+          },
+          {
+            "tid": 135651,
+            "name": "Tpool-ldpc3_7",
+            "cpus": "7"
+          }
+        ],
+        "worker_threads_end": [
+          {
+            "tid": 135621,
+            "name": "Tpool0_-1",
+            "cpus": "4-7"
+          },
+          {
+            "tid": 135622,
+            "name": "Tpool1_-1",
+            "cpus": "4-7"
+          },
+          {
+            "tid": 135644,
+            "name": "Tpool0_8",
+            "cpus": "8"
+          },
+          {
+            "tid": 135645,
+            "name": "Tpool1_9",
+            "cpus": "9"
+          },
+          {
+            "tid": 135646,
+            "name": "Tpool2_10",
+            "cpus": "10"
+          },
+          {
+            "tid": 135647,
+            "name": "Tpool3_11",
+            "cpus": "11"
+          },
+          {
+            "tid": 135648,
+            "name": "Tpool-ldpc0_4",
+            "cpus": "4"
+          },
+          {
+            "tid": 135649,
+            "name": "Tpool-ldpc1_5",
+            "cpus": "5"
+          },
+          {
+            "tid": 135650,
+            "name": "Tpool-ldpc2_6",
+            "cpus": "6"
+          },
+          {
+            "tid": 135651,
+            "name": "Tpool-ldpc3_7",
+            "cpus": "7"
+          }
+        ]
+      },
+      {
+        "run_id": "pool_unified_2_dl",
+        "config": {
+          "pool": "unified",
+          "band": 78,
+          "prb": 106,
+          "center_hz": 3319680000,
+          "numerology": 1,
+          "seed": 7,
+          "gnb_worker_cores": "4-11",
+          "symbol_pool": "4-11",
+          "ldpc_pool": "4-11",
+          "ue_cores": "0-3",
+          "direction": "dl",
+          "nominal_s": 8,
+          "core0_clock_khz": 1800000,
+          "core8_clock_khz": 1800000,
+          "business": "seeded TCP, 7D1S2U, fixed MCS9, scheduler-varying C/Z",
+          "MCS": 9,
+          "I_max": 8
+        },
+        "cores": {
+          "gnb": "4-11",
+          "ue": "0-3"
+        },
+        "samples": 1,
+        "p50": 5.877565,
+        "p95": null,
+        "p99": null,
+        "max": 5.877565,
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "time_scope": "single TCP application window with drain, Mbps",
+        "gnb_core_equivalent": 0.8968057105276857,
+        "ue_core_equivalent": 3.735284808948124,
+        "latency_ms": {
+          "samples": 12,
+          "p50": 158.0,
+          "p95": 288.0,
+          "p99": 288.0,
+          "max": 288.0
+        },
+        "raw_tcp": "bytes=7798784 duration_s=10.614986 mbps=5.877565\n",
+        "raw_ping": "PING 10.45.0.1 (10.45.0.1) from 10.45.0.23 oaitun_ue1: 56(84) bytes of data.\n64 bytes from 10.45.0.1: icmp_seq=1 ttl=64 time=33.7 ms\n64 bytes from 10.45.0.1: icmp_seq=2 ttl=64 time=92.6 ms\n64 bytes from 10.45.0.1: icmp_seq=3 ttl=64 time=102 ms\n64 bytes from 10.45.0.1: icmp_seq=4 ttl=64 time=85.4 ms\n64 bytes from 10.45.0.1: icmp_seq=5 ttl=64 time=102 ms\n64 bytes from 10.45.0.1: icmp_seq=6 ttl=64 time=158 ms\n64 bytes from 10.45.0.1: icmp_seq=7 ttl=64 time=209 ms\n64 bytes from 10.45.0.1: icmp_seq=8 ttl=64 time=187 ms\n64 bytes from 10.45.0.1: icmp_seq=9 ttl=64 time=214 ms\n64 bytes from 10.45.0.1: icmp_seq=10 ttl=64 time=225 ms\n64 bytes from 10.45.0.1: icmp_seq=11 ttl=64 time=273 ms\n64 bytes from 10.45.0.1: icmp_seq=12 ttl=64 time=288 ms\n\n--- 10.45.0.1 ping statistics ---\n12 packets transmitted, 12 received, 0% packet loss, time 5510ms\nrtt min/avg/max/mdev = 33.724/164.107/288.247/77.511 ms\n",
+        "worker_threads_start": [
+          {
+            "tid": 136217,
+            "name": "Tpool0_-1",
+            "cpus": "4-7"
+          },
+          {
+            "tid": 136218,
+            "name": "Tpool1_-1",
+            "cpus": "4-7"
+          },
+          {
+            "tid": 136245,
+            "name": "Tpool0_4",
+            "cpus": "4"
+          },
+          {
+            "tid": 136246,
+            "name": "Tpool1_5",
+            "cpus": "5"
+          },
+          {
+            "tid": 136247,
+            "name": "Tpool2_6",
+            "cpus": "6"
+          },
+          {
+            "tid": 136248,
+            "name": "Tpool3_7",
+            "cpus": "7"
+          },
+          {
+            "tid": 136249,
+            "name": "Tpool4_8",
+            "cpus": "8"
+          },
+          {
+            "tid": 136250,
+            "name": "Tpool5_9",
+            "cpus": "9"
+          },
+          {
+            "tid": 136251,
+            "name": "Tpool6_10",
+            "cpus": "10"
+          },
+          {
+            "tid": 136252,
+            "name": "Tpool7_11",
+            "cpus": "11"
+          }
+        ],
+        "worker_threads_end": [
+          {
+            "tid": 136217,
+            "name": "Tpool0_-1",
+            "cpus": "4-7"
+          },
+          {
+            "tid": 136218,
+            "name": "Tpool1_-1",
+            "cpus": "4-7"
+          },
+          {
+            "tid": 136245,
+            "name": "Tpool0_4",
+            "cpus": "4"
+          },
+          {
+            "tid": 136246,
+            "name": "Tpool1_5",
+            "cpus": "5"
+          },
+          {
+            "tid": 136247,
+            "name": "Tpool2_6",
+            "cpus": "6"
+          },
+          {
+            "tid": 136248,
+            "name": "Tpool3_7",
+            "cpus": "7"
+          },
+          {
+            "tid": 136249,
+            "name": "Tpool4_8",
+            "cpus": "8"
+          },
+          {
+            "tid": 136250,
+            "name": "Tpool5_9",
+            "cpus": "9"
+          },
+          {
+            "tid": 136251,
+            "name": "Tpool6_10",
+            "cpus": "10"
+          },
+          {
+            "tid": 136252,
+            "name": "Tpool7_11",
+            "cpus": "11"
+          }
+        ]
+      },
+      {
+        "run_id": "pool_unified_2_ul",
+        "config": {
+          "pool": "unified",
+          "band": 78,
+          "prb": 106,
+          "center_hz": 3319680000,
+          "numerology": 1,
+          "seed": 7,
+          "gnb_worker_cores": "4-11",
+          "symbol_pool": "4-11",
+          "ldpc_pool": "4-11",
+          "ue_cores": "0-3",
+          "direction": "ul",
+          "nominal_s": 8,
+          "core0_clock_khz": 1800000,
+          "core8_clock_khz": 1800000,
+          "business": "seeded TCP, 7D1S2U, fixed MCS9, scheduler-varying C/Z",
+          "MCS": 9,
+          "I_max": 8
+        },
+        "cores": {
+          "gnb": "4-11",
+          "ue": "0-3"
+        },
+        "samples": 1,
+        "p50": 3.275381,
+        "p95": null,
+        "p99": null,
+        "max": 3.275381,
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "time_scope": "single TCP application window with drain, Mbps",
+        "gnb_core_equivalent": 1.6379795176415826,
+        "ue_core_equivalent": 2.2524761814027725,
+        "latency_ms": {
+          "samples": 12,
+          "p50": 377.0,
+          "p95": 499.0,
+          "p99": 499.0,
+          "max": 499.0
+        },
+        "raw_tcp": "bytes=3997696 duration_s=9.764230 mbps=3.275381\n",
+        "raw_ping": "PING 10.45.0.1 (10.45.0.1) from 10.45.0.23 oaitun_ue1: 56(84) bytes of data.\n64 bytes from 10.45.0.1: icmp_seq=1 ttl=64 time=33.7 ms\n64 bytes from 10.45.0.1: icmp_seq=2 ttl=64 time=284 ms\n64 bytes from 10.45.0.1: icmp_seq=3 ttl=64 time=235 ms\n64 bytes from 10.45.0.1: icmp_seq=4 ttl=64 time=326 ms\n64 bytes from 10.45.0.1: icmp_seq=5 ttl=64 time=377 ms\n64 bytes from 10.45.0.1: icmp_seq=6 ttl=64 time=363 ms\n64 bytes from 10.45.0.1: icmp_seq=7 ttl=64 time=393 ms\n64 bytes from 10.45.0.1: icmp_seq=8 ttl=64 time=439 ms\n64 bytes from 10.45.0.1: icmp_seq=9 ttl=64 time=454 ms\n64 bytes from 10.45.0.1: icmp_seq=10 ttl=64 time=464 ms\n64 bytes from 10.45.0.1: icmp_seq=11 ttl=64 time=499 ms\n64 bytes from 10.45.0.1: icmp_seq=12 ttl=64 time=484 ms\n\n--- 10.45.0.1 ping statistics ---\n12 packets transmitted, 12 received, 0% packet loss, time 5504ms\nrtt min/avg/max/mdev = 33.699/362.685/499.490/126.207 ms\n",
+        "worker_threads_start": [
+          {
+            "tid": 136217,
+            "name": "Tpool0_-1",
+            "cpus": "4-7"
+          },
+          {
+            "tid": 136218,
+            "name": "Tpool1_-1",
+            "cpus": "4-7"
+          },
+          {
+            "tid": 136245,
+            "name": "Tpool0_4",
+            "cpus": "4"
+          },
+          {
+            "tid": 136246,
+            "name": "Tpool1_5",
+            "cpus": "5"
+          },
+          {
+            "tid": 136247,
+            "name": "Tpool2_6",
+            "cpus": "6"
+          },
+          {
+            "tid": 136248,
+            "name": "Tpool3_7",
+            "cpus": "7"
+          },
+          {
+            "tid": 136249,
+            "name": "Tpool4_8",
+            "cpus": "8"
+          },
+          {
+            "tid": 136250,
+            "name": "Tpool5_9",
+            "cpus": "9"
+          },
+          {
+            "tid": 136251,
+            "name": "Tpool6_10",
+            "cpus": "10"
+          },
+          {
+            "tid": 136252,
+            "name": "Tpool7_11",
+            "cpus": "11"
+          }
+        ],
+        "worker_threads_end": [
+          {
+            "tid": 136217,
+            "name": "Tpool0_-1",
+            "cpus": "4-7"
+          },
+          {
+            "tid": 136218,
+            "name": "Tpool1_-1",
+            "cpus": "4-7"
+          },
+          {
+            "tid": 136245,
+            "name": "Tpool0_4",
+            "cpus": "4"
+          },
+          {
+            "tid": 136246,
+            "name": "Tpool1_5",
+            "cpus": "5"
+          },
+          {
+            "tid": 136247,
+            "name": "Tpool2_6",
+            "cpus": "6"
+          },
+          {
+            "tid": 136248,
+            "name": "Tpool3_7",
+            "cpus": "7"
+          },
+          {
+            "tid": 136249,
+            "name": "Tpool4_8",
+            "cpus": "8"
+          },
+          {
+            "tid": 136250,
+            "name": "Tpool5_9",
+            "cpus": "9"
+          },
+          {
+            "tid": 136251,
+            "name": "Tpool6_10",
+            "cpus": "10"
+          },
+          {
+            "tid": 136252,
+            "name": "Tpool7_11",
+            "cpus": "11"
+          }
+        ]
+      },
+      {
+        "run_id": "pool_unified_3_dl",
+        "config": {
+          "pool": "unified",
+          "band": 78,
+          "prb": 106,
+          "center_hz": 3319680000,
+          "numerology": 1,
+          "seed": 7,
+          "gnb_worker_cores": "4-11",
+          "symbol_pool": "4-11",
+          "ldpc_pool": "4-11",
+          "ue_cores": "0-3",
+          "direction": "dl",
+          "nominal_s": 8,
+          "core0_clock_khz": 1800000,
+          "core8_clock_khz": 1800000,
+          "business": "seeded TCP, 7D1S2U, fixed MCS9, scheduler-varying C/Z",
+          "MCS": 9,
+          "I_max": 8
+        },
+        "cores": {
+          "gnb": "4-11",
+          "ue": "0-3"
+        },
+        "samples": 1,
+        "p50": 5.540182,
+        "p95": null,
+        "p99": null,
+        "max": 5.540182,
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "time_scope": "single TCP application window with drain, Mbps",
+        "gnb_core_equivalent": 0.8705710244884475,
+        "ue_core_equivalent": 3.5708486826961208,
+        "latency_ms": {
+          "samples": 12,
+          "p50": 110.0,
+          "p95": 402.0,
+          "p99": 402.0,
+          "max": 402.0
+        },
+        "raw_tcp": "bytes=7274496 duration_s=10.504343 mbps=5.540182\n",
+        "raw_ping": "PING 10.45.0.1 (10.45.0.1) from 10.45.0.24 oaitun_ue1: 56(84) bytes of data.\n64 bytes from 10.45.0.1: icmp_seq=1 ttl=64 time=86.8 ms\n64 bytes from 10.45.0.1: icmp_seq=2 ttl=64 time=73.1 ms\n64 bytes from 10.45.0.1: icmp_seq=3 ttl=64 time=89.0 ms\n64 bytes from 10.45.0.1: icmp_seq=4 ttl=64 time=110 ms\n64 bytes from 10.45.0.1: icmp_seq=5 ttl=64 time=402 ms\n64 bytes from 10.45.0.1: icmp_seq=6 ttl=64 time=50.5 ms\n64 bytes from 10.45.0.1: icmp_seq=7 ttl=64 time=103 ms\n64 bytes from 10.45.0.1: icmp_seq=8 ttl=64 time=120 ms\n64 bytes from 10.45.0.1: icmp_seq=9 ttl=64 time=178 ms\n64 bytes from 10.45.0.1: icmp_seq=10 ttl=64 time=206 ms\n64 bytes from 10.45.0.1: icmp_seq=11 ttl=64 time=225 ms\n64 bytes from 10.45.0.1: icmp_seq=12 ttl=64 time=261 ms\n\n--- 10.45.0.1 ping statistics ---\n12 packets transmitted, 12 received, 0% packet loss, time 5525ms\nrtt min/avg/max/mdev = 50.532/158.788/402.119/96.939 ms\n",
+        "worker_threads_start": [
+          {
+            "tid": 136788,
+            "name": "Tpool0_-1",
+            "cpus": "4-7"
+          },
+          {
+            "tid": 136789,
+            "name": "Tpool1_-1",
+            "cpus": "4-7"
+          },
+          {
+            "tid": 136839,
+            "name": "Tpool0_4",
+            "cpus": "4"
+          },
+          {
+            "tid": 136840,
+            "name": "Tpool1_5",
+            "cpus": "5"
+          },
+          {
+            "tid": 136841,
+            "name": "Tpool2_6",
+            "cpus": "6"
+          },
+          {
+            "tid": 136842,
+            "name": "Tpool3_7",
+            "cpus": "7"
+          },
+          {
+            "tid": 136843,
+            "name": "Tpool4_8",
+            "cpus": "8"
+          },
+          {
+            "tid": 136844,
+            "name": "Tpool5_9",
+            "cpus": "9"
+          },
+          {
+            "tid": 136845,
+            "name": "Tpool6_10",
+            "cpus": "10"
+          },
+          {
+            "tid": 136846,
+            "name": "Tpool7_11",
+            "cpus": "11"
+          }
+        ],
+        "worker_threads_end": [
+          {
+            "tid": 136788,
+            "name": "Tpool0_-1",
+            "cpus": "4-7"
+          },
+          {
+            "tid": 136789,
+            "name": "Tpool1_-1",
+            "cpus": "4-7"
+          },
+          {
+            "tid": 136839,
+            "name": "Tpool0_4",
+            "cpus": "4"
+          },
+          {
+            "tid": 136840,
+            "name": "Tpool1_5",
+            "cpus": "5"
+          },
+          {
+            "tid": 136841,
+            "name": "Tpool2_6",
+            "cpus": "6"
+          },
+          {
+            "tid": 136842,
+            "name": "Tpool3_7",
+            "cpus": "7"
+          },
+          {
+            "tid": 136843,
+            "name": "Tpool4_8",
+            "cpus": "8"
+          },
+          {
+            "tid": 136844,
+            "name": "Tpool5_9",
+            "cpus": "9"
+          },
+          {
+            "tid": 136845,
+            "name": "Tpool6_10",
+            "cpus": "10"
+          },
+          {
+            "tid": 136846,
+            "name": "Tpool7_11",
+            "cpus": "11"
+          }
+        ]
+      },
+      {
+        "run_id": "pool_unified_3_ul",
+        "config": {
+          "pool": "unified",
+          "band": 78,
+          "prb": 106,
+          "center_hz": 3319680000,
+          "numerology": 1,
+          "seed": 7,
+          "gnb_worker_cores": "4-11",
+          "symbol_pool": "4-11",
+          "ldpc_pool": "4-11",
+          "ue_cores": "0-3",
+          "direction": "ul",
+          "nominal_s": 8,
+          "core0_clock_khz": 1800000,
+          "core8_clock_khz": 1800000,
+          "business": "seeded TCP, 7D1S2U, fixed MCS9, scheduler-varying C/Z",
+          "MCS": 9,
+          "I_max": 8
+        },
+        "cores": {
+          "gnb": "4-11",
+          "ue": "0-3"
+        },
+        "samples": 1,
+        "p50": 3.623751,
+        "p95": null,
+        "p99": null,
+        "max": 3.623751,
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "time_scope": "single TCP application window with drain, Mbps",
+        "gnb_core_equivalent": 1.755881320961737,
+        "ue_core_equivalent": 2.33678201201894,
+        "latency_ms": {
+          "samples": 12,
+          "p50": 288.0,
+          "p95": 695.0,
+          "p99": 695.0,
+          "max": 695.0
+        },
+        "raw_tcp": "bytes=4325376 duration_s=9.548946 mbps=3.623751\n",
+        "raw_ping": "PING 10.45.0.1 (10.45.0.1) from 10.45.0.24 oaitun_ue1: 56(84) bytes of data.\n64 bytes from 10.45.0.1: icmp_seq=1 ttl=64 time=298 ms\n64 bytes from 10.45.0.1: icmp_seq=2 ttl=64 time=174 ms\n64 bytes from 10.45.0.1: icmp_seq=3 ttl=64 time=184 ms\n64 bytes from 10.45.0.1: icmp_seq=4 ttl=64 time=209 ms\n64 bytes from 10.45.0.1: icmp_seq=5 ttl=64 time=230 ms\n64 bytes from 10.45.0.1: icmp_seq=6 ttl=64 time=288 ms\n64 bytes from 10.45.0.1: icmp_seq=7 ttl=64 time=280 ms\n64 bytes from 10.45.0.1: icmp_seq=8 ttl=64 time=312 ms\n64 bytes from 10.45.0.1: icmp_seq=9 ttl=64 time=337 ms\n64 bytes from 10.45.0.1: icmp_seq=10 ttl=64 time=364 ms\n64 bytes from 10.45.0.1: icmp_seq=11 ttl=64 time=382 ms\n64 bytes from 10.45.0.1: icmp_seq=12 ttl=64 time=695 ms\n\n--- 10.45.0.1 ping statistics ---\n12 packets transmitted, 12 received, 0% packet loss, time 5504ms\nrtt min/avg/max/mdev = 173.680/312.763/694.887/132.147 ms\n",
+        "worker_threads_start": [
+          {
+            "tid": 136788,
+            "name": "Tpool0_-1",
+            "cpus": "4-7"
+          },
+          {
+            "tid": 136789,
+            "name": "Tpool1_-1",
+            "cpus": "4-7"
+          },
+          {
+            "tid": 136839,
+            "name": "Tpool0_4",
+            "cpus": "4"
+          },
+          {
+            "tid": 136840,
+            "name": "Tpool1_5",
+            "cpus": "5"
+          },
+          {
+            "tid": 136841,
+            "name": "Tpool2_6",
+            "cpus": "6"
+          },
+          {
+            "tid": 136842,
+            "name": "Tpool3_7",
+            "cpus": "7"
+          },
+          {
+            "tid": 136843,
+            "name": "Tpool4_8",
+            "cpus": "8"
+          },
+          {
+            "tid": 136844,
+            "name": "Tpool5_9",
+            "cpus": "9"
+          },
+          {
+            "tid": 136845,
+            "name": "Tpool6_10",
+            "cpus": "10"
+          },
+          {
+            "tid": 136846,
+            "name": "Tpool7_11",
+            "cpus": "11"
+          }
+        ],
+        "worker_threads_end": [
+          {
+            "tid": 136788,
+            "name": "Tpool0_-1",
+            "cpus": "4-7"
+          },
+          {
+            "tid": 136789,
+            "name": "Tpool1_-1",
+            "cpus": "4-7"
+          },
+          {
+            "tid": 136839,
+            "name": "Tpool0_4",
+            "cpus": "4"
+          },
+          {
+            "tid": 136840,
+            "name": "Tpool1_5",
+            "cpus": "5"
+          },
+          {
+            "tid": 136841,
+            "name": "Tpool2_6",
+            "cpus": "6"
+          },
+          {
+            "tid": 136842,
+            "name": "Tpool3_7",
+            "cpus": "7"
+          },
+          {
+            "tid": 136843,
+            "name": "Tpool4_8",
+            "cpus": "8"
+          },
+          {
+            "tid": 136844,
+            "name": "Tpool5_9",
+            "cpus": "9"
+          },
+          {
+            "tid": 136845,
+            "name": "Tpool6_10",
+            "cpus": "10"
+          },
+          {
+            "tid": 136846,
+            "name": "Tpool7_11",
+            "cpus": "11"
+          }
+        ]
+      },
+      {
+        "run_id": "pool_split_3_dl",
+        "config": {
+          "pool": "split",
+          "band": 78,
+          "prb": 106,
+          "center_hz": 3319680000,
+          "numerology": 1,
+          "seed": 7,
+          "gnb_worker_cores": "4-11",
+          "symbol_pool": "8-11",
+          "ldpc_pool": "4-7",
+          "ue_cores": "0-3",
+          "direction": "dl",
+          "nominal_s": 8,
+          "core0_clock_khz": 1800000,
+          "core8_clock_khz": 1800000,
+          "business": "seeded TCP, 7D1S2U, fixed MCS9, scheduler-varying C/Z",
+          "MCS": 9,
+          "I_max": 8
+        },
+        "cores": {
+          "gnb": "4-11",
+          "ue": "0-3"
+        },
+        "samples": 1,
+        "p50": 5.869002,
+        "p95": null,
+        "p99": null,
+        "max": 5.869002,
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "time_scope": "single TCP application window with drain, Mbps",
+        "gnb_core_equivalent": 0.8797812201851537,
+        "ue_core_equivalent": 3.7239015440595735,
+        "latency_ms": {
+          "samples": 12,
+          "p50": 161.0,
+          "p95": 276.0,
+          "p99": 276.0,
+          "max": 276.0
+        },
+        "raw_tcp": "bytes=7667712 duration_s=10.451811 mbps=5.869002\n",
+        "raw_ping": "PING 10.45.0.1 (10.45.0.1) from 10.45.0.25 oaitun_ue1: 56(84) bytes of data.\n64 bytes from 10.45.0.1: icmp_seq=1 ttl=64 time=78.4 ms\n64 bytes from 10.45.0.1: icmp_seq=2 ttl=64 time=84.9 ms\n64 bytes from 10.45.0.1: icmp_seq=3 ttl=64 time=93.2 ms\n64 bytes from 10.45.0.1: icmp_seq=4 ttl=64 time=89.7 ms\n64 bytes from 10.45.0.1: icmp_seq=5 ttl=64 time=124 ms\n64 bytes from 10.45.0.1: icmp_seq=6 ttl=64 time=198 ms\n64 bytes from 10.45.0.1: icmp_seq=7 ttl=64 time=161 ms\n64 bytes from 10.45.0.1: icmp_seq=8 ttl=64 time=184 ms\n64 bytes from 10.45.0.1: icmp_seq=9 ttl=64 time=212 ms\n64 bytes from 10.45.0.1: icmp_seq=10 ttl=64 time=225 ms\n64 bytes from 10.45.0.1: icmp_seq=11 ttl=64 time=253 ms\n64 bytes from 10.45.0.1: icmp_seq=12 ttl=64 time=276 ms\n\n--- 10.45.0.1 ping statistics ---\n12 packets transmitted, 12 received, 0% packet loss, time 5514ms\nrtt min/avg/max/mdev = 78.387/164.897/276.495/66.949 ms\n",
+        "worker_threads_start": [
+          {
+            "tid": 137371,
+            "name": "Tpool0_-1",
+            "cpus": "4-7"
+          },
+          {
+            "tid": 137372,
+            "name": "Tpool1_-1",
+            "cpus": "4-7"
+          },
+          {
+            "tid": 137400,
+            "name": "Tpool0_8",
+            "cpus": "8"
+          },
+          {
+            "tid": 137401,
+            "name": "Tpool1_9",
+            "cpus": "9"
+          },
+          {
+            "tid": 137402,
+            "name": "Tpool2_10",
+            "cpus": "10"
+          },
+          {
+            "tid": 137403,
+            "name": "Tpool3_11",
+            "cpus": "11"
+          },
+          {
+            "tid": 137404,
+            "name": "Tpool-ldpc0_4",
+            "cpus": "4"
+          },
+          {
+            "tid": 137405,
+            "name": "Tpool-ldpc1_5",
+            "cpus": "5"
+          },
+          {
+            "tid": 137406,
+            "name": "Tpool-ldpc2_6",
+            "cpus": "6"
+          },
+          {
+            "tid": 137407,
+            "name": "Tpool-ldpc3_7",
+            "cpus": "7"
+          }
+        ],
+        "worker_threads_end": [
+          {
+            "tid": 137371,
+            "name": "Tpool0_-1",
+            "cpus": "4-7"
+          },
+          {
+            "tid": 137372,
+            "name": "Tpool1_-1",
+            "cpus": "4-7"
+          },
+          {
+            "tid": 137400,
+            "name": "Tpool0_8",
+            "cpus": "8"
+          },
+          {
+            "tid": 137401,
+            "name": "Tpool1_9",
+            "cpus": "9"
+          },
+          {
+            "tid": 137402,
+            "name": "Tpool2_10",
+            "cpus": "10"
+          },
+          {
+            "tid": 137403,
+            "name": "Tpool3_11",
+            "cpus": "11"
+          },
+          {
+            "tid": 137404,
+            "name": "Tpool-ldpc0_4",
+            "cpus": "4"
+          },
+          {
+            "tid": 137405,
+            "name": "Tpool-ldpc1_5",
+            "cpus": "5"
+          },
+          {
+            "tid": 137406,
+            "name": "Tpool-ldpc2_6",
+            "cpus": "6"
+          },
+          {
+            "tid": 137407,
+            "name": "Tpool-ldpc3_7",
+            "cpus": "7"
+          }
+        ]
+      },
+      {
+        "run_id": "pool_split_3_ul",
+        "config": {
+          "pool": "split",
+          "band": 78,
+          "prb": 106,
+          "center_hz": 3319680000,
+          "numerology": 1,
+          "seed": 7,
+          "gnb_worker_cores": "4-11",
+          "symbol_pool": "8-11",
+          "ldpc_pool": "4-7",
+          "ue_cores": "0-3",
+          "direction": "ul",
+          "nominal_s": 8,
+          "core0_clock_khz": 1800000,
+          "core8_clock_khz": 1800000,
+          "business": "seeded TCP, 7D1S2U, fixed MCS9, scheduler-varying C/Z",
+          "MCS": 9,
+          "I_max": 8
+        },
+        "cores": {
+          "gnb": "4-11",
+          "ue": "0-3"
+        },
+        "samples": 1,
+        "p50": 3.406622,
+        "p95": null,
+        "p99": null,
+        "max": 3.406622,
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "time_scope": "single TCP application window with drain, Mbps",
+        "gnb_core_equivalent": 1.4451794857064773,
+        "ue_core_equivalent": 2.2503509134572286,
+        "latency_ms": {
+          "samples": 12,
+          "p50": 306.0,
+          "p95": 434.0,
+          "p99": 434.0,
+          "max": 434.0
+        },
+        "raw_tcp": "bytes=3866624 duration_s=9.080254 mbps=3.406622\n",
+        "raw_ping": "PING 10.45.0.1 (10.45.0.1) from 10.45.0.25 oaitun_ue1: 56(84) bytes of data.\n64 bytes from 10.45.0.1: icmp_seq=1 ttl=64 time=95.0 ms\n64 bytes from 10.45.0.1: icmp_seq=2 ttl=64 time=207 ms\n64 bytes from 10.45.0.1: icmp_seq=3 ttl=64 time=224 ms\n64 bytes from 10.45.0.1: icmp_seq=4 ttl=64 time=240 ms\n64 bytes from 10.45.0.1: icmp_seq=5 ttl=64 time=262 ms\n64 bytes from 10.45.0.1: icmp_seq=6 ttl=64 time=306 ms\n64 bytes from 10.45.0.1: icmp_seq=7 ttl=64 time=318 ms\n64 bytes from 10.45.0.1: icmp_seq=8 ttl=64 time=331 ms\n64 bytes from 10.45.0.1: icmp_seq=9 ttl=64 time=371 ms\n64 bytes from 10.45.0.1: icmp_seq=10 ttl=64 time=393 ms\n64 bytes from 10.45.0.1: icmp_seq=11 ttl=64 time=411 ms\n64 bytes from 10.45.0.1: icmp_seq=12 ttl=64 time=434 ms\n\n--- 10.45.0.1 ping statistics ---\n12 packets transmitted, 12 received, 0% packet loss, time 5502ms\nrtt min/avg/max/mdev = 95.031/299.459/433.991/94.327 ms\n",
+        "worker_threads_start": [
+          {
+            "tid": 137371,
+            "name": "Tpool0_-1",
+            "cpus": "4-7"
+          },
+          {
+            "tid": 137372,
+            "name": "Tpool1_-1",
+            "cpus": "4-7"
+          },
+          {
+            "tid": 137400,
+            "name": "Tpool0_8",
+            "cpus": "8"
+          },
+          {
+            "tid": 137401,
+            "name": "Tpool1_9",
+            "cpus": "9"
+          },
+          {
+            "tid": 137402,
+            "name": "Tpool2_10",
+            "cpus": "10"
+          },
+          {
+            "tid": 137403,
+            "name": "Tpool3_11",
+            "cpus": "11"
+          },
+          {
+            "tid": 137404,
+            "name": "Tpool-ldpc0_4",
+            "cpus": "4"
+          },
+          {
+            "tid": 137405,
+            "name": "Tpool-ldpc1_5",
+            "cpus": "5"
+          },
+          {
+            "tid": 137406,
+            "name": "Tpool-ldpc2_6",
+            "cpus": "6"
+          },
+          {
+            "tid": 137407,
+            "name": "Tpool-ldpc3_7",
+            "cpus": "7"
+          }
+        ],
+        "worker_threads_end": [
+          {
+            "tid": 137371,
+            "name": "Tpool0_-1",
+            "cpus": "4-7"
+          },
+          {
+            "tid": 137372,
+            "name": "Tpool1_-1",
+            "cpus": "4-7"
+          },
+          {
+            "tid": 137400,
+            "name": "Tpool0_8",
+            "cpus": "8"
+          },
+          {
+            "tid": 137401,
+            "name": "Tpool1_9",
+            "cpus": "9"
+          },
+          {
+            "tid": 137402,
+            "name": "Tpool2_10",
+            "cpus": "10"
+          },
+          {
+            "tid": 137403,
+            "name": "Tpool3_11",
+            "cpus": "11"
+          },
+          {
+            "tid": 137404,
+            "name": "Tpool-ldpc0_4",
+            "cpus": "4"
+          },
+          {
+            "tid": 137405,
+            "name": "Tpool-ldpc1_5",
+            "cpus": "5"
+          },
+          {
+            "tid": 137406,
+            "name": "Tpool-ldpc2_6",
+            "cpus": "6"
+          },
+          {
+            "tid": 137407,
+            "name": "Tpool-ldpc3_7",
+            "cpus": "7"
+          }
+        ]
+      }
+    ],
+    "summary": [
+      {
+        "layout": "unified",
+        "direction": "dl",
+        "mbps": [
+          5.765043,
+          5.877565,
+          5.540182
+        ],
+        "median_mbps": 5.765043,
+        "gnb_core_equiv_median": 0.8958928810143512,
+        "ue_core_equiv_median": 3.7097147149093734,
+        "icmp_rtt_p50_ms": [
+          151.0,
+          158.0,
+          110.0
+        ],
+        "icmp_rtt_p95_ms": [
+          272.0,
+          288.0,
+          402.0
+        ]
+      },
+      {
+        "layout": "unified",
+        "direction": "ul",
+        "mbps": [
+          3.534964,
+          3.275381,
+          3.623751
+        ],
+        "median_mbps": 3.534964,
+        "gnb_core_equiv_median": 1.7312036972899278,
+        "ue_core_equiv_median": 2.2903123487928405,
+        "icmp_rtt_p50_ms": [
+          252.0,
+          377.0,
+          288.0
+        ],
+        "icmp_rtt_p95_ms": [
+          848.0,
+          499.0,
+          695.0
+        ]
+      },
+      {
+        "layout": "split",
+        "direction": "dl",
+        "mbps": [
+          6.125996,
+          6.124055,
+          5.869002
+        ],
+        "median_mbps": 6.124055,
+        "gnb_core_equiv_median": 0.8391423818468583,
+        "ue_core_equiv_median": 3.814034525543338,
+        "icmp_rtt_p50_ms": [
+          259.0,
+          210.0,
+          161.0
+        ],
+        "icmp_rtt_p95_ms": [
+          426.0,
+          361.0,
+          276.0
+        ]
+      },
+      {
+        "layout": "split",
+        "direction": "ul",
+        "mbps": [
+          3.344346,
+          3.346497,
+          3.406622
+        ],
+        "median_mbps": 3.346497,
+        "gnb_core_equiv_median": 1.409778166517563,
+        "ue_core_equiv_median": 2.2503509134572286,
+        "icmp_rtt_p50_ms": [
+          245.0,
+          199.0,
+          306.0
+        ],
+        "icmp_rtt_p95_ms": [
+          441.0,
+          341.0,
+          434.0
+        ]
+      }
+    ],
+    "seed": 7,
+    "fixed_mcs": 9,
+    "limitation": "C and Z vary under live packet scheduling. Adaptive allocations and HARQ cause waveform sequences to differ. Inspect the individual worker affinity and NR MAC logs.",
+    "frequency_restoration": "before=2200000 after=2200000\n",
+    "sample_interpretation": "Three 8-second TCP windows per direction and arm; RTT has at most 12 probes per window. Pool p99 across windows is not statistically established.",
+    "library_and_build": "Clean upstream 1f4c54df8ee087ccea401bbb9a85b7e27d7f7d4c sources, GCC K3 build, original Knopp LDPC. Runtime code and compiler inputs hashed in raw archive."
+  },
+  "scope_limitation": "Live SA with MCS fixed for the pool ablation; C and Z remain scheduler-dynamic. The same seed does not make the live channel waveform or HARQ trajectory bitwise identical. Strict Qm/C/Z/I_max paired trace comparison remains uncompleted.",
+  "runtime_restoration": "Reconstructed 40 MHz original K3 gNB and same-board UE attached; UE-UPF ping 3/3. The N2 shim and N3 relay were reimplemented and are not hash-identical to the deleted temporary baseline.",
+  "power_scope_detail": "No power_supply or IIO devices; hwmon exposes thermal and fan only. ectool powerinfo, usbpdpower and adcread 0-3 each returned INVALID_COMMAND. No external meter detected.",
+  "execution_corrections": "An early remote UE attempt was mistakenly cancelled during retry coordination; owned orphan process was killed, six complete windows were subsequently measured."
+}

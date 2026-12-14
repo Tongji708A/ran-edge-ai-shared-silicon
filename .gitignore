@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+*.o
+*.so
+*.out
+*.aux
+*.bbl
+*.blg
+*.log
+*.xdv
+.DS_Store
+Thumbs.db
+*.env
+*.key
+*.pem

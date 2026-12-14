@@ -1,0 +1,482 @@
+{
+  "date": "2026-11-18",
+  "scope": "Wide-Vector RAN-AI Co-Design (D1-D4, E1-E4) with Live Xeon 6 SoC (GNR-D) & RTX 5090 Reference Points",
+  "k3_x100_256b": {
+    "cpu": 0,
+    "vlen_bits": 256,
+    "clock_ghz": 2.2,
+    "alu_peak": {
+      "fp32_gflops": 35.19,
+      "fp32_fpc": 15.99,
+      "zvfh_fp16_gflops": 70.39,
+      "zvfh_fp16_fpc": 32.0,
+      "zvfbfwma_bf16_gflops": 29.22,
+      "zvfbfwma_bf16_fpc": 13.28,
+      "int8_gops": 70.39,
+      "int8_opc": 32.0
+    },
+    "projections_100mhz_39312re_m8_tiled_us": {
+      "MIMO_4x4_M8_K8": {
+        "fp32": 223.97,
+        "zvfh_fp16": 112.02,
+        "zvfbfwma_bf16": 230.34,
+        "int8": 118.4
+      },
+      "MIMO_8x8_M16_K16": {
+        "fp32": 729.42,
+        "zvfh_fp16": 367.86,
+        "zvfbfwma_bf16": 758.21,
+        "int8": 387.13
+      },
+      "MIMO_16x16_M32_K32": {
+        "fp32": 2693.72,
+        "zvfh_fp16": 1334.07,
+        "zvfbfwma_bf16": 2789.69,
+        "int8": 1426.83
+      },
+      "mMIMO_64x16_M32_K128": {
+        "fp32": 10320.71,
+        "zvfh_fp16": 6385.59,
+        "zvfbfwma_bf16": 13043.21,
+        "int8": 5374.69
+      }
+    },
+    "e4_ai_portability_cliff_us": {
+      "c1_vla_vfredusum_16x16": 1481.84,
+      "c1_tile_m8_16x16": 65.04,
+      "c2_vrgather_m4_gelu_32k": 12.58,
+      "c2_poly_zvfh_gelu_32k": 10.96,
+      "c4_strided_vlse16_16x16": 139.46
+    }
+  },
+  "k3_a100_1024b": {
+    "cpu": 8,
+    "vlen_bits": 1024,
+    "clock_ghz": 1.8,
+    "alu_peak": {
+      "fp32_gflops": 52.19,
+      "fp32_fpc": 29.0,
+      "zvfh_fp16_gflops": 115.19,
+      "zvfh_fp16_fpc": 63.99,
+      "zvfbfwma_bf16_gflops": 28.66,
+      "zvfbfwma_bf16_fpc": 15.92,
+      "int8_gops": 115.19,
+      "int8_opc": 64.0
+    },
+    "projections_100mhz_39312re_m8_tiled_us": {
+      "MIMO_4x4_M8_K8": {
+        "fp32": 227.12,
+        "zvfh_fp16": 118.4,
+        "zvfbfwma_bf16": 358.34,
+        "int8": 108.8
+      },
+      "MIMO_8x8_M16_K16": {
+        "fp32": 835.0,
+        "zvfh_fp16": 422.3,
+        "zvfbfwma_bf16": 1353.27,
+        "int8": 364.71
+      },
+      "MIMO_16x16_M32_K32": {
+        "fp32": 3192.79,
+        "zvfh_fp16": 1612.41,
+        "zvfbfwma_bf16": 5285.08,
+        "int8": 1286.09
+      },
+      "mMIMO_64x16_M32_K128": {
+        "fp32": 12374.6,
+        "zvfh_fp16": 6267.27,
+        "zvfbfwma_bf16": 20753.36,
+        "int8": 4914.0
+      }
+    },
+    "e4_ai_portability_cliff_us": {
+      "c1_vla_vfredusum_16x16": 3259.57,
+      "c1_tile_m8_16x16": 76.75,
+      "c2_vrgather_m4_gelu_32k": 76.21,
+      "c2_poly_zvfh_gelu_32k": 6.88,
+      "c4_strided_vlse16_16x16": 194.53
+    },
+    "e3_neural_demapper_20mhz_7200re_us": {
+      "compact_8_32_8_fp16_1c_tcm": 149.46,
+      "compact_8_32_8_fp16_1c_dram": 143.96,
+      "compact_8_32_8_fp16_4c_tcm": 40.21,
+      "wide_16_64_64_8_fp16_1c_tcm": 1659.04,
+      "wide_16_64_64_8_fp16_1c_dram": 1531.04,
+      "wide_16_64_64_8_fp16_4c_tcm": 441.12,
+      "wide_16_64_64_8_int8_1c_tcm": 1306.08,
+      "wide_16_64_64_8_int8_4c_tcm": 348.29
+    },
+    "e1_unconfounded_cotenancy_400slots_us": {
+      "dram_solo": {
+        "p50": 472.79,
+        "p99": 490.46,
+        "max": 524.0
+      },
+      "dram_plus_3ai": {
+        "p50": 696.62,
+        "p99": 743.58,
+        "max": 756.96
+      },
+      "tcm_solo": {
+        "p50": 241.88,
+        "p99": 251.25,
+        "max": 258.08
+      },
+      "tcm_shared_bank_plus_3ai": {
+        "p50": 241.96,
+        "p99": 249.83,
+        "max": 252.79
+      },
+      "tcm_disjoint_bank_plus_3ai": {
+        "p50": 241.96,
+        "p99": 250.04,
+        "max": 253.96
+      }
+    },
+    "e2_slot_slack_harvesting_1000slots": {
+      "load_20mhz_equiv": {
+        "phy_p50_us": 248.08,
+        "phy_p99_us": 248.33,
+        "phy_max_us": 280.79,
+        "deadline_misses_of_1000": 0,
+        "harvested_chunks_640re": 15941,
+        "samecore_slack_ai_gflops": 20.9,
+        "samecore_demap20m_infs_per_s": 2834.2
+      },
+      "load_40mhz_equiv": {
+        "phy_p50_us": 397.17,
+        "phy_p99_us": 404.58,
+        "phy_max_us": 456.62,
+        "deadline_misses_of_1000": 0,
+        "harvested_chunks_640re": 4871,
+        "samecore_slack_ai_gflops": 6.38,
+        "samecore_demap20m_infs_per_s": 866.0
+      }
+    }
+  },
+  "k3_tcm_stream_192kb_rw_p50_us": {
+    "solo": 5.71,
+    "same_bank_cluster2_3ai": 5.75,
+    "adj_192kb_cluster2_3ai": 5.71,
+    "disjoint_cluster3_3ai": 5.67,
+    "per_core_bw_gbs": 68.9,
+    "aggregate_cluster_bw_gbs": 273.6
+  },
+  "xeon6_gnrd_ai_comm_1core_us": {
+    "core": 9,
+    "active_turbo_ghz": 3.485,
+    "pure_reg_tput_insns_per_ns": {
+      "vfmadd_ph": 5.57,
+      "vdpbf16ps": 1.64,
+      "ratio": 3.4
+    },
+    "MIMO_4x4_M8_K8": {
+      "avx512_fp32": 38.9,
+      "avx512_fp16": 16.63,
+      "avx512_vdpbf16ps": 51.84,
+      "amx_bf16_exact": 23.66,
+      "amx_fp16_exact": 23.66,
+      "amx_int8_exact": 23.46,
+      "amx_complex_fp16": 46.07
+    },
+    "MIMO_8x8_M16_K16": {
+      "avx512_fp32": 128.33,
+      "avx512_fp16": 57.45,
+      "avx512_vdpbf16ps": 212.12,
+      "amx_bf16_exact": 60.29,
+      "amx_fp16_exact": 60.32,
+      "amx_int8_exact": 56.27,
+      "amx_complex_fp16": 60.77
+    },
+    "MIMO_16x16_M32_K32": {
+      "avx512_fp32": 478.46,
+      "avx512_fp16": 235.5,
+      "avx512_vdpbf16ps": 842.63,
+      "amx_bf16_exact": 131.73,
+      "amx_fp16_exact": 131.98,
+      "amx_int8_exact": 120.55,
+      "amx_complex_fp16": 121.17
+    },
+    "mMIMO_64x16_M32_K128": {
+      "avx512_fp32": 1832.18,
+      "avx512_fp16": 868.55,
+      "avx512_vdpbf16ps": 3275.02,
+      "amx_bf16_exact": 214.25,
+      "amx_fp16_exact": 235.71,
+      "amx_int8_exact": 176.29,
+      "amx_complex_fp16": 200.65
+    },
+    "neural_demap_compact_8_32_8_20m": {
+      "avx512_fp16": 23.19,
+      "avx512_vdpbf16ps": 77.59,
+      "amx_bf16_exact": 29.06,
+      "amx_fp16_exact": 29.08,
+      "amx_int8_exact": 26.94
+    },
+    "neural_demap_wide_16_64_64_8_20m": {
+      "avx512_fp16": 227.74,
+      "avx512_vdpbf16ps": 823.63,
+      "amx_bf16_exact": 117.4,
+      "amx_fp16_exact": 120.36,
+      "amx_int8_exact": 100.22
+    }
+  },
+  "xeon6530_ai_comm_1core_2p10ghz_us": {
+    "core": 4,
+    "locked_p1_base_ghz": 2.099,
+    "pure_reg_tput_insns_per_ns": {
+      "vfmadd_ph": 1.85,
+      "vdpbf16ps": 0.89,
+      "ratio": 2.08
+    },
+    "MIMO_4x4_M8_K8": {
+      "avx512_fp32": 57.49,
+      "avx512_fp16": 36.69,
+      "avx512_vdpbf16ps": 89.32,
+      "amx_bf16_exact": 45.73,
+      "amx_int8_exact": 45.33
+    },
+    "MIMO_8x8_M16_K16": {
+      "avx512_fp32": 177.4,
+      "avx512_fp16": 122.75,
+      "avx512_vdpbf16ps": 301.89,
+      "amx_bf16_exact": 113.11,
+      "amx_int8_exact": 81.74
+    },
+    "MIMO_16x16_M32_K32": {
+      "avx512_fp32": 642.8,
+      "avx512_fp16": 481.2,
+      "avx512_vdpbf16ps": 1203.37,
+      "amx_bf16_exact": 253.14,
+      "amx_int8_exact": 172.76
+    },
+    "mMIMO_64x16_M32_K128": {
+      "avx512_fp32": 2602.94,
+      "avx512_fp16": 1924.89,
+      "avx512_vdpbf16ps": 4798.27,
+      "amx_bf16_exact": 295.09,
+      "amx_int8_exact": 222.69
+    },
+    "neural_demap_compact_8_32_8_20m": {
+      "avx512_fp16": 45.02,
+      "avx512_vdpbf16ps": 110.94,
+      "amx_bf16_exact": 40.51,
+      "amx_int8_exact": 37.6
+    },
+    "neural_demap_wide_16_64_64_8_20m": {
+      "avx512_fp16": 489.66,
+      "avx512_vdpbf16ps": 1211.72,
+      "amx_bf16_exact": 159.87,
+      "amx_int8_exact": 141.47
+    }
+  },
+  "neural_demapper_bler_bg1_z384": {
+    "device": "cuda",
+    "channel": "256QAM + Rician(K=12) + Rapp_PA(Asat=1.50,p=2.0) + Saleh_AMPM(alpha=0.38,beta=0.50) + PhaseErr(0.018rad)",
+    "ldpc": "3GPP_TS38.212_BG1_Z384_Kb22_M22_R0.524_12iter_OMS",
+    "n_codeblocks_per_snr": 800,
+    "info_bits_per_cb": 8448,
+    "snr_sweep": [
+      {
+        "snr_db": 16.5,
+        "uncoded_ber": {
+          "maxlog": 0.152119,
+          "compact_fp16": 0.173268,
+          "wide_fp16": 0.140473
+        },
+        "bler": {
+          "classical_maxlog": 1.0,
+          "compact_8_32_8_fp16": 1.0,
+          "compact_8_32_8_int8": 1.0,
+          "wide_16_64_64_8_fp16": 1.0,
+          "wide_16_64_64_8_int8": 1.0
+        },
+        "coded_ber": {
+          "classical_maxlog": 0.17557187378406525,
+          "compact_8_32_8_fp16": 0.17589813470840454,
+          "wide_16_64_64_8_fp16": 0.12138524651527405
+        }
+      },
+      {
+        "snr_db": 17.0,
+        "uncoded_ber": {
+          "maxlog": 0.146072,
+          "compact_fp16": 0.167199,
+          "wide_fp16": 0.133234
+        },
+        "bler": {
+          "classical_maxlog": 1.0,
+          "compact_8_32_8_fp16": 1.0,
+          "compact_8_32_8_int8": 1.0,
+          "wide_16_64_64_8_fp16": 0.93375,
+          "wide_16_64_64_8_int8": 1.0
+        },
+        "coded_ber": {
+          "classical_maxlog": 0.16459207236766815,
+          "compact_8_32_8_fp16": 0.1638457328081131,
+          "wide_16_64_64_8_fp16": 0.034981947392225266
+        }
+      },
+      {
+        "snr_db": 17.5,
+        "uncoded_ber": {
+          "maxlog": 0.140107,
+          "compact_fp16": 0.161273,
+          "wide_fp16": 0.126284
+        },
+        "bler": {
+          "classical_maxlog": 1.0,
+          "compact_8_32_8_fp16": 1.0,
+          "compact_8_32_8_int8": 1.0,
+          "wide_16_64_64_8_fp16": 0.04375,
+          "wide_16_64_64_8_int8": 0.92875
+        },
+        "coded_ber": {
+          "classical_maxlog": 0.15141527354717255,
+          "compact_8_32_8_fp16": 0.14891542494297028,
+          "wide_16_64_64_8_fp16": 0.00011940696276724339
+        }
+      },
+      {
+        "snr_db": 18.0,
+        "uncoded_ber": {
+          "maxlog": 0.134282,
+          "compact_fp16": 0.155265,
+          "wide_fp16": 0.119113
+        },
+        "bler": {
+          "classical_maxlog": 1.0,
+          "compact_8_32_8_fp16": 1.0,
+          "compact_8_32_8_int8": 1.0,
+          "wide_16_64_64_8_fp16": 0.0,
+          "wide_16_64_64_8_int8": 0.0
+        },
+        "coded_ber": {
+          "classical_maxlog": 0.13280333578586578,
+          "compact_8_32_8_fp16": 0.12653231620788574,
+          "wide_16_64_64_8_fp16": 0.0
+        }
+      },
+      {
+        "snr_db": 18.5,
+        "uncoded_ber": {
+          "maxlog": 0.128635,
+          "compact_fp16": 0.149214,
+          "wide_fp16": 0.11216
+        },
+        "bler": {
+          "classical_maxlog": 1.0,
+          "compact_8_32_8_fp16": 0.99875,
+          "compact_8_32_8_int8": 1.0,
+          "wide_16_64_64_8_fp16": 0.0,
+          "wide_16_64_64_8_int8": 0.00625
+        },
+        "coded_ber": {
+          "classical_maxlog": 0.09222981333732605,
+          "compact_8_32_8_fp16": 0.07702045142650604,
+          "wide_16_64_64_8_fp16": 0.0
+        }
+      },
+      {
+        "snr_db": 19.0,
+        "uncoded_ber": {
+          "maxlog": 0.12359,
+          "compact_fp16": 0.143908,
+          "wide_fp16": 0.105984
+        },
+        "bler": {
+          "classical_maxlog": 0.92875,
+          "compact_8_32_8_fp16": 0.7875,
+          "compact_8_32_8_int8": 0.9625,
+          "wide_16_64_64_8_fp16": 0.0,
+          "wide_16_64_64_8_int8": 0.0
+        },
+        "coded_ber": {
+          "classical_maxlog": 0.035361770540475845,
+          "compact_8_32_8_fp16": 0.018159180879592896,
+          "wide_16_64_64_8_fp16": 0.0
+        }
+      },
+      {
+        "snr_db": 19.5,
+        "uncoded_ber": {
+          "maxlog": 0.118729,
+          "compact_fp16": 0.139019,
+          "wide_fp16": 0.099876
+        },
+        "bler": {
+          "classical_maxlog": 0.3875,
+          "compact_8_32_8_fp16": 0.07,
+          "compact_8_32_8_int8": 0.28625,
+          "wide_16_64_64_8_fp16": 0.0,
+          "wide_16_64_64_8_int8": 0.0
+        },
+        "coded_ber": {
+          "classical_maxlog": 0.0032316818833351135,
+          "compact_8_32_8_fp16": 0.0003993548743892461,
+          "wide_16_64_64_8_fp16": 0.0
+        }
+      },
+      {
+        "snr_db": 20.0,
+        "uncoded_ber": {
+          "maxlog": 0.113913,
+          "compact_fp16": 0.134643,
+          "wide_fp16": 0.093824
+        },
+        "bler": {
+          "classical_maxlog": 0.015,
+          "compact_8_32_8_fp16": 0.0,
+          "compact_8_32_8_int8": 0.00625,
+          "wide_16_64_64_8_fp16": 0.0,
+          "wide_16_64_64_8_int8": 0.0
+        },
+        "coded_ber": {
+          "classical_maxlog": 3.7286932638380677e-05,
+          "compact_8_32_8_fp16": 0.0,
+          "wide_16_64_64_8_fp16": 0.0
+        }
+      },
+      {
+        "snr_db": 20.5,
+        "uncoded_ber": {
+          "maxlog": 0.1095,
+          "compact_fp16": 0.13078,
+          "wide_fp16": 0.088156
+        },
+        "bler": {
+          "classical_maxlog": 0.0,
+          "compact_8_32_8_fp16": 0.0,
+          "compact_8_32_8_int8": 0.0,
+          "wide_16_64_64_8_fp16": 0.0,
+          "wide_16_64_64_8_int8": 0.0
+        },
+        "coded_ber": {
+          "classical_maxlog": 0.0,
+          "compact_8_32_8_fp16": 0.0,
+          "wide_16_64_64_8_fp16": 0.0
+        }
+      },
+      {
+        "snr_db": 21.0,
+        "uncoded_ber": {
+          "maxlog": 0.105364,
+          "compact_fp16": 0.127555,
+          "wide_fp16": 0.082848
+        },
+        "bler": {
+          "classical_maxlog": 0.0,
+          "compact_8_32_8_fp16": 0.0,
+          "compact_8_32_8_int8": 0.0,
+          "wide_16_64_64_8_fp16": 0.0,
+          "wide_16_64_64_8_int8": 0.0
+        },
+        "coded_ber": {
+          "classical_maxlog": 0.0,
+          "compact_8_32_8_fp16": 0.0,
+          "wide_16_64_64_8_fp16": 0.0
+        }
+      }
+    ]
+  }
+}

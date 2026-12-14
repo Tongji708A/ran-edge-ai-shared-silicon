@@ -1,0 +1,64 @@
+--- a/hardware/include/ara_pkg.sv	2026-11-29 13:23:31.202192956 +0800
++++ b/hardware/include/ara_pkg.sv	2026-11-29 13:23:31.202192956 +0800
+@@ -126,6 +126,9 @@
+   typedef enum logic [7:0] {
+     // Arithmetic and logic instructions
+     VADD, VSUB, VADC, VSBC, VRSUB, VMINU, VMIN, VMAXU, VMAX, VAND, VOR, VXOR,
++    // Zvbc carry-less multiply. Placed in the integer-ALU encoding range
++    // so ara_sequencer routes VCLMUL/VCLMULH to VFU_Alu (simd_alu).
++    VCLMUL, VCLMULH,
+     // Fixed point
+     VSADDU, VSADD, VSSUBU, VSSUB, VAADDU, VAADD, VASUBU, VASUB, VSSRL, VSSRA, VNCLIP, VNCLIPU,
+     // Shifts,
+--- a/hardware/src/ara_dispatcher.sv	2026-11-29 13:23:31.213480622 +0800
++++ b/hardware/src/ara_dispatcher.sv	2026-11-29 13:23:31.213480622 +0800
+@@ -1582,6 +1582,18 @@
+                   6'b001001: ara_req.op = ara_pkg::VAADD;
+                   6'b001010: ara_req.op = ara_pkg::VASUBU;
+                   6'b001011: ara_req.op = ara_pkg::VASUB;
++                  // Zvbc (OPMVV): vclmul.vv / vclmulh.vv, SEW=64 only.
++                  // Return the low / high 64 bits of the 64x64 GF(2) product.
++                  6'b001100: begin
++                    ara_req.op   = ara_pkg::VCLMUL;
++                    ara_req.emul = csr_vtype_q.vlmul;
++                    if (csr_vtype_q.vsew != EW64) illegal_insn = 1'b1;
++                  end
++                  6'b001101: begin
++                    ara_req.op   = ara_pkg::VCLMULH;
++                    ara_req.emul = csr_vtype_q.vlmul;
++                    if (csr_vtype_q.vsew != EW64) illegal_insn = 1'b1;
++                  end
+                   6'b010111: begin
+                     ara_req.op = ara_pkg::VCOMPRESS;
+                     // Correctly deshuffle vs1 (it gets deshuffled with eew_vs2)
+--- a/hardware/src/lane/simd_alu.sv	2026-11-29 13:23:31.224768291 +0800
++++ b/hardware/src/lane/simd_alu.sv	2026-11-29 13:23:31.224768291 +0800
+@@ -122,6 +122,28 @@
+         VOR, VREDOR  : res = operand_a_i | operand_b_i;
+         VXOR, VREDXOR: res = operand_a_i ^ operand_b_i;
+ 
++        // Zvbc VCLMUL / VCLMULH. 64x64 carry-less multiply (GF(2)), implemented
++        // as a pure AND/XOR tree of partial products. Specified only when the
++        // lane element width is EW64 (ElementWidth == EW64). VCLMUL returns
++        // pp[63:0]; VCLMULH returns pp[127:64].
++        VCLMUL, VCLMULH: begin
++          if (vew_i == EW64) begin
++            automatic logic [63:0]  cl_a, cl_b;
++            automatic logic [127:0] cl_acc;
++            cl_a   = opa.w64[0];
++            cl_b   = opb.w64[0];
++            cl_acc = '0;
++            for (int i = 0; i < 64; i++) begin
++              automatic logic [127:0] row;
++              row = '0;
++              for (int j = 0; j < 64; j++)
++                row[i + j] = cl_a[j] & cl_b[i];
++              cl_acc = cl_acc ^ row;
++            end
++            res.w64[0] = (op_i == VCLMULH) ? cl_acc[127:64] : cl_acc[63:0];
++          end
++        end
++
+         // Mask logical operations
+         VMAND   : res = operand_a_i & operand_b_i;
+         VMANDNOT: res = ~operand_a_i & operand_b_i;

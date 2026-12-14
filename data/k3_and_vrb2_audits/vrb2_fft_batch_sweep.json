@@ -1,0 +1,3520 @@
+{
+  "run_id": "maintenance_20261122_125220_2270932",
+  "config": {
+    "prb": 273,
+    "mhz": 100,
+    "Qm": 8,
+    "C": 34,
+    "Z": 384,
+    "I_max": 8,
+    "layers": 1,
+    "rx": 4,
+    "seed": 7,
+    "snr_db": 40,
+    "cpu_policy_khz": 3500000,
+    "ul_carrier_hz": 3649140000,
+    "dl_carrier_hz": 3649140000,
+    "mu": 1,
+    "fft": 4096,
+    "aal_scale": "AVX512",
+    "iq_and_tx_sha256": "734e5d3391de56c9b74666e89086da102dbd649a2c65b2b5d9a621636b38a9a5"
+  },
+  "cores": "per-arm assignments in runs",
+  "samples": 4320,
+  "p50": null,
+  "p95": null,
+  "p99": null,
+  "max": null,
+  "power_w": null,
+  "power_scope": "unmeasured",
+  "runs": [
+    {
+      "pipeline": {},
+      "vrb2_fft_stage_us": {
+        "pack_ns": {
+          "samples": 180,
+          "p50": 40.632,
+          "p95": 44.035,
+          "p99": 60.753,
+          "max": 61.372
+        },
+        "queue_ns": {
+          "samples": 180,
+          "p50": 44.497,
+          "p95": 48.897,
+          "p99": 61.05,
+          "max": 61.176
+        },
+        "combine_ns": {
+          "samples": 180,
+          "p50": 42.152,
+          "p95": 62.011,
+          "p99": 69.386,
+          "max": 81.464
+        }
+      },
+      "conditional_latency_us": {
+        "middle_decile_means": {
+          "ofdm": 132.034,
+          "phy": 159.10205555555555,
+          "total": 291.1360555555556
+        },
+        "slowest_decile_means": {
+          "ofdm": 156.55766666666668,
+          "phy": 232.21077777777776,
+          "total": 388.76844444444447
+        }
+      },
+      "minimum_us": 269.453,
+      "delay_disagreements": 0,
+      "harq_diagnostic_digest": "c81d5096b981accb",
+      "under_250": 0,
+      "under_500": 179,
+      "run_id": "maintenance_20261122_125220_2270932/base1",
+      "arm": "base1",
+      "config": {
+        "prb": 273,
+        "mhz": 100,
+        "Qm": 8,
+        "C": 34,
+        "Z": 384,
+        "I_max": 8,
+        "layers": 1,
+        "rx": 4,
+        "seed": 7,
+        "snr_db": 40,
+        "cpu_policy_khz": 3500000,
+        "ul_carrier_hz": 3649140000,
+        "dl_carrier_hz": 3649140000,
+        "mu": 1,
+        "fft": 4096,
+        "aal_scale": "AVX512",
+        "iq_and_tx_sha256": "734e5d3391de56c9b74666e89086da102dbd649a2c65b2b5d9a621636b38a9a5"
+      },
+      "cores": "CPU0 caller, DPDK list 0\u20131; RX helpers CPUs 1\u20133",
+      "unit": "us",
+      "scope": "single request, OFDM and gNB receive service",
+      "samples": 180,
+      "p50": 291.005,
+      "p95": 382.115,
+      "p99": 424.702,
+      "max": 520.092,
+      "timing": {
+        "total": {
+          "samples": 180,
+          "p50": 291.005,
+          "p95": 382.115,
+          "p99": 424.702,
+          "max": 520.092
+        },
+        "ofdm": {
+          "samples": 180,
+          "p50": 130.511,
+          "p95": 153.922,
+          "p99": 183.382,
+          "max": 208.178
+        },
+        "phy": {
+          "samples": 180,
+          "p50": 158.902,
+          "p95": 227.324,
+          "p99": 276.911,
+          "max": 311.914
+        }
+      },
+      "stage_means_us_including_warmup": {
+        "ULSCH channel estimation time": 24.09,
+        "RX PUSCH Symbol Processing time": 24.35,
+        "ULSCH total decoding time": 60.8
+      },
+      "power_w": 38.9777956127621,
+      "power_scope": "package RAPL over whole replay process including TX and channel sim",
+      "effective_active_ghz": {
+        "0": 3.492829859232482,
+        "1": 3.4930040157161844,
+        "2": 3.4940641694446066,
+        "3": 3.4941383395907386
+      },
+      "reused_mbatches": 199,
+      "direct_harq_cb": 6800,
+      "worker_calls": [
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "crc_errors": 0,
+      "tb_mismatches": 0,
+      "coded_bit_errors": 0,
+      "quality_tbs": 200,
+      "coded_bits": 60278400,
+      "fp16_dispatch": [
+        11200,
+        800,
+        2400
+      ],
+      "under_300": 144
+    },
+    {
+      "pipeline": {
+        "symbols_per_batch": 7,
+        "groups_per_slot": 2,
+        "lookahead_order_verified": true
+      },
+      "vrb2_fft_stage_us": {
+        "pack_ns": {
+          "samples": 180,
+          "p50": 40.349,
+          "p95": 43.734,
+          "p99": 54.946,
+          "max": 64.574
+        },
+        "queue_ns": {
+          "samples": 180,
+          "p50": 22.795,
+          "p95": 26.26,
+          "p99": 30.511,
+          "max": 33.714
+        },
+        "combine_ns": {
+          "samples": 180,
+          "p50": 43.362,
+          "p95": 52.545,
+          "p99": 63.944,
+          "max": 92.929
+        }
+      },
+      "conditional_latency_us": {
+        "middle_decile_means": {
+          "ofdm": 114.35394444444444,
+          "phy": 157.35533333333333,
+          "total": 271.7092777777778
+        },
+        "slowest_decile_means": {
+          "ofdm": 137.19216666666668,
+          "phy": 189.16705555555555,
+          "total": 326.35922222222223
+        }
+      },
+      "minimum_us": 250.395,
+      "delay_disagreements": 0,
+      "harq_diagnostic_digest": "c81d5096b981accb",
+      "under_250": 0,
+      "under_500": 179,
+      "run_id": "maintenance_20261122_125220_2270932/wave71",
+      "arm": "wave71",
+      "config": {
+        "prb": 273,
+        "mhz": 100,
+        "Qm": 8,
+        "C": 34,
+        "Z": 384,
+        "I_max": 8,
+        "layers": 1,
+        "rx": 4,
+        "seed": 7,
+        "snr_db": 40,
+        "cpu_policy_khz": 3500000,
+        "ul_carrier_hz": 3649140000,
+        "dl_carrier_hz": 3649140000,
+        "mu": 1,
+        "fft": 4096,
+        "aal_scale": "AVX512",
+        "iq_and_tx_sha256": "734e5d3391de56c9b74666e89086da102dbd649a2c65b2b5d9a621636b38a9a5"
+      },
+      "cores": "CPU0 caller, DPDK list 0\u20131; RX helpers CPUs 1\u20133",
+      "unit": "us",
+      "scope": "single request, OFDM and gNB receive service",
+      "samples": 180,
+      "p50": 271.682,
+      "p95": 314.451,
+      "p99": 369.128,
+      "max": 521.276,
+      "timing": {
+        "total": {
+          "samples": 180,
+          "p50": 271.682,
+          "p95": 314.451,
+          "p99": 369.128,
+          "max": 521.276
+        },
+        "ofdm": {
+          "samples": 180,
+          "p50": 114.5,
+          "p95": 134.184,
+          "p99": 154.031,
+          "max": 201.305
+        },
+        "phy": {
+          "samples": 180,
+          "p50": 157.228,
+          "p95": 171.802,
+          "p99": 234.944,
+          "max": 319.971
+        }
+      },
+      "stage_means_us_including_warmup": {
+        "ULSCH channel estimation time": 23.45,
+        "RX PUSCH Symbol Processing time": 22.46,
+        "ULSCH total decoding time": 60.59
+      },
+      "power_w": 39.29414504110339,
+      "power_scope": "package RAPL over whole replay process including TX and channel sim",
+      "effective_active_ghz": {
+        "0": 3.492766643309669,
+        "1": 3.4920227927483842,
+        "2": 3.4928805511595065,
+        "3": 3.4931725010013737
+      },
+      "reused_mbatches": 199,
+      "direct_harq_cb": 6800,
+      "worker_calls": [
+        1200,
+        1200,
+        1200,
+        1200
+      ],
+      "crc_errors": 0,
+      "tb_mismatches": 0,
+      "coded_bit_errors": 0,
+      "quality_tbs": 200,
+      "coded_bits": 60278400,
+      "fp16_dispatch": [
+        11200,
+        800,
+        2400
+      ],
+      "under_300": 169
+    },
+    {
+      "pipeline": {
+        "symbols_per_batch": 4,
+        "groups_per_slot": 4,
+        "lookahead_order_verified": true
+      },
+      "vrb2_fft_stage_us": {
+        "pack_ns": {
+          "samples": 180,
+          "p50": 40.571,
+          "p95": 43.958,
+          "p99": 60.731,
+          "max": 81.285
+        },
+        "queue_ns": {
+          "samples": 180,
+          "p50": 18.991,
+          "p95": 23.065,
+          "p99": 26.429,
+          "max": 30.236
+        },
+        "combine_ns": {
+          "samples": 180,
+          "p50": 48.552,
+          "p95": 56.744,
+          "p99": 69.882,
+          "max": 95.492
+        }
+      },
+      "conditional_latency_us": {
+        "middle_decile_means": {
+          "ofdm": 118.48083333333334,
+          "phy": 155.90838888888888,
+          "total": 274.3892222222222
+        },
+        "slowest_decile_means": {
+          "ofdm": 139.8145,
+          "phy": 182.0113888888889,
+          "total": 321.82588888888887
+        }
+      },
+      "minimum_us": 253.126,
+      "delay_disagreements": 0,
+      "harq_diagnostic_digest": "c81d5096b981accb",
+      "under_250": 0,
+      "under_500": 180,
+      "run_id": "maintenance_20261122_125220_2270932/wave41",
+      "arm": "wave41",
+      "config": {
+        "prb": 273,
+        "mhz": 100,
+        "Qm": 8,
+        "C": 34,
+        "Z": 384,
+        "I_max": 8,
+        "layers": 1,
+        "rx": 4,
+        "seed": 7,
+        "snr_db": 40,
+        "cpu_policy_khz": 3500000,
+        "ul_carrier_hz": 3649140000,
+        "dl_carrier_hz": 3649140000,
+        "mu": 1,
+        "fft": 4096,
+        "aal_scale": "AVX512",
+        "iq_and_tx_sha256": "734e5d3391de56c9b74666e89086da102dbd649a2c65b2b5d9a621636b38a9a5"
+      },
+      "cores": "CPU0 caller, DPDK list 0\u20131; RX helpers CPUs 1\u20133",
+      "unit": "us",
+      "scope": "single request, OFDM and gNB receive service",
+      "samples": 180,
+      "p50": 274.296,
+      "p95": 300.474,
+      "p99": 387.9,
+      "max": 446.509,
+      "timing": {
+        "total": {
+          "samples": 180,
+          "p50": 274.296,
+          "p95": 300.474,
+          "p99": 387.9,
+          "max": 446.509
+        },
+        "ofdm": {
+          "samples": 180,
+          "p50": 117.302,
+          "p95": 129.065,
+          "p99": 168.557,
+          "max": 219.864
+        },
+        "phy": {
+          "samples": 180,
+          "p50": 156.576,
+          "p95": 170.777,
+          "p99": 226.645,
+          "max": 246.144
+        }
+      },
+      "stage_means_us_including_warmup": {
+        "ULSCH channel estimation time": 23.55,
+        "RX PUSCH Symbol Processing time": 21.99,
+        "ULSCH total decoding time": 60.77
+      },
+      "power_w": 39.087049401178795,
+      "power_scope": "package RAPL over whole replay process including TX and channel sim",
+      "effective_active_ghz": {
+        "0": 3.492005980231597,
+        "1": 3.4904485666940945,
+        "2": 3.4914652438866223,
+        "3": 3.491605583601681
+      },
+      "reused_mbatches": 199,
+      "direct_harq_cb": 6800,
+      "worker_calls": [
+        1600,
+        1600,
+        1600,
+        1600
+      ],
+      "crc_errors": 0,
+      "tb_mismatches": 0,
+      "coded_bit_errors": 0,
+      "quality_tbs": 200,
+      "coded_bits": 60278400,
+      "fp16_dispatch": [
+        11200,
+        800,
+        2400
+      ],
+      "under_300": 170
+    },
+    {
+      "pipeline": {
+        "symbols_per_batch": 7,
+        "groups_per_slot": 2,
+        "lookahead_order_verified": true
+      },
+      "vrb2_fft_stage_us": {
+        "pack_ns": {
+          "samples": 180,
+          "p50": 44.606,
+          "p95": 47.928,
+          "p99": 62.971,
+          "max": 66.985
+        },
+        "queue_ns": {
+          "samples": 180,
+          "p50": 7.053,
+          "p95": 8.791,
+          "p99": 12.592,
+          "max": 14.319
+        },
+        "combine_ns": {
+          "samples": 180,
+          "p50": 44.315,
+          "p95": 49.881,
+          "p99": 65.196,
+          "max": 66.599
+        }
+      },
+      "conditional_latency_us": {
+        "middle_decile_means": {
+          "ofdm": 104.858,
+          "phy": 156.59055555555557,
+          "total": 261.4485555555556
+        },
+        "slowest_decile_means": {
+          "ofdm": 119.11066666666667,
+          "phy": 170.987,
+          "total": 290.09766666666667
+        }
+      },
+      "minimum_us": 243.932,
+      "delay_disagreements": 0,
+      "harq_diagnostic_digest": "c81d5096b981accb",
+      "under_250": 10,
+      "under_500": 180,
+      "run_id": "maintenance_20261122_125220_2270932/mix71",
+      "arm": "mix71",
+      "config": {
+        "prb": 273,
+        "mhz": 100,
+        "Qm": 8,
+        "C": 34,
+        "Z": 384,
+        "I_max": 8,
+        "layers": 1,
+        "rx": 4,
+        "seed": 7,
+        "snr_db": 40,
+        "cpu_policy_khz": 3500000,
+        "ul_carrier_hz": 3649140000,
+        "dl_carrier_hz": 3649140000,
+        "mu": 1,
+        "fft": 4096,
+        "aal_scale": "AVX512",
+        "iq_and_tx_sha256": "734e5d3391de56c9b74666e89086da102dbd649a2c65b2b5d9a621636b38a9a5"
+      },
+      "cores": "CPU0 caller, DPDK list 0\u20131; RX helpers CPUs 1\u20133",
+      "unit": "us",
+      "scope": "single request, OFDM and gNB receive service",
+      "samples": 180,
+      "p50": 261.476,
+      "p95": 273.723,
+      "p99": 326.151,
+      "max": 368.345,
+      "timing": {
+        "total": {
+          "samples": 180,
+          "p50": 261.476,
+          "p95": 273.723,
+          "p99": 326.151,
+          "max": 368.345
+        },
+        "ofdm": {
+          "samples": 180,
+          "p50": 103.579,
+          "p95": 113.066,
+          "p99": 138.437,
+          "max": 149.692
+        },
+        "phy": {
+          "samples": 180,
+          "p50": 156.778,
+          "p95": 166.727,
+          "p99": 187.714,
+          "max": 236.098
+        }
+      },
+      "stage_means_us_including_warmup": {
+        "ULSCH channel estimation time": 23.54,
+        "RX PUSCH Symbol Processing time": 21.89,
+        "ULSCH total decoding time": 60.37
+      },
+      "power_w": 39.12735017705001,
+      "power_scope": "package RAPL over whole replay process including TX and channel sim",
+      "effective_active_ghz": {
+        "0": 3.4923680543740985,
+        "1": 3.4925332985466886,
+        "2": 3.4931703700124417,
+        "3": 3.493262089612238
+      },
+      "reused_mbatches": 199,
+      "direct_harq_cb": 6800,
+      "worker_calls": [
+        1400,
+        1400,
+        1400,
+        1400
+      ],
+      "crc_errors": 0,
+      "tb_mismatches": 0,
+      "coded_bit_errors": 0,
+      "quality_tbs": 200,
+      "coded_bits": 60278400,
+      "fp16_dispatch": [
+        11200,
+        800,
+        2400
+      ],
+      "under_300": 174
+    },
+    {
+      "pipeline": {
+        "symbols_per_batch": 4,
+        "groups_per_slot": 4,
+        "lookahead_order_verified": true
+      },
+      "vrb2_fft_stage_us": {
+        "pack_ns": {
+          "samples": 180,
+          "p50": 27.757,
+          "p95": 29.725,
+          "p99": 40.423,
+          "max": 58.108
+        },
+        "queue_ns": {
+          "samples": 180,
+          "p50": 6.867,
+          "p95": 8.985,
+          "p99": 13.724,
+          "max": 14.366
+        },
+        "combine_ns": {
+          "samples": 180,
+          "p50": 62.524,
+          "p95": 67.369,
+          "p99": 94.346,
+          "max": 122.261
+        }
+      },
+      "conditional_latency_us": {
+        "middle_decile_means": {
+          "ofdm": 106.42144444444445,
+          "phy": 158.1863888888889,
+          "total": 264.6078333333333
+        },
+        "slowest_decile_means": {
+          "ofdm": 121.27638888888889,
+          "phy": 176.1631111111111,
+          "total": 297.4395
+        }
+      },
+      "minimum_us": 243.639,
+      "delay_disagreements": 0,
+      "harq_diagnostic_digest": "c81d5096b981accb",
+      "under_250": 1,
+      "under_500": 180,
+      "run_id": "maintenance_20261122_125220_2270932/mix41",
+      "arm": "mix41",
+      "config": {
+        "prb": 273,
+        "mhz": 100,
+        "Qm": 8,
+        "C": 34,
+        "Z": 384,
+        "I_max": 8,
+        "layers": 1,
+        "rx": 4,
+        "seed": 7,
+        "snr_db": 40,
+        "cpu_policy_khz": 3500000,
+        "ul_carrier_hz": 3649140000,
+        "dl_carrier_hz": 3649140000,
+        "mu": 1,
+        "fft": 4096,
+        "aal_scale": "AVX512",
+        "iq_and_tx_sha256": "734e5d3391de56c9b74666e89086da102dbd649a2c65b2b5d9a621636b38a9a5"
+      },
+      "cores": "CPU0 caller, DPDK list 0\u20131; RX helpers CPUs 1\u20133",
+      "unit": "us",
+      "scope": "single request, OFDM and gNB receive service",
+      "samples": 180,
+      "p50": 264.556,
+      "p95": 278.052,
+      "p99": 361.41,
+      "max": 443.208,
+      "timing": {
+        "total": {
+          "samples": 180,
+          "p50": 264.556,
+          "p95": 278.052,
+          "p99": 361.41,
+          "max": 443.208
+        },
+        "ofdm": {
+          "samples": 180,
+          "p50": 106.476,
+          "p95": 113.382,
+          "p99": 160.935,
+          "max": 205.608
+        },
+        "phy": {
+          "samples": 180,
+          "p50": 157.384,
+          "p95": 168.432,
+          "p99": 230.888,
+          "max": 237.6
+        }
+      },
+      "stage_means_us_including_warmup": {
+        "ULSCH channel estimation time": 23.11,
+        "RX PUSCH Symbol Processing time": 22.73,
+        "ULSCH total decoding time": 60.69
+      },
+      "power_w": 39.067748738418054,
+      "power_scope": "package RAPL over whole replay process including TX and channel sim",
+      "effective_active_ghz": {
+        "0": 3.4916529141303227,
+        "1": 3.491175539292928,
+        "2": 3.4914059863925306,
+        "3": 3.4914902083306147
+      },
+      "reused_mbatches": 199,
+      "direct_harq_cb": 6800,
+      "worker_calls": [
+        1800,
+        1800,
+        1800,
+        1800
+      ],
+      "crc_errors": 0,
+      "tb_mismatches": 0,
+      "coded_bit_errors": 0,
+      "quality_tbs": 200,
+      "coded_bits": 60278400,
+      "fp16_dispatch": [
+        11200,
+        800,
+        2400
+      ],
+      "under_300": 176
+    },
+    {
+      "pipeline": {
+        "symbols_per_batch": 2,
+        "groups_per_slot": 7,
+        "lookahead_order_verified": true
+      },
+      "vrb2_fft_stage_us": {
+        "pack_ns": {
+          "samples": 180,
+          "p50": 41.833,
+          "p95": 52.367,
+          "p99": 85.793,
+          "max": 88.697
+        },
+        "queue_ns": {
+          "samples": 180,
+          "p50": 10.782,
+          "p95": 13.268,
+          "p99": 16.271,
+          "max": 17.247
+        },
+        "combine_ns": {
+          "samples": 180,
+          "p50": 53.665,
+          "p95": 69.236,
+          "p99": 96.812,
+          "max": 106.967
+        }
+      },
+      "conditional_latency_us": {
+        "middle_decile_means": {
+          "ofdm": 115.20544444444444,
+          "phy": 158.204,
+          "total": 273.40944444444443
+        },
+        "slowest_decile_means": {
+          "ofdm": 156.09333333333333,
+          "phy": 219.84444444444443,
+          "total": 375.9377777777778
+        }
+      },
+      "minimum_us": 250.378,
+      "delay_disagreements": 0,
+      "harq_diagnostic_digest": "c81d5096b981accb",
+      "under_250": 0,
+      "under_500": 179,
+      "run_id": "maintenance_20261122_125220_2270932/ahead21",
+      "arm": "ahead21",
+      "config": {
+        "prb": 273,
+        "mhz": 100,
+        "Qm": 8,
+        "C": 34,
+        "Z": 384,
+        "I_max": 8,
+        "layers": 1,
+        "rx": 4,
+        "seed": 7,
+        "snr_db": 40,
+        "cpu_policy_khz": 3500000,
+        "ul_carrier_hz": 3649140000,
+        "dl_carrier_hz": 3649140000,
+        "mu": 1,
+        "fft": 4096,
+        "aal_scale": "AVX512",
+        "iq_and_tx_sha256": "734e5d3391de56c9b74666e89086da102dbd649a2c65b2b5d9a621636b38a9a5"
+      },
+      "cores": "CPU0 caller, DPDK list 0\u20131; RX helpers CPUs 1\u20133",
+      "unit": "us",
+      "scope": "single request, OFDM and gNB receive service",
+      "samples": 180,
+      "p50": 273.239,
+      "p95": 360.619,
+      "p99": 443.042,
+      "max": 548.224,
+      "timing": {
+        "total": {
+          "samples": 180,
+          "p50": 273.239,
+          "p95": 360.619,
+          "p99": 443.042,
+          "max": 548.224
+        },
+        "ofdm": {
+          "samples": 180,
+          "p50": 115.904,
+          "p95": 142.689,
+          "p99": 214.153,
+          "max": 215.492
+        },
+        "phy": {
+          "samples": 180,
+          "p50": 156.924,
+          "p95": 225.634,
+          "p99": 234.234,
+          "max": 332.732
+        }
+      },
+      "stage_means_us_including_warmup": {
+        "ULSCH channel estimation time": 23.72,
+        "RX PUSCH Symbol Processing time": 23.07,
+        "ULSCH total decoding time": 61.08
+      },
+      "power_w": 39.11691059365098,
+      "power_scope": "package RAPL over whole replay process including TX and channel sim",
+      "effective_active_ghz": {
+        "0": 3.4920670056239866,
+        "1": 3.4904563347866264,
+        "2": 3.4912557583718486,
+        "3": 3.491160944391761
+      },
+      "reused_mbatches": 199,
+      "direct_harq_cb": 6800,
+      "worker_calls": [
+        2200,
+        2200,
+        2200,
+        2200
+      ],
+      "crc_errors": 0,
+      "tb_mismatches": 0,
+      "coded_bit_errors": 0,
+      "quality_tbs": 200,
+      "coded_bits": 60278400,
+      "fp16_dispatch": [
+        11200,
+        800,
+        2400
+      ],
+      "under_300": 161
+    },
+    {
+      "pipeline": {
+        "symbols_per_batch": 2,
+        "groups_per_slot": 7,
+        "lookahead_order_verified": true
+      },
+      "vrb2_fft_stage_us": {
+        "pack_ns": {
+          "samples": 180,
+          "p50": 40.836,
+          "p95": 46.488,
+          "p99": 56.118,
+          "max": 76.414
+        },
+        "queue_ns": {
+          "samples": 180,
+          "p50": 10.643,
+          "p95": 13.217,
+          "p99": 16.086,
+          "max": 20.522
+        },
+        "combine_ns": {
+          "samples": 180,
+          "p50": 52.744,
+          "p95": 67.838,
+          "p99": 94.443,
+          "max": 105.148
+        }
+      },
+      "conditional_latency_us": {
+        "middle_decile_means": {
+          "ofdm": 113.68905555555556,
+          "phy": 159.08705555555557,
+          "total": 272.7761111111111
+        },
+        "slowest_decile_means": {
+          "ofdm": 140.1525,
+          "phy": 189.06094444444443,
+          "total": 329.21344444444446
+        }
+      },
+      "minimum_us": 247.008,
+      "delay_disagreements": 0,
+      "harq_diagnostic_digest": "c81d5096b981accb",
+      "under_250": 2,
+      "under_500": 180,
+      "run_id": "maintenance_20261122_125220_2270932/ahead22",
+      "arm": "ahead22",
+      "config": {
+        "prb": 273,
+        "mhz": 100,
+        "Qm": 8,
+        "C": 34,
+        "Z": 384,
+        "I_max": 8,
+        "layers": 1,
+        "rx": 4,
+        "seed": 7,
+        "snr_db": 40,
+        "cpu_policy_khz": 3500000,
+        "ul_carrier_hz": 3649140000,
+        "dl_carrier_hz": 3649140000,
+        "mu": 1,
+        "fft": 4096,
+        "aal_scale": "AVX512",
+        "iq_and_tx_sha256": "734e5d3391de56c9b74666e89086da102dbd649a2c65b2b5d9a621636b38a9a5"
+      },
+      "cores": "CPU0 caller, DPDK list 0\u20131; RX helpers CPUs 1\u20133",
+      "unit": "us",
+      "scope": "single request, OFDM and gNB receive service",
+      "samples": 180,
+      "p50": 272.411,
+      "p95": 320.246,
+      "p99": 366.9,
+      "max": 439.623,
+      "timing": {
+        "total": {
+          "samples": 180,
+          "p50": 272.411,
+          "p95": 320.246,
+          "p99": 366.9,
+          "max": 439.623
+        },
+        "ofdm": {
+          "samples": 180,
+          "p50": 114.289,
+          "p95": 134.006,
+          "p99": 169.28,
+          "max": 205.232
+        },
+        "phy": {
+          "samples": 180,
+          "p50": 157.721,
+          "p95": 175.215,
+          "p99": 234.391,
+          "max": 236.26
+        }
+      },
+      "stage_means_us_including_warmup": {
+        "ULSCH channel estimation time": 23.93,
+        "RX PUSCH Symbol Processing time": 23.04,
+        "ULSCH total decoding time": 60.77
+      },
+      "power_w": 39.128716155876084,
+      "power_scope": "package RAPL over whole replay process including TX and channel sim",
+      "effective_active_ghz": {
+        "0": 3.4924712619336744,
+        "1": 3.490476832102167,
+        "2": 3.4909983219317966,
+        "3": 3.491110473313678
+      },
+      "reused_mbatches": 199,
+      "direct_harq_cb": 6800,
+      "worker_calls": [
+        2200,
+        2200,
+        2200,
+        2200
+      ],
+      "crc_errors": 0,
+      "tb_mismatches": 0,
+      "coded_bit_errors": 0,
+      "quality_tbs": 200,
+      "coded_bits": 60278400,
+      "fp16_dispatch": [
+        11200,
+        800,
+        2400
+      ],
+      "under_300": 166
+    },
+    {
+      "pipeline": {
+        "symbols_per_batch": 4,
+        "groups_per_slot": 4,
+        "lookahead_order_verified": true
+      },
+      "vrb2_fft_stage_us": {
+        "pack_ns": {
+          "samples": 180,
+          "p50": 28.405,
+          "p95": 38.449,
+          "p99": 61.086,
+          "max": 61.531
+        },
+        "queue_ns": {
+          "samples": 180,
+          "p50": 6.24,
+          "p95": 7.989,
+          "p99": 11.565,
+          "max": 14.058
+        },
+        "combine_ns": {
+          "samples": 180,
+          "p50": 63.157,
+          "p95": 82.416,
+          "p99": 137.039,
+          "max": 145.352
+        }
+      },
+      "conditional_latency_us": {
+        "middle_decile_means": {
+          "ofdm": 107.20511111111111,
+          "phy": 158.26266666666666,
+          "total": 265.46777777777777
+        },
+        "slowest_decile_means": {
+          "ofdm": 152.16377777777777,
+          "phy": 197.63094444444445,
+          "total": 349.7947222222222
+        }
+      },
+      "minimum_us": 245.23,
+      "delay_disagreements": 0,
+      "harq_diagnostic_digest": "c81d5096b981accb",
+      "under_250": 5,
+      "under_500": 179,
+      "run_id": "maintenance_20261122_125220_2270932/mix42",
+      "arm": "mix42",
+      "config": {
+        "prb": 273,
+        "mhz": 100,
+        "Qm": 8,
+        "C": 34,
+        "Z": 384,
+        "I_max": 8,
+        "layers": 1,
+        "rx": 4,
+        "seed": 7,
+        "snr_db": 40,
+        "cpu_policy_khz": 3500000,
+        "ul_carrier_hz": 3649140000,
+        "dl_carrier_hz": 3649140000,
+        "mu": 1,
+        "fft": 4096,
+        "aal_scale": "AVX512",
+        "iq_and_tx_sha256": "734e5d3391de56c9b74666e89086da102dbd649a2c65b2b5d9a621636b38a9a5"
+      },
+      "cores": "CPU0 caller, DPDK list 0\u20131; RX helpers CPUs 1\u20133",
+      "unit": "us",
+      "scope": "single request, OFDM and gNB receive service",
+      "samples": 180,
+      "p50": 265.657,
+      "p95": 321.528,
+      "p99": 498.794,
+      "max": 585.859,
+      "timing": {
+        "total": {
+          "samples": 180,
+          "p50": 265.657,
+          "p95": 321.528,
+          "p99": 498.794,
+          "max": 585.859
+        },
+        "ofdm": {
+          "samples": 180,
+          "p50": 107.516,
+          "p95": 134.824,
+          "p99": 215.621,
+          "max": 219.82
+        },
+        "phy": {
+          "samples": 180,
+          "p50": 157.652,
+          "p95": 179.627,
+          "p99": 289.713,
+          "max": 366.039
+        }
+      },
+      "stage_means_us_including_warmup": {
+        "ULSCH channel estimation time": 23.85,
+        "RX PUSCH Symbol Processing time": 22.73,
+        "ULSCH total decoding time": 60.9
+      },
+      "power_w": 39.29438517656092,
+      "power_scope": "package RAPL over whole replay process including TX and channel sim",
+      "effective_active_ghz": {
+        "0": 3.48678298724793,
+        "1": 3.483656475843017,
+        "2": 3.484360004837826,
+        "3": 3.4839905200967434
+      },
+      "reused_mbatches": 199,
+      "direct_harq_cb": 6800,
+      "worker_calls": [
+        1800,
+        1800,
+        1800,
+        1800
+      ],
+      "crc_errors": 0,
+      "tb_mismatches": 0,
+      "coded_bit_errors": 0,
+      "quality_tbs": 200,
+      "coded_bits": 60278400,
+      "fp16_dispatch": [
+        11200,
+        800,
+        2400
+      ],
+      "under_300": 169
+    },
+    {
+      "pipeline": {
+        "symbols_per_batch": 7,
+        "groups_per_slot": 2,
+        "lookahead_order_verified": true
+      },
+      "vrb2_fft_stage_us": {
+        "pack_ns": {
+          "samples": 180,
+          "p50": 46.041,
+          "p95": 50.285,
+          "p99": 64.379,
+          "max": 95.109
+        },
+        "queue_ns": {
+          "samples": 180,
+          "p50": 6.463,
+          "p95": 9.158,
+          "p99": 12.171,
+          "max": 12.899
+        },
+        "combine_ns": {
+          "samples": 180,
+          "p50": 45.4,
+          "p95": 57.289,
+          "p99": 76.502,
+          "max": 86.38
+        }
+      },
+      "conditional_latency_us": {
+        "middle_decile_means": {
+          "ofdm": 105.35894444444445,
+          "phy": 158.59305555555557,
+          "total": 263.952
+        },
+        "slowest_decile_means": {
+          "ofdm": 129.27533333333332,
+          "phy": 188.20544444444445,
+          "total": 317.4807777777778
+        }
+      },
+      "minimum_us": 242.371,
+      "delay_disagreements": 0,
+      "harq_diagnostic_digest": "c81d5096b981accb",
+      "under_250": 6,
+      "under_500": 180,
+      "run_id": "maintenance_20261122_125220_2270932/mix72",
+      "arm": "mix72",
+      "config": {
+        "prb": 273,
+        "mhz": 100,
+        "Qm": 8,
+        "C": 34,
+        "Z": 384,
+        "I_max": 8,
+        "layers": 1,
+        "rx": 4,
+        "seed": 7,
+        "snr_db": 40,
+        "cpu_policy_khz": 3500000,
+        "ul_carrier_hz": 3649140000,
+        "dl_carrier_hz": 3649140000,
+        "mu": 1,
+        "fft": 4096,
+        "aal_scale": "AVX512",
+        "iq_and_tx_sha256": "734e5d3391de56c9b74666e89086da102dbd649a2c65b2b5d9a621636b38a9a5"
+      },
+      "cores": "CPU0 caller, DPDK list 0\u20131; RX helpers CPUs 1\u20133",
+      "unit": "us",
+      "scope": "single request, OFDM and gNB receive service",
+      "samples": 180,
+      "p50": 264.052,
+      "p95": 302.107,
+      "p99": 403.472,
+      "max": 427.506,
+      "timing": {
+        "total": {
+          "samples": 180,
+          "p50": 264.052,
+          "p95": 302.107,
+          "p99": 403.472,
+          "max": 427.506
+        },
+        "ofdm": {
+          "samples": 180,
+          "p50": 105.944,
+          "p95": 124.038,
+          "p99": 147.104,
+          "max": 200.122
+        },
+        "phy": {
+          "samples": 180,
+          "p50": 157.442,
+          "p95": 173.347,
+          "p99": 235.066,
+          "max": 256.368
+        }
+      },
+      "stage_means_us_including_warmup": {
+        "ULSCH channel estimation time": 23.99,
+        "RX PUSCH Symbol Processing time": 22.74,
+        "ULSCH total decoding time": 60.92
+      },
+      "power_w": 39.24122860164785,
+      "power_scope": "package RAPL over whole replay process including TX and channel sim",
+      "effective_active_ghz": {
+        "0": 3.4928274253278286,
+        "1": 3.492483991423756,
+        "2": 3.4930017912206415,
+        "3": 3.4927341036471184
+      },
+      "reused_mbatches": 199,
+      "direct_harq_cb": 6800,
+      "worker_calls": [
+        1400,
+        1400,
+        1400,
+        1400
+      ],
+      "crc_errors": 0,
+      "tb_mismatches": 0,
+      "coded_bit_errors": 0,
+      "quality_tbs": 200,
+      "coded_bits": 60278400,
+      "fp16_dispatch": [
+        11200,
+        800,
+        2400
+      ],
+      "under_300": 170
+    },
+    {
+      "pipeline": {
+        "symbols_per_batch": 4,
+        "groups_per_slot": 4,
+        "lookahead_order_verified": true
+      },
+      "vrb2_fft_stage_us": {
+        "pack_ns": {
+          "samples": 180,
+          "p50": 41.191,
+          "p95": 44.491,
+          "p99": 63.134,
+          "max": 67.971
+        },
+        "queue_ns": {
+          "samples": 180,
+          "p50": 19.423,
+          "p95": 23.312,
+          "p99": 25.44,
+          "max": 25.553
+        },
+        "combine_ns": {
+          "samples": 180,
+          "p50": 48.003,
+          "p95": 60.723,
+          "p99": 98.107,
+          "max": 101.901
+        }
+      },
+      "conditional_latency_us": {
+        "middle_decile_means": {
+          "ofdm": 118.0663888888889,
+          "phy": 157.13733333333334,
+          "total": 275.2037222222222
+        },
+        "slowest_decile_means": {
+          "ofdm": 144.53572222222223,
+          "phy": 205.33988888888888,
+          "total": 349.8756111111111
+        }
+      },
+      "minimum_us": 256.749,
+      "delay_disagreements": 0,
+      "harq_diagnostic_digest": "c81d5096b981accb",
+      "under_250": 0,
+      "under_500": 179,
+      "run_id": "maintenance_20261122_125220_2270932/wave42",
+      "arm": "wave42",
+      "config": {
+        "prb": 273,
+        "mhz": 100,
+        "Qm": 8,
+        "C": 34,
+        "Z": 384,
+        "I_max": 8,
+        "layers": 1,
+        "rx": 4,
+        "seed": 7,
+        "snr_db": 40,
+        "cpu_policy_khz": 3500000,
+        "ul_carrier_hz": 3649140000,
+        "dl_carrier_hz": 3649140000,
+        "mu": 1,
+        "fft": 4096,
+        "aal_scale": "AVX512",
+        "iq_and_tx_sha256": "734e5d3391de56c9b74666e89086da102dbd649a2c65b2b5d9a621636b38a9a5"
+      },
+      "cores": "CPU0 caller, DPDK list 0\u20131; RX helpers CPUs 1\u20133",
+      "unit": "us",
+      "scope": "single request, OFDM and gNB receive service",
+      "samples": 180,
+      "p50": 275.241,
+      "p95": 314.283,
+      "p99": 493.135,
+      "max": 518.413,
+      "timing": {
+        "total": {
+          "samples": 180,
+          "p50": 275.241,
+          "p95": 314.283,
+          "p99": 493.135,
+          "max": 518.413
+        },
+        "ofdm": {
+          "samples": 180,
+          "p50": 117.623,
+          "p95": 138.848,
+          "p99": 200.055,
+          "max": 201.375
+        },
+        "phy": {
+          "samples": 180,
+          "p50": 156.777,
+          "p95": 172.019,
+          "p99": 291.76,
+          "max": 318.358
+        }
+      },
+      "stage_means_us_including_warmup": {
+        "ULSCH channel estimation time": 23.49,
+        "RX PUSCH Symbol Processing time": 23.05,
+        "ULSCH total decoding time": 60.23
+      },
+      "power_w": 39.17495561644115,
+      "power_scope": "package RAPL over whole replay process including TX and channel sim",
+      "effective_active_ghz": {
+        "0": 3.492482991204525,
+        "1": 3.4908611623526284,
+        "2": 3.4917745631617034,
+        "3": 3.491310981839695
+      },
+      "reused_mbatches": 199,
+      "direct_harq_cb": 6800,
+      "worker_calls": [
+        1600,
+        1600,
+        1600,
+        1600
+      ],
+      "crc_errors": 0,
+      "tb_mismatches": 0,
+      "coded_bit_errors": 0,
+      "quality_tbs": 200,
+      "coded_bits": 60278400,
+      "fp16_dispatch": [
+        11200,
+        800,
+        2400
+      ],
+      "under_300": 169
+    },
+    {
+      "pipeline": {
+        "symbols_per_batch": 7,
+        "groups_per_slot": 2,
+        "lookahead_order_verified": true
+      },
+      "vrb2_fft_stage_us": {
+        "pack_ns": {
+          "samples": 180,
+          "p50": 40.052,
+          "p95": 47.593,
+          "p99": 59.721,
+          "max": 66.791
+        },
+        "queue_ns": {
+          "samples": 180,
+          "p50": 23.424,
+          "p95": 28.985,
+          "p99": 33.913,
+          "max": 37.754
+        },
+        "combine_ns": {
+          "samples": 180,
+          "p50": 44.137,
+          "p95": 50.832,
+          "p99": 70.723,
+          "max": 77.851
+        }
+      },
+      "conditional_latency_us": {
+        "middle_decile_means": {
+          "ofdm": 115.53422222222223,
+          "phy": 157.06405555555557,
+          "total": 272.59827777777775
+        },
+        "slowest_decile_means": {
+          "ofdm": 140.80177777777777,
+          "phy": 179.5985,
+          "total": 320.4002777777778
+        }
+      },
+      "minimum_us": 251.817,
+      "delay_disagreements": 0,
+      "harq_diagnostic_digest": "c81d5096b981accb",
+      "under_250": 0,
+      "under_500": 180,
+      "run_id": "maintenance_20261122_125220_2270932/wave72",
+      "arm": "wave72",
+      "config": {
+        "prb": 273,
+        "mhz": 100,
+        "Qm": 8,
+        "C": 34,
+        "Z": 384,
+        "I_max": 8,
+        "layers": 1,
+        "rx": 4,
+        "seed": 7,
+        "snr_db": 40,
+        "cpu_policy_khz": 3500000,
+        "ul_carrier_hz": 3649140000,
+        "dl_carrier_hz": 3649140000,
+        "mu": 1,
+        "fft": 4096,
+        "aal_scale": "AVX512",
+        "iq_and_tx_sha256": "734e5d3391de56c9b74666e89086da102dbd649a2c65b2b5d9a621636b38a9a5"
+      },
+      "cores": "CPU0 caller, DPDK list 0\u20131; RX helpers CPUs 1\u20133",
+      "unit": "us",
+      "scope": "single request, OFDM and gNB receive service",
+      "samples": 180,
+      "p50": 272.847,
+      "p95": 297.088,
+      "p99": 391.029,
+      "max": 448.787,
+      "timing": {
+        "total": {
+          "samples": 180,
+          "p50": 272.847,
+          "p95": 297.088,
+          "p99": 391.029,
+          "max": 448.787
+        },
+        "ofdm": {
+          "samples": 180,
+          "p50": 115.978,
+          "p95": 136.999,
+          "p99": 175.753,
+          "max": 185.428
+        },
+        "phy": {
+          "samples": 180,
+          "p50": 156.226,
+          "p95": 174.356,
+          "p99": 205.601,
+          "max": 276.356
+        }
+      },
+      "stage_means_us_including_warmup": {
+        "ULSCH channel estimation time": 23.24,
+        "RX PUSCH Symbol Processing time": 22.33,
+        "ULSCH total decoding time": 60.69
+      },
+      "power_w": 39.19965188834411,
+      "power_scope": "package RAPL over whole replay process including TX and channel sim",
+      "effective_active_ghz": {
+        "0": 3.492595250892791,
+        "1": 3.4921467150139733,
+        "2": 3.493285103792442,
+        "3": 3.4928492051953683
+      },
+      "reused_mbatches": 199,
+      "direct_harq_cb": 6800,
+      "worker_calls": [
+        1200,
+        1200,
+        1200,
+        1200
+      ],
+      "crc_errors": 0,
+      "tb_mismatches": 0,
+      "coded_bit_errors": 0,
+      "quality_tbs": 200,
+      "coded_bits": 60278400,
+      "fp16_dispatch": [
+        11200,
+        800,
+        2400
+      ],
+      "under_300": 171
+    },
+    {
+      "pipeline": {},
+      "vrb2_fft_stage_us": {
+        "pack_ns": {
+          "samples": 180,
+          "p50": 41.349,
+          "p95": 44.982,
+          "p99": 58.106,
+          "max": 61.313
+        },
+        "queue_ns": {
+          "samples": 180,
+          "p50": 45.85,
+          "p95": 52.101,
+          "p99": 62.235,
+          "max": 63.313
+        },
+        "combine_ns": {
+          "samples": 180,
+          "p50": 42.791,
+          "p95": 52.022,
+          "p99": 64.189,
+          "max": 66.31
+        }
+      },
+      "conditional_latency_us": {
+        "middle_decile_means": {
+          "ofdm": 133.43944444444443,
+          "phy": 157.00844444444445,
+          "total": 290.4478888888889
+        },
+        "slowest_decile_means": {
+          "ofdm": 154.3315,
+          "phy": 175.9508888888889,
+          "total": 330.2823888888889
+        }
+      },
+      "minimum_us": 268.809,
+      "delay_disagreements": 0,
+      "harq_diagnostic_digest": "c81d5096b981accb",
+      "under_250": 0,
+      "under_500": 180,
+      "run_id": "maintenance_20261122_125220_2270932/base2",
+      "arm": "base2",
+      "config": {
+        "prb": 273,
+        "mhz": 100,
+        "Qm": 8,
+        "C": 34,
+        "Z": 384,
+        "I_max": 8,
+        "layers": 1,
+        "rx": 4,
+        "seed": 7,
+        "snr_db": 40,
+        "cpu_policy_khz": 3500000,
+        "ul_carrier_hz": 3649140000,
+        "dl_carrier_hz": 3649140000,
+        "mu": 1,
+        "fft": 4096,
+        "aal_scale": "AVX512",
+        "iq_and_tx_sha256": "734e5d3391de56c9b74666e89086da102dbd649a2c65b2b5d9a621636b38a9a5"
+      },
+      "cores": "CPU0 caller, DPDK list 0\u20131; RX helpers CPUs 1\u20133",
+      "unit": "us",
+      "scope": "single request, OFDM and gNB receive service",
+      "samples": 180,
+      "p50": 290.36,
+      "p95": 305.098,
+      "p99": 377.787,
+      "max": 390.172,
+      "timing": {
+        "total": {
+          "samples": 180,
+          "p50": 290.36,
+          "p95": 305.098,
+          "p99": 377.787,
+          "max": 390.172
+        },
+        "ofdm": {
+          "samples": 180,
+          "p50": 133.734,
+          "p95": 146.48,
+          "p99": 178.939,
+          "max": 189.308
+        },
+        "phy": {
+          "samples": 180,
+          "p50": 156.301,
+          "p95": 170.4,
+          "p99": 227.014,
+          "max": 231.467
+        }
+      },
+      "stage_means_us_including_warmup": {
+        "ULSCH channel estimation time": 23.17,
+        "RX PUSCH Symbol Processing time": 22.15,
+        "ULSCH total decoding time": 60.8
+      },
+      "power_w": 39.21750798602576,
+      "power_scope": "package RAPL over whole replay process including TX and channel sim",
+      "effective_active_ghz": {
+        "0": 3.4923888054113172,
+        "1": 3.493659416139719,
+        "2": 3.493697602678957,
+        "3": 3.4937398502511776
+      },
+      "reused_mbatches": 199,
+      "direct_harq_cb": 6800,
+      "worker_calls": [
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "crc_errors": 0,
+      "tb_mismatches": 0,
+      "coded_bit_errors": 0,
+      "quality_tbs": 200,
+      "coded_bits": 60278400,
+      "fp16_dispatch": [
+        11200,
+        800,
+        2400
+      ],
+      "under_300": 155
+    },
+    {
+      "pipeline": {
+        "symbols_per_batch": 7,
+        "groups_per_slot": 2,
+        "lookahead_order_verified": true
+      },
+      "vrb2_fft_stage_us": {
+        "pack_ns": {
+          "samples": 180,
+          "p50": 45.024,
+          "p95": 49.388,
+          "p99": 64.445,
+          "max": 92.176
+        },
+        "queue_ns": {
+          "samples": 180,
+          "p50": 6.375,
+          "p95": 10.051,
+          "p99": 12.258,
+          "max": 12.472
+        },
+        "combine_ns": {
+          "samples": 180,
+          "p50": 44.1,
+          "p95": 51.221,
+          "p99": 74.779,
+          "max": 83.125
+        }
+      },
+      "conditional_latency_us": {
+        "middle_decile_means": {
+          "ofdm": 102.68016666666666,
+          "phy": 157.57366666666667,
+          "total": 260.2538333333333
+        },
+        "slowest_decile_means": {
+          "ofdm": 124.90727777777778,
+          "phy": 176.03966666666668,
+          "total": 300.94694444444445
+        }
+      },
+      "minimum_us": 239.529,
+      "delay_disagreements": 0,
+      "harq_diagnostic_digest": "c81d5096b981accb",
+      "under_250": 8,
+      "under_500": 180,
+      "run_id": "maintenance_20261122_125220_2270932/mix73",
+      "arm": "mix73",
+      "config": {
+        "prb": 273,
+        "mhz": 100,
+        "Qm": 8,
+        "C": 34,
+        "Z": 384,
+        "I_max": 8,
+        "layers": 1,
+        "rx": 4,
+        "seed": 7,
+        "snr_db": 40,
+        "cpu_policy_khz": 3500000,
+        "ul_carrier_hz": 3649140000,
+        "dl_carrier_hz": 3649140000,
+        "mu": 1,
+        "fft": 4096,
+        "aal_scale": "AVX512",
+        "iq_and_tx_sha256": "734e5d3391de56c9b74666e89086da102dbd649a2c65b2b5d9a621636b38a9a5"
+      },
+      "cores": "CPU0 caller, DPDK list 0\u20131; RX helpers CPUs 1\u20133",
+      "unit": "us",
+      "scope": "single request, OFDM and gNB receive service",
+      "samples": 180,
+      "p50": 260.294,
+      "p95": 278.902,
+      "p99": 407.207,
+      "max": 438.329,
+      "timing": {
+        "total": {
+          "samples": 180,
+          "p50": 260.294,
+          "p95": 278.902,
+          "p99": 407.207,
+          "max": 438.329
+        },
+        "ofdm": {
+          "samples": 180,
+          "p50": 103.349,
+          "p95": 117.654,
+          "p99": 146.672,
+          "max": 204.173
+        },
+        "phy": {
+          "samples": 180,
+          "p50": 156.528,
+          "p95": 166.279,
+          "p99": 234.156,
+          "max": 260.535
+        }
+      },
+      "stage_means_us_including_warmup": {
+        "ULSCH channel estimation time": 23.45,
+        "RX PUSCH Symbol Processing time": 22.16,
+        "ULSCH total decoding time": 60.18
+      },
+      "power_w": 39.201700765686816,
+      "power_scope": "package RAPL over whole replay process including TX and channel sim",
+      "effective_active_ghz": {
+        "0": 3.4926849042420938,
+        "1": 3.492278855894912,
+        "2": 3.4930367354315557,
+        "3": 3.493003399960695
+      },
+      "reused_mbatches": 199,
+      "direct_harq_cb": 6800,
+      "worker_calls": [
+        1400,
+        1400,
+        1400,
+        1400
+      ],
+      "crc_errors": 0,
+      "tb_mismatches": 0,
+      "coded_bit_errors": 0,
+      "quality_tbs": 200,
+      "coded_bits": 60278400,
+      "fp16_dispatch": [
+        11200,
+        800,
+        2400
+      ],
+      "under_300": 174
+    },
+    {
+      "pipeline": {
+        "symbols_per_batch": 4,
+        "groups_per_slot": 4,
+        "lookahead_order_verified": true
+      },
+      "vrb2_fft_stage_us": {
+        "pack_ns": {
+          "samples": 180,
+          "p50": 27.302,
+          "p95": 30.42,
+          "p99": 41.354,
+          "max": 56.83
+        },
+        "queue_ns": {
+          "samples": 180,
+          "p50": 6.584,
+          "p95": 9.98,
+          "p99": 12.515,
+          "max": 12.533
+        },
+        "combine_ns": {
+          "samples": 180,
+          "p50": 63.566,
+          "p95": 73.019,
+          "p99": 89.302,
+          "max": 121.471
+        }
+      },
+      "conditional_latency_us": {
+        "middle_decile_means": {
+          "ofdm": 107.174,
+          "phy": 157.40444444444444,
+          "total": 264.5784444444445
+        },
+        "slowest_decile_means": {
+          "ofdm": 129.1211111111111,
+          "phy": 187.6641111111111,
+          "total": 316.7852222222222
+        }
+      },
+      "minimum_us": 245.473,
+      "delay_disagreements": 0,
+      "harq_diagnostic_digest": "c81d5096b981accb",
+      "under_250": 5,
+      "under_500": 180,
+      "run_id": "maintenance_20261122_125220_2270932/mix43",
+      "arm": "mix43",
+      "config": {
+        "prb": 273,
+        "mhz": 100,
+        "Qm": 8,
+        "C": 34,
+        "Z": 384,
+        "I_max": 8,
+        "layers": 1,
+        "rx": 4,
+        "seed": 7,
+        "snr_db": 40,
+        "cpu_policy_khz": 3500000,
+        "ul_carrier_hz": 3649140000,
+        "dl_carrier_hz": 3649140000,
+        "mu": 1,
+        "fft": 4096,
+        "aal_scale": "AVX512",
+        "iq_and_tx_sha256": "734e5d3391de56c9b74666e89086da102dbd649a2c65b2b5d9a621636b38a9a5"
+      },
+      "cores": "CPU0 caller, DPDK list 0\u20131; RX helpers CPUs 1\u20133",
+      "unit": "us",
+      "scope": "single request, OFDM and gNB receive service",
+      "samples": 180,
+      "p50": 264.57,
+      "p95": 299.321,
+      "p99": 365.801,
+      "max": 440.135,
+      "timing": {
+        "total": {
+          "samples": 180,
+          "p50": 264.57,
+          "p95": 299.321,
+          "p99": 365.801,
+          "max": 440.135
+        },
+        "ofdm": {
+          "samples": 180,
+          "p50": 106.844,
+          "p95": 121.852,
+          "p99": 151.57,
+          "max": 204.854
+        },
+        "phy": {
+          "samples": 180,
+          "p50": 157.204,
+          "p95": 177.464,
+          "p99": 234.755,
+          "max": 235.281
+        }
+      },
+      "stage_means_us_including_warmup": {
+        "ULSCH channel estimation time": 23.31,
+        "RX PUSCH Symbol Processing time": 22.44,
+        "ULSCH total decoding time": 60.77
+      },
+      "power_w": 39.24434178508035,
+      "power_scope": "package RAPL over whole replay process including TX and channel sim",
+      "effective_active_ghz": {
+        "0": 3.4916420005041853,
+        "1": 3.49009364748753,
+        "2": 3.4914178741462756,
+        "3": 3.4914099050770897
+      },
+      "reused_mbatches": 199,
+      "direct_harq_cb": 6800,
+      "worker_calls": [
+        1800,
+        1800,
+        1800,
+        1800
+      ],
+      "crc_errors": 0,
+      "tb_mismatches": 0,
+      "coded_bit_errors": 0,
+      "quality_tbs": 200,
+      "coded_bits": 60278400,
+      "fp16_dispatch": [
+        11200,
+        800,
+        2400
+      ],
+      "under_300": 171
+    },
+    {
+      "pipeline": {
+        "symbols_per_batch": 2,
+        "groups_per_slot": 7,
+        "lookahead_order_verified": true
+      },
+      "vrb2_fft_stage_us": {
+        "pack_ns": {
+          "samples": 180,
+          "p50": 41.845,
+          "p95": 50.621,
+          "p99": 85.855,
+          "max": 87.193
+        },
+        "queue_ns": {
+          "samples": 180,
+          "p50": 10.78,
+          "p95": 13.084,
+          "p99": 16.376,
+          "max": 22.073
+        },
+        "combine_ns": {
+          "samples": 180,
+          "p50": 52.655,
+          "p95": 70.18,
+          "p99": 99.254,
+          "max": 117.887
+        }
+      },
+      "conditional_latency_us": {
+        "middle_decile_means": {
+          "ofdm": 114.49072222222222,
+          "phy": 157.3245,
+          "total": 271.81522222222225
+        },
+        "slowest_decile_means": {
+          "ofdm": 149.39983333333333,
+          "phy": 201.86922222222222,
+          "total": 351.26905555555555
+        }
+      },
+      "minimum_us": 255.978,
+      "delay_disagreements": 0,
+      "harq_diagnostic_digest": "c81d5096b981accb",
+      "under_250": 0,
+      "under_500": 179,
+      "run_id": "maintenance_20261122_125220_2270932/ahead23",
+      "arm": "ahead23",
+      "config": {
+        "prb": 273,
+        "mhz": 100,
+        "Qm": 8,
+        "C": 34,
+        "Z": 384,
+        "I_max": 8,
+        "layers": 1,
+        "rx": 4,
+        "seed": 7,
+        "snr_db": 40,
+        "cpu_policy_khz": 3500000,
+        "ul_carrier_hz": 3649140000,
+        "dl_carrier_hz": 3649140000,
+        "mu": 1,
+        "fft": 4096,
+        "aal_scale": "AVX512",
+        "iq_and_tx_sha256": "734e5d3391de56c9b74666e89086da102dbd649a2c65b2b5d9a621636b38a9a5"
+      },
+      "cores": "CPU0 caller, DPDK list 0\u20131; RX helpers CPUs 1\u20133",
+      "unit": "us",
+      "scope": "single request, OFDM and gNB receive service",
+      "samples": 180,
+      "p50": 271.631,
+      "p95": 332.235,
+      "p99": 455.115,
+      "max": 508.079,
+      "timing": {
+        "total": {
+          "samples": 180,
+          "p50": 271.631,
+          "p95": 332.235,
+          "p99": 455.115,
+          "max": 508.079
+        },
+        "ofdm": {
+          "samples": 180,
+          "p50": 114.574,
+          "p95": 138.277,
+          "p99": 215.626,
+          "max": 242.006
+        },
+        "phy": {
+          "samples": 180,
+          "p50": 157.044,
+          "p95": 179.93,
+          "p99": 266.073,
+          "max": 270.535
+        }
+      },
+      "stage_means_us_including_warmup": {
+        "ULSCH channel estimation time": 23.4,
+        "RX PUSCH Symbol Processing time": 22.9,
+        "ULSCH total decoding time": 60.99
+      },
+      "power_w": 39.150606823875925,
+      "power_scope": "package RAPL over whole replay process including TX and channel sim",
+      "effective_active_ghz": {
+        "0": 3.4922460389713015,
+        "1": 3.490007315558078,
+        "2": 3.4910057667549843,
+        "3": 3.491436521011677
+      },
+      "reused_mbatches": 199,
+      "direct_harq_cb": 6800,
+      "worker_calls": [
+        2200,
+        2200,
+        2200,
+        2200
+      ],
+      "crc_errors": 0,
+      "tb_mismatches": 0,
+      "coded_bit_errors": 0,
+      "quality_tbs": 200,
+      "coded_bits": 60278400,
+      "fp16_dispatch": [
+        11200,
+        800,
+        2400
+      ],
+      "under_300": 166
+    },
+    {
+      "pipeline": {},
+      "vrb2_fft_stage_us": {
+        "pack_ns": {
+          "samples": 180,
+          "p50": 41.057,
+          "p95": 46.742,
+          "p99": 69.896,
+          "max": 84.669
+        },
+        "queue_ns": {
+          "samples": 180,
+          "p50": 44.886,
+          "p95": 50.896,
+          "p99": 66.888,
+          "max": 85.489
+        },
+        "combine_ns": {
+          "samples": 180,
+          "p50": 42.928,
+          "p95": 50.91,
+          "p99": 79.856,
+          "max": 91.115
+        }
+      },
+      "conditional_latency_us": {
+        "middle_decile_means": {
+          "ofdm": 132.8551111111111,
+          "phy": 158.61111111111111,
+          "total": 291.4662222222222
+        },
+        "slowest_decile_means": {
+          "ofdm": 161.11644444444445,
+          "phy": 179.4537777777778,
+          "total": 340.57022222222224
+        }
+      },
+      "minimum_us": 273.641,
+      "delay_disagreements": 0,
+      "harq_diagnostic_digest": "c81d5096b981accb",
+      "under_250": 0,
+      "under_500": 180,
+      "run_id": "maintenance_20261122_125220_2270932/base3",
+      "arm": "base3",
+      "config": {
+        "prb": 273,
+        "mhz": 100,
+        "Qm": 8,
+        "C": 34,
+        "Z": 384,
+        "I_max": 8,
+        "layers": 1,
+        "rx": 4,
+        "seed": 7,
+        "snr_db": 40,
+        "cpu_policy_khz": 3500000,
+        "ul_carrier_hz": 3649140000,
+        "dl_carrier_hz": 3649140000,
+        "mu": 1,
+        "fft": 4096,
+        "aal_scale": "AVX512",
+        "iq_and_tx_sha256": "734e5d3391de56c9b74666e89086da102dbd649a2c65b2b5d9a621636b38a9a5"
+      },
+      "cores": "CPU0 caller, DPDK list 0\u20131; RX helpers CPUs 1\u20133",
+      "unit": "us",
+      "scope": "single request, OFDM and gNB receive service",
+      "samples": 180,
+      "p50": 291.235,
+      "p95": 316.113,
+      "p99": 468.253,
+      "max": 493.114,
+      "timing": {
+        "total": {
+          "samples": 180,
+          "p50": 291.235,
+          "p95": 316.113,
+          "p99": 468.253,
+          "max": 493.114
+        },
+        "ofdm": {
+          "samples": 180,
+          "p50": 131.738,
+          "p95": 146.606,
+          "p99": 232.272,
+          "max": 255.795
+        },
+        "phy": {
+          "samples": 180,
+          "p50": 157.965,
+          "p95": 169.496,
+          "p99": 235.981,
+          "max": 237.319
+        }
+      },
+      "stage_means_us_including_warmup": {
+        "ULSCH channel estimation time": 23.64,
+        "RX PUSCH Symbol Processing time": 22.14,
+        "ULSCH total decoding time": 60.67
+      },
+      "power_w": 39.227719450229515,
+      "power_scope": "package RAPL over whole replay process including TX and channel sim",
+      "effective_active_ghz": {
+        "0": 3.4931221686829304,
+        "1": 3.493122262251128,
+        "2": 3.4943170804644312,
+        "3": 3.493815488819733
+      },
+      "reused_mbatches": 199,
+      "direct_harq_cb": 6800,
+      "worker_calls": [
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "crc_errors": 0,
+      "tb_mismatches": 0,
+      "coded_bit_errors": 0,
+      "quality_tbs": 200,
+      "coded_bits": 60278400,
+      "fp16_dispatch": [
+        11200,
+        800,
+        2400
+      ],
+      "under_300": 153
+    },
+    {
+      "pipeline": {
+        "symbols_per_batch": 7,
+        "groups_per_slot": 2,
+        "lookahead_order_verified": true
+      },
+      "vrb2_fft_stage_us": {
+        "pack_ns": {
+          "samples": 180,
+          "p50": 41.454,
+          "p95": 44.866,
+          "p99": 56.957,
+          "max": 85.782
+        },
+        "queue_ns": {
+          "samples": 180,
+          "p50": 23.572,
+          "p95": 27.318,
+          "p99": 29.819,
+          "max": 45.201
+        },
+        "combine_ns": {
+          "samples": 180,
+          "p50": 44.597,
+          "p95": 50.771,
+          "p99": 75.559,
+          "max": 83.629
+        }
+      },
+      "conditional_latency_us": {
+        "middle_decile_means": {
+          "ofdm": 118.237,
+          "phy": 157.79633333333334,
+          "total": 276.0333333333333
+        },
+        "slowest_decile_means": {
+          "ofdm": 135.16872222222221,
+          "phy": 185.74783333333335,
+          "total": 320.91655555555553
+        }
+      },
+      "minimum_us": 255.631,
+      "delay_disagreements": 0,
+      "harq_diagnostic_digest": "c81d5096b981accb",
+      "under_250": 0,
+      "under_500": 180,
+      "run_id": "maintenance_20261122_125220_2270932/wave73",
+      "arm": "wave73",
+      "config": {
+        "prb": 273,
+        "mhz": 100,
+        "Qm": 8,
+        "C": 34,
+        "Z": 384,
+        "I_max": 8,
+        "layers": 1,
+        "rx": 4,
+        "seed": 7,
+        "snr_db": 40,
+        "cpu_policy_khz": 3500000,
+        "ul_carrier_hz": 3649140000,
+        "dl_carrier_hz": 3649140000,
+        "mu": 1,
+        "fft": 4096,
+        "aal_scale": "AVX512",
+        "iq_and_tx_sha256": "734e5d3391de56c9b74666e89086da102dbd649a2c65b2b5d9a621636b38a9a5"
+      },
+      "cores": "CPU0 caller, DPDK list 0\u20131; RX helpers CPUs 1\u20133",
+      "unit": "us",
+      "scope": "single request, OFDM and gNB receive service",
+      "samples": 180,
+      "p50": 276.016,
+      "p95": 292.033,
+      "p99": 461.29,
+      "max": 461.683,
+      "timing": {
+        "total": {
+          "samples": 180,
+          "p50": 276.016,
+          "p95": 292.033,
+          "p99": 461.29,
+          "max": 461.683
+        },
+        "ofdm": {
+          "samples": 180,
+          "p50": 117.845,
+          "p95": 128.881,
+          "p99": 171.32,
+          "max": 233.235
+        },
+        "phy": {
+          "samples": 180,
+          "p50": 158.129,
+          "p95": 167.732,
+          "p99": 231.315,
+          "max": 289.97
+        }
+      },
+      "stage_means_us_including_warmup": {
+        "ULSCH channel estimation time": 23.5,
+        "RX PUSCH Symbol Processing time": 22.48,
+        "ULSCH total decoding time": 60.75
+      },
+      "power_w": 39.23503051071745,
+      "power_scope": "package RAPL over whole replay process including TX and channel sim",
+      "effective_active_ghz": {
+        "0": 3.492848242930103,
+        "1": 3.4920336191665067,
+        "2": 3.493310354764189,
+        "3": 3.4930806379171773
+      },
+      "reused_mbatches": 199,
+      "direct_harq_cb": 6800,
+      "worker_calls": [
+        1200,
+        1200,
+        1200,
+        1200
+      ],
+      "crc_errors": 0,
+      "tb_mismatches": 0,
+      "coded_bit_errors": 0,
+      "quality_tbs": 200,
+      "coded_bits": 60278400,
+      "fp16_dispatch": [
+        11200,
+        800,
+        2400
+      ],
+      "under_300": 174
+    },
+    {
+      "pipeline": {
+        "symbols_per_batch": 4,
+        "groups_per_slot": 4,
+        "lookahead_order_verified": true
+      },
+      "vrb2_fft_stage_us": {
+        "pack_ns": {
+          "samples": 180,
+          "p50": 41.566,
+          "p95": 46.184,
+          "p99": 63.85,
+          "max": 82.518
+        },
+        "queue_ns": {
+          "samples": 180,
+          "p50": 19.18,
+          "p95": 22.64,
+          "p99": 27.11,
+          "max": 31.165
+        },
+        "combine_ns": {
+          "samples": 180,
+          "p50": 48.158,
+          "p95": 56.49,
+          "p99": 90.382,
+          "max": 118.347
+        }
+      },
+      "conditional_latency_us": {
+        "middle_decile_means": {
+          "ofdm": 118.66355555555556,
+          "phy": 157.03994444444444,
+          "total": 275.7035
+        },
+        "slowest_decile_means": {
+          "ofdm": 145.21622222222223,
+          "phy": 198.31127777777778,
+          "total": 343.5275
+        }
+      },
+      "minimum_us": 259.105,
+      "delay_disagreements": 0,
+      "harq_diagnostic_digest": "c81d5096b981accb",
+      "under_250": 0,
+      "under_500": 178,
+      "run_id": "maintenance_20261122_125220_2270932/wave43",
+      "arm": "wave43",
+      "config": {
+        "prb": 273,
+        "mhz": 100,
+        "Qm": 8,
+        "C": 34,
+        "Z": 384,
+        "I_max": 8,
+        "layers": 1,
+        "rx": 4,
+        "seed": 7,
+        "snr_db": 40,
+        "cpu_policy_khz": 3500000,
+        "ul_carrier_hz": 3649140000,
+        "dl_carrier_hz": 3649140000,
+        "mu": 1,
+        "fft": 4096,
+        "aal_scale": "AVX512",
+        "iq_and_tx_sha256": "734e5d3391de56c9b74666e89086da102dbd649a2c65b2b5d9a621636b38a9a5"
+      },
+      "cores": "CPU0 caller, DPDK list 0\u20131; RX helpers CPUs 1\u20133",
+      "unit": "us",
+      "scope": "single request, OFDM and gNB receive service",
+      "samples": 180,
+      "p50": 275.682,
+      "p95": 311.686,
+      "p99": 501.543,
+      "max": 615.822,
+      "timing": {
+        "total": {
+          "samples": 180,
+          "p50": 275.682,
+          "p95": 311.686,
+          "p99": 501.543,
+          "max": 615.822
+        },
+        "ofdm": {
+          "samples": 180,
+          "p50": 117.887,
+          "p95": 131.77,
+          "p99": 193.67,
+          "max": 245.865
+        },
+        "phy": {
+          "samples": 180,
+          "p50": 156.809,
+          "p95": 174.498,
+          "p99": 307.873,
+          "max": 369.957
+        }
+      },
+      "stage_means_us_including_warmup": {
+        "ULSCH channel estimation time": 23.33,
+        "RX PUSCH Symbol Processing time": 22.15,
+        "ULSCH total decoding time": 60.5
+      },
+      "power_w": 39.10929567098869,
+      "power_scope": "package RAPL over whole replay process including TX and channel sim",
+      "effective_active_ghz": {
+        "0": 3.4919434650611487,
+        "1": 3.490447105860171,
+        "2": 3.4915020594490813,
+        "3": 3.4916122225745987
+      },
+      "reused_mbatches": 199,
+      "direct_harq_cb": 6800,
+      "worker_calls": [
+        1600,
+        1600,
+        1600,
+        1600
+      ],
+      "crc_errors": 0,
+      "tb_mismatches": 0,
+      "coded_bit_errors": 0,
+      "quality_tbs": 200,
+      "coded_bits": 60278400,
+      "fp16_dispatch": [
+        11200,
+        800,
+        2400
+      ],
+      "under_300": 170
+    },
+    {
+      "pipeline": {
+        "symbols_per_batch": 4,
+        "groups_per_slot": 4,
+        "lookahead_order_verified": true
+      },
+      "vrb2_fft_stage_us": {
+        "pack_ns": {
+          "samples": 180,
+          "p50": 40.276,
+          "p95": 51.896,
+          "p99": 64.466,
+          "max": 65.732
+        },
+        "queue_ns": {
+          "samples": 180,
+          "p50": 19.222,
+          "p95": 24.06,
+          "p99": 25.538,
+          "max": 29.824
+        },
+        "combine_ns": {
+          "samples": 180,
+          "p50": 47.893,
+          "p95": 62.46,
+          "p99": 85.889,
+          "max": 99.784
+        }
+      },
+      "conditional_latency_us": {
+        "middle_decile_means": {
+          "ofdm": 116.37533333333333,
+          "phy": 156.96588888888888,
+          "total": 273.3412222222222
+        },
+        "slowest_decile_means": {
+          "ofdm": 146.01305555555555,
+          "phy": 182.77894444444445,
+          "total": 328.792
+        }
+      },
+      "minimum_us": 258.096,
+      "delay_disagreements": 0,
+      "harq_diagnostic_digest": "c81d5096b981accb",
+      "under_250": 0,
+      "under_500": 180,
+      "run_id": "maintenance_20261122_125220_2270932/wave44",
+      "arm": "wave44",
+      "config": {
+        "prb": 273,
+        "mhz": 100,
+        "Qm": 8,
+        "C": 34,
+        "Z": 384,
+        "I_max": 8,
+        "layers": 1,
+        "rx": 4,
+        "seed": 7,
+        "snr_db": 40,
+        "cpu_policy_khz": 3500000,
+        "ul_carrier_hz": 3649140000,
+        "dl_carrier_hz": 3649140000,
+        "mu": 1,
+        "fft": 4096,
+        "aal_scale": "AVX512",
+        "iq_and_tx_sha256": "734e5d3391de56c9b74666e89086da102dbd649a2c65b2b5d9a621636b38a9a5"
+      },
+      "cores": "CPU0 caller, DPDK list 0\u20131; RX helpers CPUs 1\u20133",
+      "unit": "us",
+      "scope": "single request, OFDM and gNB receive service",
+      "samples": 180,
+      "p50": 273.437,
+      "p95": 325.273,
+      "p99": 392.06,
+      "max": 439.639,
+      "timing": {
+        "total": {
+          "samples": 180,
+          "p50": 273.437,
+          "p95": 325.273,
+          "p99": 392.06,
+          "max": 439.639
+        },
+        "ofdm": {
+          "samples": 180,
+          "p50": 116.755,
+          "p95": 146.394,
+          "p99": 175.11,
+          "max": 205.194
+        },
+        "phy": {
+          "samples": 180,
+          "p50": 156.397,
+          "p95": 178.478,
+          "p99": 227.688,
+          "max": 234.445
+        }
+      },
+      "stage_means_us_including_warmup": {
+        "ULSCH channel estimation time": 23.75,
+        "RX PUSCH Symbol Processing time": 21.85,
+        "ULSCH total decoding time": 61.04
+      },
+      "power_w": 38.983061110649956,
+      "power_scope": "package RAPL over whole replay process including TX and channel sim",
+      "effective_active_ghz": {
+        "0": 3.4919851191550966,
+        "1": 3.4905863826702217,
+        "2": 3.491614423603007,
+        "3": 3.4913330053465357
+      },
+      "reused_mbatches": 199,
+      "direct_harq_cb": 6800,
+      "worker_calls": [
+        1600,
+        1600,
+        1600,
+        1600
+      ],
+      "crc_errors": 0,
+      "tb_mismatches": 0,
+      "coded_bit_errors": 0,
+      "quality_tbs": 200,
+      "coded_bits": 60278400,
+      "fp16_dispatch": [
+        11200,
+        800,
+        2400
+      ],
+      "under_300": 168
+    },
+    {
+      "pipeline": {
+        "symbols_per_batch": 7,
+        "groups_per_slot": 2,
+        "lookahead_order_verified": true
+      },
+      "vrb2_fft_stage_us": {
+        "pack_ns": {
+          "samples": 180,
+          "p50": 40.686,
+          "p95": 44.252,
+          "p99": 55.881,
+          "max": 74.74
+        },
+        "queue_ns": {
+          "samples": 180,
+          "p50": 23.096,
+          "p95": 28.155,
+          "p99": 32.115,
+          "max": 44.004
+        },
+        "combine_ns": {
+          "samples": 180,
+          "p50": 44.135,
+          "p95": 50.71,
+          "p99": 79.311,
+          "max": 83.32
+        }
+      },
+      "conditional_latency_us": {
+        "middle_decile_means": {
+          "ofdm": 115.35444444444444,
+          "phy": 157.34605555555555,
+          "total": 272.7005
+        },
+        "slowest_decile_means": {
+          "ofdm": 139.80927777777777,
+          "phy": 186.23883333333333,
+          "total": 326.0481111111111
+        }
+      },
+      "minimum_us": 250.463,
+      "delay_disagreements": 0,
+      "harq_diagnostic_digest": "c81d5096b981accb",
+      "under_250": 0,
+      "under_500": 180,
+      "run_id": "maintenance_20261122_125220_2270932/wave74",
+      "arm": "wave74",
+      "config": {
+        "prb": 273,
+        "mhz": 100,
+        "Qm": 8,
+        "C": 34,
+        "Z": 384,
+        "I_max": 8,
+        "layers": 1,
+        "rx": 4,
+        "seed": 7,
+        "snr_db": 40,
+        "cpu_policy_khz": 3500000,
+        "ul_carrier_hz": 3649140000,
+        "dl_carrier_hz": 3649140000,
+        "mu": 1,
+        "fft": 4096,
+        "aal_scale": "AVX512",
+        "iq_and_tx_sha256": "734e5d3391de56c9b74666e89086da102dbd649a2c65b2b5d9a621636b38a9a5"
+      },
+      "cores": "CPU0 caller, DPDK list 0\u20131; RX helpers CPUs 1\u20133",
+      "unit": "us",
+      "scope": "single request, OFDM and gNB receive service",
+      "samples": 180,
+      "p50": 272.531,
+      "p95": 297.2,
+      "p99": 446.428,
+      "max": 448.573,
+      "timing": {
+        "total": {
+          "samples": 180,
+          "p50": 272.531,
+          "p95": 297.2,
+          "p99": 446.428,
+          "max": 448.573
+        },
+        "ofdm": {
+          "samples": 180,
+          "p50": 115.711,
+          "p95": 129.302,
+          "p99": 171.022,
+          "max": 213.296
+        },
+        "phy": {
+          "samples": 180,
+          "p50": 156.614,
+          "p95": 170.512,
+          "p99": 274.974,
+          "max": 277.551
+        }
+      },
+      "stage_means_us_including_warmup": {
+        "ULSCH channel estimation time": 23.17,
+        "RX PUSCH Symbol Processing time": 22.32,
+        "ULSCH total decoding time": 60.6
+      },
+      "power_w": 39.10372227888367,
+      "power_scope": "package RAPL over whole replay process including TX and channel sim",
+      "effective_active_ghz": {
+        "0": 3.4928620858808688,
+        "1": 3.49231489215974,
+        "2": 3.493164374562741,
+        "3": 3.4931643415242957
+      },
+      "reused_mbatches": 199,
+      "direct_harq_cb": 6800,
+      "worker_calls": [
+        1200,
+        1200,
+        1200,
+        1200
+      ],
+      "crc_errors": 0,
+      "tb_mismatches": 0,
+      "coded_bit_errors": 0,
+      "quality_tbs": 200,
+      "coded_bits": 60278400,
+      "fp16_dispatch": [
+        11200,
+        800,
+        2400
+      ],
+      "under_300": 171
+    },
+    {
+      "pipeline": {},
+      "vrb2_fft_stage_us": {
+        "pack_ns": {
+          "samples": 180,
+          "p50": 40.365,
+          "p95": 43.819,
+          "p99": 57.324,
+          "max": 66.567
+        },
+        "queue_ns": {
+          "samples": 180,
+          "p50": 45.503,
+          "p95": 50.127,
+          "p99": 58.733,
+          "max": 71.409
+        },
+        "combine_ns": {
+          "samples": 180,
+          "p50": 41.739,
+          "p95": 47.943,
+          "p99": 61.202,
+          "max": 64.671
+        }
+      },
+      "conditional_latency_us": {
+        "middle_decile_means": {
+          "ofdm": 131.62316666666666,
+          "phy": 157.29677777777778,
+          "total": 288.91994444444447
+        },
+        "slowest_decile_means": {
+          "ofdm": 149.39711111111112,
+          "phy": 175.74466666666666,
+          "total": 325.14177777777775
+        }
+      },
+      "minimum_us": 266.28,
+      "delay_disagreements": 0,
+      "harq_diagnostic_digest": "c81d5096b981accb",
+      "under_250": 0,
+      "under_500": 180,
+      "run_id": "maintenance_20261122_125220_2270932/base4",
+      "arm": "base4",
+      "config": {
+        "prb": 273,
+        "mhz": 100,
+        "Qm": 8,
+        "C": 34,
+        "Z": 384,
+        "I_max": 8,
+        "layers": 1,
+        "rx": 4,
+        "seed": 7,
+        "snr_db": 40,
+        "cpu_policy_khz": 3500000,
+        "ul_carrier_hz": 3649140000,
+        "dl_carrier_hz": 3649140000,
+        "mu": 1,
+        "fft": 4096,
+        "aal_scale": "AVX512",
+        "iq_and_tx_sha256": "734e5d3391de56c9b74666e89086da102dbd649a2c65b2b5d9a621636b38a9a5"
+      },
+      "cores": "CPU0 caller, DPDK list 0\u20131; RX helpers CPUs 1\u20133",
+      "unit": "us",
+      "scope": "single request, OFDM and gNB receive service",
+      "samples": 180,
+      "p50": 288.992,
+      "p95": 308.211,
+      "p99": 375.318,
+      "max": 413.345,
+      "timing": {
+        "total": {
+          "samples": 180,
+          "p50": 288.992,
+          "p95": 308.211,
+          "p99": 375.318,
+          "max": 413.345
+        },
+        "ofdm": {
+          "samples": 180,
+          "p50": 130.784,
+          "p95": 142.855,
+          "p99": 174.404,
+          "max": 206.904
+        },
+        "phy": {
+          "samples": 180,
+          "p50": 156.795,
+          "p95": 166.628,
+          "p99": 206.441,
+          "max": 227.353
+        }
+      },
+      "stage_means_us_including_warmup": {
+        "ULSCH channel estimation time": 23.18,
+        "RX PUSCH Symbol Processing time": 22.12,
+        "ULSCH total decoding time": 60.68
+      },
+      "power_w": 39.189925020841336,
+      "power_scope": "package RAPL over whole replay process including TX and channel sim",
+      "effective_active_ghz": {
+        "0": 3.493244189954623,
+        "1": 3.4931721225888044,
+        "2": 3.4941144278399348,
+        "3": 3.4937334519669685
+      },
+      "reused_mbatches": 199,
+      "direct_harq_cb": 6800,
+      "worker_calls": [
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "crc_errors": 0,
+      "tb_mismatches": 0,
+      "coded_bit_errors": 0,
+      "quality_tbs": 200,
+      "coded_bits": 60278400,
+      "fp16_dispatch": [
+        11200,
+        800,
+        2400
+      ],
+      "under_300": 166
+    },
+    {
+      "pipeline": {
+        "symbols_per_batch": 2,
+        "groups_per_slot": 7,
+        "lookahead_order_verified": true
+      },
+      "vrb2_fft_stage_us": {
+        "pack_ns": {
+          "samples": 180,
+          "p50": 40.829,
+          "p95": 52.473,
+          "p99": 84.96,
+          "max": 85.7
+        },
+        "queue_ns": {
+          "samples": 180,
+          "p50": 10.837,
+          "p95": 14.047,
+          "p99": 16.856,
+          "max": 18.03
+        },
+        "combine_ns": {
+          "samples": 180,
+          "p50": 53.46,
+          "p95": 73.586,
+          "p99": 99.793,
+          "max": 100.488
+        }
+      },
+      "conditional_latency_us": {
+        "middle_decile_means": {
+          "ofdm": 114.67794444444445,
+          "phy": 158.3248888888889,
+          "total": 273.00283333333334
+        },
+        "slowest_decile_means": {
+          "ofdm": 160.96933333333334,
+          "phy": 186.83066666666667,
+          "total": 347.8
+        }
+      },
+      "minimum_us": 250.084,
+      "delay_disagreements": 0,
+      "harq_diagnostic_digest": "c81d5096b981accb",
+      "under_250": 0,
+      "under_500": 180,
+      "run_id": "maintenance_20261122_125220_2270932/ahead24",
+      "arm": "ahead24",
+      "config": {
+        "prb": 273,
+        "mhz": 100,
+        "Qm": 8,
+        "C": 34,
+        "Z": 384,
+        "I_max": 8,
+        "layers": 1,
+        "rx": 4,
+        "seed": 7,
+        "snr_db": 40,
+        "cpu_policy_khz": 3500000,
+        "ul_carrier_hz": 3649140000,
+        "dl_carrier_hz": 3649140000,
+        "mu": 1,
+        "fft": 4096,
+        "aal_scale": "AVX512",
+        "iq_and_tx_sha256": "734e5d3391de56c9b74666e89086da102dbd649a2c65b2b5d9a621636b38a9a5"
+      },
+      "cores": "CPU0 caller, DPDK list 0\u20131; RX helpers CPUs 1\u20133",
+      "unit": "us",
+      "scope": "single request, OFDM and gNB receive service",
+      "samples": 180,
+      "p50": 273.065,
+      "p95": 322.159,
+      "p99": 442.385,
+      "max": 447.812,
+      "timing": {
+        "total": {
+          "samples": 180,
+          "p50": 273.065,
+          "p95": 322.159,
+          "p99": 442.385,
+          "max": 447.812
+        },
+        "ofdm": {
+          "samples": 180,
+          "p50": 115.088,
+          "p95": 146.562,
+          "p99": 217.962,
+          "max": 218.287
+        },
+        "phy": {
+          "samples": 180,
+          "p50": 157.588,
+          "p95": 176.562,
+          "p99": 230.168,
+          "max": 230.38
+        }
+      },
+      "stage_means_us_including_warmup": {
+        "ULSCH channel estimation time": 23.65,
+        "RX PUSCH Symbol Processing time": 23.52,
+        "ULSCH total decoding time": 61.42
+      },
+      "power_w": 39.38801137279254,
+      "power_scope": "package RAPL over whole replay process including TX and channel sim",
+      "effective_active_ghz": {
+        "0": 3.488443287875733,
+        "1": 3.4841913353752423,
+        "2": 3.4857495237353033,
+        "3": 3.485885955372445
+      },
+      "reused_mbatches": 199,
+      "direct_harq_cb": 6800,
+      "worker_calls": [
+        2200,
+        2200,
+        2200,
+        2200
+      ],
+      "crc_errors": 0,
+      "tb_mismatches": 0,
+      "coded_bit_errors": 0,
+      "quality_tbs": 200,
+      "coded_bits": 60278400,
+      "fp16_dispatch": [
+        11200,
+        800,
+        2400
+      ],
+      "under_300": 167
+    },
+    {
+      "pipeline": {
+        "symbols_per_batch": 4,
+        "groups_per_slot": 4,
+        "lookahead_order_verified": true
+      },
+      "vrb2_fft_stage_us": {
+        "pack_ns": {
+          "samples": 180,
+          "p50": 27.676,
+          "p95": 34.4,
+          "p99": 56.586,
+          "max": 57.095
+        },
+        "queue_ns": {
+          "samples": 180,
+          "p50": 6.869,
+          "p95": 9.346,
+          "p99": 14.491,
+          "max": 14.565
+        },
+        "combine_ns": {
+          "samples": 180,
+          "p50": 62.522,
+          "p95": 76.636,
+          "p99": 120.238,
+          "max": 125.326
+        }
+      },
+      "conditional_latency_us": {
+        "middle_decile_means": {
+          "ofdm": 106.66038888888889,
+          "phy": 157.18916666666667,
+          "total": 263.8495555555555
+        },
+        "slowest_decile_means": {
+          "ofdm": 138.44105555555555,
+          "phy": 194.02638888888887,
+          "total": 332.4674444444444
+        }
+      },
+      "minimum_us": 243.913,
+      "delay_disagreements": 0,
+      "harq_diagnostic_digest": "c81d5096b981accb",
+      "under_250": 5,
+      "under_500": 179,
+      "run_id": "maintenance_20261122_125220_2270932/mix44",
+      "arm": "mix44",
+      "config": {
+        "prb": 273,
+        "mhz": 100,
+        "Qm": 8,
+        "C": 34,
+        "Z": 384,
+        "I_max": 8,
+        "layers": 1,
+        "rx": 4,
+        "seed": 7,
+        "snr_db": 40,
+        "cpu_policy_khz": 3500000,
+        "ul_carrier_hz": 3649140000,
+        "dl_carrier_hz": 3649140000,
+        "mu": 1,
+        "fft": 4096,
+        "aal_scale": "AVX512",
+        "iq_and_tx_sha256": "734e5d3391de56c9b74666e89086da102dbd649a2c65b2b5d9a621636b38a9a5"
+      },
+      "cores": "CPU0 caller, DPDK list 0\u20131; RX helpers CPUs 1\u20133",
+      "unit": "us",
+      "scope": "single request, OFDM and gNB receive service",
+      "samples": 180,
+      "p50": 263.695,
+      "p95": 292.13,
+      "p99": 432.03,
+      "max": 528.699,
+      "timing": {
+        "total": {
+          "samples": 180,
+          "p50": 263.695,
+          "p95": 292.13,
+          "p99": 432.03,
+          "max": 528.699
+        },
+        "ofdm": {
+          "samples": 180,
+          "p50": 106.773,
+          "p95": 125.986,
+          "p99": 195.515,
+          "max": 196.558
+        },
+        "phy": {
+          "samples": 180,
+          "p50": 156.77,
+          "p95": 178.328,
+          "p99": 281.247,
+          "max": 333.662
+        }
+      },
+      "stage_means_us_including_warmup": {
+        "ULSCH channel estimation time": 23.86,
+        "RX PUSCH Symbol Processing time": 22.44,
+        "ULSCH total decoding time": 61.3
+      },
+      "power_w": 39.14937031600677,
+      "power_scope": "package RAPL over whole replay process including TX and channel sim",
+      "effective_active_ghz": {
+        "0": 3.4912771810704673,
+        "1": 3.4906444184011525,
+        "2": 3.4915278544208928,
+        "3": 3.4915468940067615
+      },
+      "reused_mbatches": 199,
+      "direct_harq_cb": 6800,
+      "worker_calls": [
+        1800,
+        1800,
+        1800,
+        1800
+      ],
+      "crc_errors": 0,
+      "tb_mismatches": 0,
+      "coded_bit_errors": 0,
+      "quality_tbs": 200,
+      "coded_bits": 60278400,
+      "fp16_dispatch": [
+        11200,
+        800,
+        2400
+      ],
+      "under_300": 171
+    },
+    {
+      "pipeline": {
+        "symbols_per_batch": 7,
+        "groups_per_slot": 2,
+        "lookahead_order_verified": true
+      },
+      "vrb2_fft_stage_us": {
+        "pack_ns": {
+          "samples": 180,
+          "p50": 44.77,
+          "p95": 49.474,
+          "p99": 67.561,
+          "max": 72.697
+        },
+        "queue_ns": {
+          "samples": 180,
+          "p50": 6.761,
+          "p95": 9.59,
+          "p99": 12.032,
+          "max": 13.082
+        },
+        "combine_ns": {
+          "samples": 180,
+          "p50": 44.977,
+          "p95": 51.478,
+          "p99": 81.203,
+          "max": 92.52
+        }
+      },
+      "conditional_latency_us": {
+        "middle_decile_means": {
+          "ofdm": 104.46466666666666,
+          "phy": 157.80533333333332,
+          "total": 262.27
+        },
+        "slowest_decile_means": {
+          "ofdm": 123.61638888888889,
+          "phy": 177.78033333333335,
+          "total": 301.3967222222222
+        }
+      },
+      "minimum_us": 240.639,
+      "delay_disagreements": 0,
+      "harq_diagnostic_digest": "c81d5096b981accb",
+      "under_250": 10,
+      "under_500": 180,
+      "run_id": "maintenance_20261122_125220_2270932/mix74",
+      "arm": "mix74",
+      "config": {
+        "prb": 273,
+        "mhz": 100,
+        "Qm": 8,
+        "C": 34,
+        "Z": 384,
+        "I_max": 8,
+        "layers": 1,
+        "rx": 4,
+        "seed": 7,
+        "snr_db": 40,
+        "cpu_policy_khz": 3500000,
+        "ul_carrier_hz": 3649140000,
+        "dl_carrier_hz": 3649140000,
+        "mu": 1,
+        "fft": 4096,
+        "aal_scale": "AVX512",
+        "iq_and_tx_sha256": "734e5d3391de56c9b74666e89086da102dbd649a2c65b2b5d9a621636b38a9a5"
+      },
+      "cores": "CPU0 caller, DPDK list 0\u20131; RX helpers CPUs 1\u20133",
+      "unit": "us",
+      "scope": "single request, OFDM and gNB receive service",
+      "samples": 180,
+      "p50": 262.293,
+      "p95": 276.565,
+      "p99": 409.714,
+      "max": 438.417,
+      "timing": {
+        "total": {
+          "samples": 180,
+          "p50": 262.293,
+          "p95": 276.565,
+          "p99": 409.714,
+          "max": 438.417
+        },
+        "ofdm": {
+          "samples": 180,
+          "p50": 104.586,
+          "p95": 113.637,
+          "p99": 163.877,
+          "max": 182.015
+        },
+        "phy": {
+          "samples": 180,
+          "p50": 157.223,
+          "p95": 167.838,
+          "p99": 227.699,
+          "max": 274.54
+        }
+      },
+      "stage_means_us_including_warmup": {
+        "ULSCH channel estimation time": 23.71,
+        "RX PUSCH Symbol Processing time": 22.47,
+        "ULSCH total decoding time": 60.59
+      },
+      "power_w": 39.200442698048235,
+      "power_scope": "package RAPL over whole replay process including TX and channel sim",
+      "effective_active_ghz": {
+        "0": 3.4925770840777086,
+        "1": 3.4922230903396447,
+        "2": 3.4927516617023087,
+        "3": 3.492686662818694
+      },
+      "reused_mbatches": 199,
+      "direct_harq_cb": 6800,
+      "worker_calls": [
+        1400,
+        1400,
+        1400,
+        1400
+      ],
+      "crc_errors": 0,
+      "tb_mismatches": 0,
+      "coded_bit_errors": 0,
+      "quality_tbs": 200,
+      "coded_bits": 60278400,
+      "fp16_dispatch": [
+        11200,
+        800,
+        2400
+      ],
+      "under_300": 175
+    }
+  ],
+  "summary": {
+    "base": {
+      "p50": 290.6825,
+      "p95": 312.16200000000003,
+      "p99": 401.2445,
+      "per_run": [
+        {
+          "arm": "base1",
+          "p50": 291.005,
+          "p95": 382.115,
+          "p99": 424.702,
+          "under_300": 144
+        },
+        {
+          "arm": "base2",
+          "p50": 290.36,
+          "p95": 305.098,
+          "p99": 377.787,
+          "under_300": 155
+        },
+        {
+          "arm": "base3",
+          "p50": 291.235,
+          "p95": 316.113,
+          "p99": 468.253,
+          "under_300": 153
+        },
+        {
+          "arm": "base4",
+          "p50": 288.992,
+          "p95": 308.211,
+          "p99": 375.318,
+          "under_300": 166
+        }
+      ],
+      "fft_front_p95": 146.543,
+      "max": 520.092,
+      "min": 266.28,
+      "tail_source": {
+        "ofdm": 22.862750000000013,
+        "phy": 32.835430555555554,
+        "total": 55.69818055555555
+      },
+      "power_w_process": 39.20371650343355,
+      "under_500": 719,
+      "under_250": 0,
+      "delay_disagreements": 0,
+      "CPU0_active_GHz_process": 3.492976013957706,
+      "under_300": 618,
+      "phases": {
+        "ofdm": 131.261,
+        "phy": 157.38
+      },
+      "stage_means": {
+        "ULSCH channel estimation time": 23.41,
+        "RX PUSCH Symbol Processing time": 22.145,
+        "ULSCH total decoding time": 60.739999999999995
+      }
+    },
+    "wave7": {
+      "p50": 272.68899999999996,
+      "p95": 297.144,
+      "p99": 418.7285,
+      "per_run": [
+        {
+          "arm": "wave71",
+          "p50": 271.682,
+          "p95": 314.451,
+          "p99": 369.128,
+          "under_300": 169
+        },
+        {
+          "arm": "wave72",
+          "p50": 272.847,
+          "p95": 297.088,
+          "p99": 391.029,
+          "under_300": 171
+        },
+        {
+          "arm": "wave73",
+          "p50": 276.016,
+          "p95": 292.033,
+          "p99": 461.29,
+          "under_300": 174
+        },
+        {
+          "arm": "wave74",
+          "p50": 272.531,
+          "p95": 297.2,
+          "p99": 446.428,
+          "under_300": 171
+        }
+      ],
+      "fft_front_p95": 131.743,
+      "max": 521.276,
+      "min": 250.395,
+      "tail_source": {
+        "ofdm": 22.373083333333334,
+        "phy": 27.79761111111111,
+        "total": 50.17069444444445
+      },
+      "power_w_process": 39.21734119953078,
+      "under_500": 719,
+      "under_250": 0,
+      "delay_disagreements": 0,
+      "CPU0_active_GHz_process": 3.492807443119886,
+      "under_300": 685,
+      "phases": {
+        "ofdm": 115.8445,
+        "phy": 156.921
+      },
+      "stage_means": {
+        "ULSCH channel estimation time": 23.345,
+        "RX PUSCH Symbol Processing time": 22.395,
+        "ULSCH total decoding time": 60.644999999999996
+      }
+    },
+    "wave4": {
+      "p50": 274.7685,
+      "p95": 312.9845,
+      "p99": 442.59749999999997,
+      "per_run": [
+        {
+          "arm": "wave41",
+          "p50": 274.296,
+          "p95": 300.474,
+          "p99": 387.9,
+          "under_300": 170
+        },
+        {
+          "arm": "wave42",
+          "p50": 275.241,
+          "p95": 314.283,
+          "p99": 493.135,
+          "under_300": 169
+        },
+        {
+          "arm": "wave43",
+          "p50": 275.682,
+          "p95": 311.686,
+          "p99": 501.543,
+          "under_300": 170
+        },
+        {
+          "arm": "wave44",
+          "p50": 273.437,
+          "p95": 325.273,
+          "p99": 392.06,
+          "under_300": 168
+        }
+      ],
+      "fft_front_p95": 135.30900000000003,
+      "max": 615.822,
+      "min": 253.126,
+      "tail_source": {
+        "ofdm": 25.998347222222225,
+        "phy": 35.34748611111111,
+        "total": 61.34583333333332
+      },
+      "power_w_process": 39.098172536083744,
+      "under_500": 717,
+      "under_250": 0,
+      "delay_disagreements": 0,
+      "CPU0_active_GHz_process": 3.491995549693347,
+      "under_300": 677,
+      "phases": {
+        "ofdm": 117.4625,
+        "phy": 156.67649999999998
+      },
+      "stage_means": {
+        "ULSCH channel estimation time": 23.52,
+        "RX PUSCH Symbol Processing time": 22.07,
+        "ULSCH total decoding time": 60.635000000000005
+      }
+    },
+    "mix7": {
+      "p50": 261.8845,
+      "p95": 277.7335,
+      "p99": 405.3395,
+      "per_run": [
+        {
+          "arm": "mix71",
+          "p50": 261.476,
+          "p95": 273.723,
+          "p99": 326.151,
+          "under_300": 174
+        },
+        {
+          "arm": "mix72",
+          "p50": 264.052,
+          "p95": 302.107,
+          "p99": 403.472,
+          "under_300": 170
+        },
+        {
+          "arm": "mix73",
+          "p50": 260.294,
+          "p95": 278.902,
+          "p99": 407.207,
+          "under_300": 174
+        },
+        {
+          "arm": "mix74",
+          "p50": 262.293,
+          "p95": 276.565,
+          "p99": 409.714,
+          "under_300": 175
+        }
+      ],
+      "fft_front_p95": 115.6455,
+      "max": 438.417,
+      "min": 239.529,
+      "tail_source": {
+        "ofdm": 19.886972222222223,
+        "phy": 20.612458333333336,
+        "total": 40.49943055555556
+      },
+      "power_w_process": 39.20107173186753,
+      "under_500": 720,
+      "under_250": 34,
+      "delay_disagreements": 0,
+      "CPU0_active_GHz_process": 3.492630994159901,
+      "under_300": 693,
+      "phases": {
+        "ofdm": 104.0825,
+        "phy": 157.0005
+      },
+      "stage_means": {
+        "ULSCH channel estimation time": 23.625,
+        "RX PUSCH Symbol Processing time": 22.314999999999998,
+        "ULSCH total decoding time": 60.480000000000004
+      }
+    },
+    "mix4": {
+      "p50": 264.563,
+      "p95": 295.7255,
+      "p99": 398.91549999999995,
+      "per_run": [
+        {
+          "arm": "mix41",
+          "p50": 264.556,
+          "p95": 278.052,
+          "p99": 361.41,
+          "under_300": 176
+        },
+        {
+          "arm": "mix42",
+          "p50": 265.657,
+          "p95": 321.528,
+          "p99": 498.794,
+          "under_300": 169
+        },
+        {
+          "arm": "mix43",
+          "p50": 264.57,
+          "p95": 299.321,
+          "p99": 365.801,
+          "under_300": 171
+        },
+        {
+          "arm": "mix44",
+          "p50": 263.695,
+          "p95": 292.13,
+          "p99": 432.03,
+          "under_300": 171
+        }
+      ],
+      "fft_front_p95": 123.91900000000001,
+      "max": 585.859,
+      "min": 243.639,
+      "tail_source": {
+        "ofdm": 28.385347222222215,
+        "phy": 31.11047222222222,
+        "total": 59.49581944444445
+      },
+      "power_w_process": 39.19685605054356,
+      "under_500": 718,
+      "under_250": 16,
+      "delay_disagreements": 0,
+      "CPU0_active_GHz_process": 3.4914595907873265,
+      "under_300": 687,
+      "phases": {
+        "ofdm": 106.8085,
+        "phy": 157.29399999999998
+      },
+      "stage_means": {
+        "ULSCH channel estimation time": 23.58,
+        "RX PUSCH Symbol Processing time": 22.585,
+        "ULSCH total decoding time": 60.835
+      }
+    },
+    "ahead2": {
+      "p50": 272.738,
+      "p95": 327.197,
+      "p99": 442.71349999999995,
+      "per_run": [
+        {
+          "arm": "ahead21",
+          "p50": 273.239,
+          "p95": 360.619,
+          "p99": 443.042,
+          "under_300": 161
+        },
+        {
+          "arm": "ahead22",
+          "p50": 272.411,
+          "p95": 320.246,
+          "p99": 366.9,
+          "under_300": 166
+        },
+        {
+          "arm": "ahead23",
+          "p50": 271.631,
+          "p95": 332.235,
+          "p99": 455.115,
+          "under_300": 166
+        },
+        {
+          "arm": "ahead24",
+          "p50": 273.065,
+          "p95": 322.159,
+          "p99": 442.385,
+          "under_300": 167
+        }
+      ],
+      "fft_front_p95": 140.483,
+      "max": 548.224,
+      "min": 247.008,
+      "tail_source": {
+        "ofdm": 37.13795833333334,
+        "phy": 41.16620833333332,
+        "total": 78.30416666666667
+      },
+      "power_w_process": 39.139661489876005,
+      "under_500": 718,
+      "under_250": 2,
+      "delay_disagreements": 0,
+      "CPU0_active_GHz_process": 3.492156522297644,
+      "under_300": 660,
+      "phases": {
+        "ofdm": 114.83099999999999,
+        "phy": 157.316
+      },
+      "stage_means": {
+        "ULSCH channel estimation time": 23.685,
+        "RX PUSCH Symbol Processing time": 23.055,
+        "ULSCH total decoding time": 61.035
+      }
+    }
+  },
+  "diagnostic": {
+    "trace7": {
+      "transitions": 180,
+      "next_batch_completions_observed_across_combine": 180
+    },
+    "trace4": {
+      "transitions": 540,
+      "next_batch_completions_observed_across_combine": 540
+    }
+  }
+}

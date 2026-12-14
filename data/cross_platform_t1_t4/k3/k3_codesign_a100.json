@@ -1,0 +1,26 @@
+{"cpu": 8, "vlen_bits": 1024, "clock_ghz": 1.80,
+  "alu_peak": {"fp32_gflops": 52.19, "fp32_fpc": 29.00, "zvfh_fp16_gflops": 115.19, "zvfh_fp16_fpc": 63.99, "zvfbfwma_bf16_gflops": 28.66, "zvfbfwma_bf16_fpc": 15.92, "int8_gops": 115.19, "int8_opc": 64.00},
+  "projections_100mhz_39312re_m8_tiled_us": {
+    "MIMO_4x4_M8_K8": {"fp32": 227.12, "zvfh_fp16": 118.40, "zvfbfwma_bf16": 358.34, "int8": 108.80},
+    "MIMO_8x8_M16_K16": {"fp32": 835.00, "zvfh_fp16": 422.30, "zvfbfwma_bf16": 1353.27, "int8": 364.71},
+    "MIMO_16x16_M32_K32": {"fp32": 3192.79, "zvfh_fp16": 1612.41, "zvfbfwma_bf16": 5285.08, "int8": 1286.09},
+    "mMIMO_64x16_M32_K128": {"fp32": 12374.60, "zvfh_fp16": 6267.27, "zvfbfwma_bf16": 20753.36, "int8": 4914.00}
+  },
+  "e4_ai_portability_cliff_us": {"c1_vla_vfredusum_16x16": 3259.57, "c1_tile_m8_16x16": 76.75, "c2_vrgather_m4_gelu_32k": 76.21, "c2_poly_zvfh_gelu_32k": 6.88, "c4_strided_vlse16_16x16": 194.53},
+  "e3_neural_demapper_20mhz_7200re_us": {
+    "compact_8_32_8_fp16_1c_tcm": 149.46, "compact_8_32_8_fp16_1c_dram": 143.96, "compact_8_32_8_fp16_4c_tcm": 40.21,
+    "wide_16_64_64_8_fp16_1c_tcm": 1659.04, "wide_16_64_64_8_fp16_1c_dram": 1531.04, "wide_16_64_64_8_fp16_4c_tcm": 441.12,
+    "wide_16_64_64_8_int8_1c_tcm": 1306.08, "wide_16_64_64_8_int8_4c_tcm": 348.29
+  },
+  "e1_unconfounded_cotenancy_400slots_us": {
+    "dram_solo": {"p50": 472.79, "p99": 490.46, "max": 524.00},
+    "dram_plus_3ai": {"p50": 696.62, "p99": 743.58, "max": 756.96},
+    "tcm_solo": {"p50": 241.88, "p99": 251.25, "max": 258.08},
+    "tcm_shared_bank_plus_3ai": {"p50": 241.96, "p99": 249.83, "max": 252.79},
+    "tcm_disjoint_bank_plus_3ai": {"p50": 241.96, "p99": 250.04, "max": 253.96}
+  },
+  "e2_slot_slack_harvesting_1000slots": {
+    "load_20mhz_equiv": {"phy_p50_us": 248.08, "phy_p99_us": 248.33, "phy_max_us": 280.79, "deadline_misses_of_1000": 0, "harvested_chunks_640re": 15941, "samecore_slack_ai_gflops": 20.90, "samecore_demap20m_infs_per_s": 2834.2},
+    "load_40mhz_equiv": {"phy_p50_us": 397.17, "phy_p99_us": 404.58, "phy_max_us": 456.62, "deadline_misses_of_1000": 0, "harvested_chunks_640re": 4871, "samecore_slack_ai_gflops": 6.38, "samecore_demap20m_infs_per_s": 866.0}
+  }
+}

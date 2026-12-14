@@ -1,0 +1,5511 @@
+{
+  "bailey_fft": {
+    "audited_elf_sha256": "5024bc22f7b3046ec13658c213e102780a2c8e54451be5f5124c462bef1e8b4f",
+    "disassembly_sha256": "a68cee3a0b7635977078fe3ffae3617fead074fa824ced9566af87ba3f69370c",
+    "counted_static_operations": 14,
+    "spills": 14,
+    "saves": 0,
+    "explicit_stores": 0,
+    "operations": [
+      {
+        "pc": "0x706",
+        "encoding": "0x02810027",
+        "function": "transpose_32x32",
+        "operands": "v0,(sp)",
+        "stack_offset_bytes": 0,
+        "reload_pc": "0x762",
+        "reload_operands": "v26,(sp)",
+        "classification": "hot_automatic_vector_spill",
+        "control_flow": "body"
+      },
+      {
+        "pc": "0x7f6",
+        "encoding": "0x02810027",
+        "function": "transpose_32x32",
+        "operands": "v0,(sp)",
+        "stack_offset_bytes": 0,
+        "reload_pc": "0x80e",
+        "reload_operands": "v20,(sp)",
+        "classification": "hot_automatic_vector_spill",
+        "control_flow": "body"
+      },
+      {
+        "pc": "0x864",
+        "encoding": "0x02810027",
+        "function": "transpose_32x32",
+        "operands": "v0,(sp)",
+        "stack_offset_bytes": 0,
+        "reload_pc": "0x888",
+        "reload_operands": "v15,(sp)",
+        "classification": "hot_automatic_vector_spill",
+        "control_flow": "body"
+      },
+      {
+        "pc": "0xbac",
+        "encoding": "0x028100a7",
+        "function": "fft16_half",
+        "operands": "v1,(sp)",
+        "stack_offset_bytes": 0,
+        "reload_pc": "0xbdc",
+        "reload_operands": "v16,(sp)",
+        "classification": "hot_automatic_vector_spill",
+        "control_flow": "body"
+      },
+      {
+        "pc": "0xbc4",
+        "encoding": "0x02860e27",
+        "function": "fft16_half",
+        "operands": "v28,(a2)",
+        "stack_offset_bytes": 128,
+        "reload_pc": "0xd26",
+        "reload_operands": "v24,(a1)",
+        "classification": "hot_automatic_vector_spill",
+        "control_flow": "body"
+      },
+      {
+        "pc": "0xbca",
+        "encoding": "0x02860ca7",
+        "function": "fft16_half",
+        "operands": "v25,(a2)",
+        "stack_offset_bytes": 256,
+        "reload_pc": "0xd48",
+        "reload_operands": "v27,(a1)",
+        "classification": "hot_automatic_vector_spill",
+        "control_flow": "body"
+      },
+      {
+        "pc": "0xbe0",
+        "encoding": "0x02860ca7",
+        "function": "fft16_half",
+        "operands": "v25,(a2)",
+        "stack_offset_bytes": 384,
+        "reload_pc": "0xcc2",
+        "reload_operands": "v22,(a1)",
+        "classification": "hot_automatic_vector_spill",
+        "control_flow": "body"
+      },
+      {
+        "pc": "0xc56",
+        "encoding": "0x028608a7",
+        "function": "fft16_half",
+        "operands": "v17,(a2)",
+        "stack_offset_bytes": 640,
+        "reload_pc": "0xd4e",
+        "reload_operands": "v28,(a1)",
+        "classification": "hot_automatic_vector_spill",
+        "control_flow": "body"
+      },
+      {
+        "pc": "0xc64",
+        "encoding": "0x02860b27",
+        "function": "fft16_half",
+        "operands": "v22,(a2)",
+        "stack_offset_bytes": 768,
+        "reload_pc": "0xd5c",
+        "reload_operands": "v30,(a1)",
+        "classification": "hot_automatic_vector_spill",
+        "control_flow": "body"
+      },
+      {
+        "pc": "0xcce",
+        "encoding": "0x02810aa7",
+        "function": "fft16_half",
+        "operands": "v21,(sp)",
+        "stack_offset_bytes": 0,
+        "reload_pc": "0xeac",
+        "reload_operands": "v3,(sp)",
+        "classification": "hot_automatic_vector_spill",
+        "control_flow": "body"
+      },
+      {
+        "pc": "0xcf2",
+        "encoding": "0x02858d27",
+        "function": "fft16_half",
+        "operands": "v26,(a1)",
+        "stack_offset_bytes": 384,
+        "reload_pc": "0xeb0",
+        "reload_operands": "v7,(a0)",
+        "classification": "hot_automatic_vector_spill",
+        "control_flow": "body"
+      },
+      {
+        "pc": "0xd04",
+        "encoding": "0x02858b27",
+        "function": "fft16_half",
+        "operands": "v22,(a1)",
+        "stack_offset_bytes": 512,
+        "reload_pc": "0xeec",
+        "reload_operands": "v7,(s0)",
+        "classification": "hot_automatic_vector_spill",
+        "control_flow": "body"
+      },
+      {
+        "pc": "0x1014",
+        "encoding": "0x028608a7",
+        "function": "fft16_half",
+        "operands": "v17,(a2)",
+        "stack_offset_bytes": 768,
+        "reload_pc": "0xd5c",
+        "reload_operands": "v30,(a1)",
+        "classification": "hot_automatic_vector_spill",
+        "control_flow": "alternate sign branch"
+      },
+      {
+        "pc": "0x101e",
+        "encoding": "0x02860827",
+        "function": "fft16_half",
+        "operands": "v16,(a2)",
+        "stack_offset_bytes": 640,
+        "reload_pc": "0xd4e",
+        "reload_operands": "v28,(a1)",
+        "classification": "hot_automatic_vector_spill",
+        "control_flow": "alternate sign branch"
+      }
+    ],
+    "note": "Three spill instructions in transpose_32x32 and 11 in fft16_half. Branches can be mutually exclusive. Static instruction count is not per-slot dynamic count."
+  },
+  "xeon6_fixed_m_n": {
+    "host": "test-KVL-XRP",
+    "lease_log": "2026-11-21T21:46:09+08:00\ntest-KVL-XRP\nLinux test-KVL-XRP 7.0.0-38-generic #38~24.04.4-Ubuntu SMP PREEMPT_DYNAMIC Mon Sep 14 16:37:11 UTC 2 x86_64 x86_64 x86_64 GNU/Linux\nModel name:                              GENUINE INTEL(R) XEON(R)\nBIOS Model name:                         GENUINE INTEL(R) XEON(R)  CPU @ 2.3GHz\nModel:                                   174\nThread(s) per core:                      2\nSocket(s):                               1\nStepping:                                1\nVirtualization:                          VT-x\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0-39\ngcc-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\ninitial_oran-du=active\ninitial_oran-ue-rt=active\ninitial_cpu9 min=800000 max=3500000 governor=powersave\ninitial_cpu29 min=800000 max=3500000 governor=powersave\nduring_oran-du=inactive\nduring_oran-ue-rt=inactive\nduring_cpu9 min=2300000 max=2300000 governor=powersave\nduring_cpu29 min=2300000 max=2300000 governor=powersave\nfinal_cpu9 min=800000 max=3500000 governor=powersave\nfinal_cpu29 min=800000 max=3500000 governor=powersave\nfinal_oran-du=active\nfinal_oran-ue-rt=active\nexit=0\n",
+    "interpretation": {
+      "FP16": {
+        "p50_avx512_over_amx": {
+          "4": 4.112903225806452,
+          "8": 7.287878787878788,
+          "12": 10.492537313432836,
+          "16": 14.409090909090908,
+          "24": 19.054054054054053,
+          "32": 26.785714285714285,
+          "64": 42.04651162790697,
+          "128": 68.58095238095238
+        },
+        "crossings_between_measured_K": []
+      },
+      "BF16": {
+        "p50_avx512_over_amx": {
+          "4": 1.3333333333333333,
+          "8": 2.0952380952380953,
+          "12": 2.9206349206349205,
+          "16": 3.7936507936507935,
+          "24": 5.53125,
+          "32": 7.014285714285714,
+          "64": 13.855421686746988,
+          "128": 25.320388349514563
+        },
+        "crossings_between_measured_K": []
+      }
+    },
+    "results": [
+      {
+        "run_id": "xeon6-rep0-FP16-avx512-K4",
+        "config": {
+          "M": 16,
+          "N": 16,
+          "K": 4,
+          "input_precision": "FP16",
+          "accumulator": "FP32",
+          "path": "avx512",
+          "frequency_policy_khz": 2300000,
+          "seed": "0x20261121"
+        },
+        "cores": [
+          9
+        ],
+        "time_scope": "single matrix multiply ns, prepared weight layout and AMX tile configuration",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "amortized": null,
+        "p50": 255,
+        "p95": 259,
+        "p99": 260,
+        "max": 5546,
+        "samples": 2000,
+        "max_abs_ref_error": 0.0
+      },
+      {
+        "run_id": "xeon6-rep0-FP16-amx-K4",
+        "config": {
+          "M": 16,
+          "N": 16,
+          "K": 4,
+          "input_precision": "FP16",
+          "accumulator": "FP32",
+          "path": "amx",
+          "frequency_policy_khz": 2300000,
+          "seed": "0x20261121"
+        },
+        "cores": [
+          9
+        ],
+        "time_scope": "single matrix multiply ns, prepared weight layout and AMX tile configuration",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "amortized": null,
+        "p50": 62,
+        "p95": 64,
+        "p99": 65,
+        "max": 12602,
+        "samples": 2000,
+        "max_abs_ref_error": 0.0
+      },
+      {
+        "run_id": "xeon6-rep0-FP16-avx512-K8",
+        "config": {
+          "M": 16,
+          "N": 16,
+          "K": 8,
+          "input_precision": "FP16",
+          "accumulator": "FP32",
+          "path": "avx512",
+          "frequency_policy_khz": 2300000,
+          "seed": "0x20261121"
+        },
+        "cores": [
+          9
+        ],
+        "time_scope": "single matrix multiply ns, prepared weight layout and AMX tile configuration",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "amortized": null,
+        "p50": 481,
+        "p95": 485,
+        "p99": 488,
+        "max": 2619,
+        "samples": 2000,
+        "max_abs_ref_error": 0.0
+      },
+      {
+        "run_id": "xeon6-rep0-FP16-amx-K8",
+        "config": {
+          "M": 16,
+          "N": 16,
+          "K": 8,
+          "input_precision": "FP16",
+          "accumulator": "FP32",
+          "path": "amx",
+          "frequency_policy_khz": 2300000,
+          "seed": "0x20261121"
+        },
+        "cores": [
+          9
+        ],
+        "time_scope": "single matrix multiply ns, prepared weight layout and AMX tile configuration",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "amortized": null,
+        "p50": 66,
+        "p95": 319,
+        "p99": 322,
+        "max": 340,
+        "samples": 2000,
+        "max_abs_ref_error": 0.0
+      },
+      {
+        "run_id": "xeon6-rep0-FP16-avx512-K12",
+        "config": {
+          "M": 16,
+          "N": 16,
+          "K": 12,
+          "input_precision": "FP16",
+          "accumulator": "FP32",
+          "path": "avx512",
+          "frequency_policy_khz": 2300000,
+          "seed": "0x20261121"
+        },
+        "cores": [
+          9
+        ],
+        "time_scope": "single matrix multiply ns, prepared weight layout and AMX tile configuration",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "amortized": null,
+        "p50": 703,
+        "p95": 709,
+        "p99": 711,
+        "max": 759,
+        "samples": 2000,
+        "max_abs_ref_error": 0.0
+      },
+      {
+        "run_id": "xeon6-rep0-FP16-amx-K12",
+        "config": {
+          "M": 16,
+          "N": 16,
+          "K": 12,
+          "input_precision": "FP16",
+          "accumulator": "FP32",
+          "path": "amx",
+          "frequency_policy_khz": 2300000,
+          "seed": "0x20261121"
+        },
+        "cores": [
+          9
+        ],
+        "time_scope": "single matrix multiply ns, prepared weight layout and AMX tile configuration",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "amortized": null,
+        "p50": 298,
+        "p95": 315,
+        "p99": 336,
+        "max": 2797,
+        "samples": 2000,
+        "max_abs_ref_error": 0.0
+      },
+      {
+        "run_id": "xeon6-rep0-FP16-avx512-K16",
+        "config": {
+          "M": 16,
+          "N": 16,
+          "K": 16,
+          "input_precision": "FP16",
+          "accumulator": "FP32",
+          "path": "avx512",
+          "frequency_policy_khz": 2300000,
+          "seed": "0x20261121"
+        },
+        "cores": [
+          9
+        ],
+        "time_scope": "single matrix multiply ns, prepared weight layout and AMX tile configuration",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "amortized": null,
+        "p50": 950,
+        "p95": 965,
+        "p99": 968,
+        "max": 9583,
+        "samples": 2000,
+        "max_abs_ref_error": 0.0
+      },
+      {
+        "run_id": "xeon6-rep0-FP16-amx-K16",
+        "config": {
+          "M": 16,
+          "N": 16,
+          "K": 16,
+          "input_precision": "FP16",
+          "accumulator": "FP32",
+          "path": "amx",
+          "frequency_policy_khz": 2300000,
+          "seed": "0x20261121"
+        },
+        "cores": [
+          9
+        ],
+        "time_scope": "single matrix multiply ns, prepared weight layout and AMX tile configuration",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "amortized": null,
+        "p50": 66,
+        "p95": 329,
+        "p99": 335,
+        "max": 870,
+        "samples": 2000,
+        "max_abs_ref_error": 0.0
+      },
+      {
+        "run_id": "xeon6-rep0-FP16-avx512-K24",
+        "config": {
+          "M": 16,
+          "N": 16,
+          "K": 24,
+          "input_precision": "FP16",
+          "accumulator": "FP32",
+          "path": "avx512",
+          "frequency_policy_khz": 2300000,
+          "seed": "0x20261121"
+        },
+        "cores": [
+          9
+        ],
+        "time_scope": "single matrix multiply ns, prepared weight layout and AMX tile configuration",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "amortized": null,
+        "p50": 1374,
+        "p95": 1416,
+        "p99": 1419,
+        "max": 5584,
+        "samples": 2000,
+        "max_abs_ref_error": 0.0
+      },
+      {
+        "run_id": "xeon6-rep0-FP16-amx-K24",
+        "config": {
+          "M": 16,
+          "N": 16,
+          "K": 24,
+          "input_precision": "FP16",
+          "accumulator": "FP32",
+          "path": "amx",
+          "frequency_policy_khz": 2300000,
+          "seed": "0x20261121"
+        },
+        "cores": [
+          9
+        ],
+        "time_scope": "single matrix multiply ns, prepared weight layout and AMX tile configuration",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "amortized": null,
+        "p50": 74,
+        "p95": 329,
+        "p99": 1453,
+        "max": 1509,
+        "samples": 2000,
+        "max_abs_ref_error": 0.0
+      },
+      {
+        "run_id": "xeon6-rep0-FP16-avx512-K32",
+        "config": {
+          "M": 16,
+          "N": 16,
+          "K": 32,
+          "input_precision": "FP16",
+          "accumulator": "FP32",
+          "path": "avx512",
+          "frequency_policy_khz": 2300000,
+          "seed": "0x20261121"
+        },
+        "cores": [
+          9
+        ],
+        "time_scope": "single matrix multiply ns, prepared weight layout and AMX tile configuration",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "amortized": null,
+        "p50": 1879,
+        "p95": 1908,
+        "p99": 1912,
+        "max": 5037,
+        "samples": 2000,
+        "max_abs_ref_error": 0.0
+      },
+      {
+        "run_id": "xeon6-rep0-FP16-amx-K32",
+        "config": {
+          "M": 16,
+          "N": 16,
+          "K": 32,
+          "input_precision": "FP16",
+          "accumulator": "FP32",
+          "path": "amx",
+          "frequency_policy_khz": 2300000,
+          "seed": "0x20261121"
+        },
+        "cores": [
+          9
+        ],
+        "time_scope": "single matrix multiply ns, prepared weight layout and AMX tile configuration",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "amortized": null,
+        "p50": 69,
+        "p95": 770,
+        "p99": 844,
+        "max": 1047,
+        "samples": 2000,
+        "max_abs_ref_error": 0.0
+      },
+      {
+        "run_id": "xeon6-rep0-FP16-avx512-K64",
+        "config": {
+          "M": 16,
+          "N": 16,
+          "K": 64,
+          "input_precision": "FP16",
+          "accumulator": "FP32",
+          "path": "avx512",
+          "frequency_policy_khz": 2300000,
+          "seed": "0x20261121"
+        },
+        "cores": [
+          9
+        ],
+        "time_scope": "single matrix multiply ns, prepared weight layout and AMX tile configuration",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "amortized": null,
+        "p50": 3616,
+        "p95": 3626,
+        "p99": 3630,
+        "max": 6565,
+        "samples": 2000,
+        "max_abs_ref_error": 0.0
+      },
+      {
+        "run_id": "xeon6-rep0-FP16-amx-K64",
+        "config": {
+          "M": 16,
+          "N": 16,
+          "K": 64,
+          "input_precision": "FP16",
+          "accumulator": "FP32",
+          "path": "amx",
+          "frequency_policy_khz": 2300000,
+          "seed": "0x20261121"
+        },
+        "cores": [
+          9
+        ],
+        "time_scope": "single matrix multiply ns, prepared weight layout and AMX tile configuration",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "amortized": null,
+        "p50": 86,
+        "p95": 776,
+        "p99": 784,
+        "max": 3211,
+        "samples": 2000,
+        "max_abs_ref_error": 0.0
+      },
+      {
+        "run_id": "xeon6-rep0-FP16-avx512-K128",
+        "config": {
+          "M": 16,
+          "N": 16,
+          "K": 128,
+          "input_precision": "FP16",
+          "accumulator": "FP32",
+          "path": "avx512",
+          "frequency_policy_khz": 2300000,
+          "seed": "0x20261121"
+        },
+        "cores": [
+          9
+        ],
+        "time_scope": "single matrix multiply ns, prepared weight layout and AMX tile configuration",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "amortized": null,
+        "p50": 7201,
+        "p95": 7218,
+        "p99": 7224,
+        "max": 11417,
+        "samples": 2000,
+        "max_abs_ref_error": 0.0
+      },
+      {
+        "run_id": "xeon6-rep0-FP16-amx-K128",
+        "config": {
+          "M": 16,
+          "N": 16,
+          "K": 128,
+          "input_precision": "FP16",
+          "accumulator": "FP32",
+          "path": "amx",
+          "frequency_policy_khz": 2300000,
+          "seed": "0x20261121"
+        },
+        "cores": [
+          9
+        ],
+        "time_scope": "single matrix multiply ns, prepared weight layout and AMX tile configuration",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "amortized": null,
+        "p50": 102,
+        "p95": 792,
+        "p99": 864,
+        "max": 870,
+        "samples": 2000,
+        "max_abs_ref_error": 0.0
+      },
+      {
+        "run_id": "xeon6-rep0-BF16-avx512-K4",
+        "config": {
+          "M": 16,
+          "N": 16,
+          "K": 4,
+          "input_precision": "BF16",
+          "accumulator": "FP32",
+          "path": "avx512",
+          "frequency_policy_khz": 2300000,
+          "seed": "0x20261121"
+        },
+        "cores": [
+          9
+        ],
+        "time_scope": "single matrix multiply ns, prepared weight layout and AMX tile configuration",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "amortized": null,
+        "p50": 84,
+        "p95": 87,
+        "p99": 88,
+        "max": 1823,
+        "samples": 2000,
+        "max_abs_ref_error": 0.0
+      },
+      {
+        "run_id": "xeon6-rep0-BF16-amx-K4",
+        "config": {
+          "M": 16,
+          "N": 16,
+          "K": 4,
+          "input_precision": "BF16",
+          "accumulator": "FP32",
+          "path": "amx",
+          "frequency_policy_khz": 2300000,
+          "seed": "0x20261121"
+        },
+        "cores": [
+          9
+        ],
+        "time_scope": "single matrix multiply ns, prepared weight layout and AMX tile configuration",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "amortized": null,
+        "p50": 63,
+        "p95": 65,
+        "p99": 66,
+        "max": 332,
+        "samples": 2000,
+        "max_abs_ref_error": 0.0
+      },
+      {
+        "run_id": "xeon6-rep0-BF16-avx512-K8",
+        "config": {
+          "M": 16,
+          "N": 16,
+          "K": 8,
+          "input_precision": "BF16",
+          "accumulator": "FP32",
+          "path": "avx512",
+          "frequency_policy_khz": 2300000,
+          "seed": "0x20261121"
+        },
+        "cores": [
+          9
+        ],
+        "time_scope": "single matrix multiply ns, prepared weight layout and AMX tile configuration",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "amortized": null,
+        "p50": 132,
+        "p95": 135,
+        "p99": 136,
+        "max": 1793,
+        "samples": 2000,
+        "max_abs_ref_error": 0.0
+      },
+      {
+        "run_id": "xeon6-rep0-BF16-amx-K8",
+        "config": {
+          "M": 16,
+          "N": 16,
+          "K": 8,
+          "input_precision": "BF16",
+          "accumulator": "FP32",
+          "path": "amx",
+          "frequency_policy_khz": 2300000,
+          "seed": "0x20261121"
+        },
+        "cores": [
+          9
+        ],
+        "time_scope": "single matrix multiply ns, prepared weight layout and AMX tile configuration",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "amortized": null,
+        "p50": 63,
+        "p95": 65,
+        "p99": 66,
+        "max": 320,
+        "samples": 2000,
+        "max_abs_ref_error": 0.0
+      },
+      {
+        "run_id": "xeon6-rep0-BF16-avx512-K12",
+        "config": {
+          "M": 16,
+          "N": 16,
+          "K": 12,
+          "input_precision": "BF16",
+          "accumulator": "FP32",
+          "path": "avx512",
+          "frequency_policy_khz": 2300000,
+          "seed": "0x20261121"
+        },
+        "cores": [
+          9
+        ],
+        "time_scope": "single matrix multiply ns, prepared weight layout and AMX tile configuration",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "amortized": null,
+        "p50": 186,
+        "p95": 191,
+        "p99": 193,
+        "max": 194,
+        "samples": 2000,
+        "max_abs_ref_error": 0.0
+      },
+      {
+        "run_id": "xeon6-rep0-BF16-amx-K12",
+        "config": {
+          "M": 16,
+          "N": 16,
+          "K": 12,
+          "input_precision": "BF16",
+          "accumulator": "FP32",
+          "path": "amx",
+          "frequency_policy_khz": 2300000,
+          "seed": "0x20261121"
+        },
+        "cores": [
+          9
+        ],
+        "time_scope": "single matrix multiply ns, prepared weight layout and AMX tile configuration",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "amortized": null,
+        "p50": 63,
+        "p95": 65,
+        "p99": 66,
+        "max": 317,
+        "samples": 2000,
+        "max_abs_ref_error": 0.0
+      },
+      {
+        "run_id": "xeon6-rep0-BF16-avx512-K16",
+        "config": {
+          "M": 16,
+          "N": 16,
+          "K": 16,
+          "input_precision": "BF16",
+          "accumulator": "FP32",
+          "path": "avx512",
+          "frequency_policy_khz": 2300000,
+          "seed": "0x20261121"
+        },
+        "cores": [
+          9
+        ],
+        "time_scope": "single matrix multiply ns, prepared weight layout and AMX tile configuration",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "amortized": null,
+        "p50": 239,
+        "p95": 244,
+        "p99": 245,
+        "max": 2000,
+        "samples": 2000,
+        "max_abs_ref_error": 0.0
+      },
+      {
+        "run_id": "xeon6-rep0-BF16-amx-K16",
+        "config": {
+          "M": 16,
+          "N": 16,
+          "K": 16,
+          "input_precision": "BF16",
+          "accumulator": "FP32",
+          "path": "amx",
+          "frequency_policy_khz": 2300000,
+          "seed": "0x20261121"
+        },
+        "cores": [
+          9
+        ],
+        "time_scope": "single matrix multiply ns, prepared weight layout and AMX tile configuration",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "amortized": null,
+        "p50": 63,
+        "p95": 64,
+        "p99": 65,
+        "max": 335,
+        "samples": 2000,
+        "max_abs_ref_error": 0.0
+      },
+      {
+        "run_id": "xeon6-rep0-BF16-avx512-K24",
+        "config": {
+          "M": 16,
+          "N": 16,
+          "K": 24,
+          "input_precision": "BF16",
+          "accumulator": "FP32",
+          "path": "avx512",
+          "frequency_policy_khz": 2300000,
+          "seed": "0x20261121"
+        },
+        "cores": [
+          9
+        ],
+        "time_scope": "single matrix multiply ns, prepared weight layout and AMX tile configuration",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "amortized": null,
+        "p50": 354,
+        "p95": 358,
+        "p99": 359,
+        "max": 2039,
+        "samples": 2000,
+        "max_abs_ref_error": 0.0
+      },
+      {
+        "run_id": "xeon6-rep0-BF16-amx-K24",
+        "config": {
+          "M": 16,
+          "N": 16,
+          "K": 24,
+          "input_precision": "BF16",
+          "accumulator": "FP32",
+          "path": "amx",
+          "frequency_policy_khz": 2300000,
+          "seed": "0x20261121"
+        },
+        "cores": [
+          9
+        ],
+        "time_scope": "single matrix multiply ns, prepared weight layout and AMX tile configuration",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "amortized": null,
+        "p50": 64,
+        "p95": 65,
+        "p99": 66,
+        "max": 327,
+        "samples": 2000,
+        "max_abs_ref_error": 0.0
+      },
+      {
+        "run_id": "xeon6-rep0-BF16-avx512-K32",
+        "config": {
+          "M": 16,
+          "N": 16,
+          "K": 32,
+          "input_precision": "BF16",
+          "accumulator": "FP32",
+          "path": "avx512",
+          "frequency_policy_khz": 2300000,
+          "seed": "0x20261121"
+        },
+        "cores": [
+          9
+        ],
+        "time_scope": "single matrix multiply ns, prepared weight layout and AMX tile configuration",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "amortized": null,
+        "p50": 491,
+        "p95": 494,
+        "p99": 495,
+        "max": 1989,
+        "samples": 2000,
+        "max_abs_ref_error": 0.0
+      },
+      {
+        "run_id": "xeon6-rep0-BF16-amx-K32",
+        "config": {
+          "M": 16,
+          "N": 16,
+          "K": 32,
+          "input_precision": "BF16",
+          "accumulator": "FP32",
+          "path": "amx",
+          "frequency_policy_khz": 2300000,
+          "seed": "0x20261121"
+        },
+        "cores": [
+          9
+        ],
+        "time_scope": "single matrix multiply ns, prepared weight layout and AMX tile configuration",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "amortized": null,
+        "p50": 300,
+        "p95": 328,
+        "p99": 330,
+        "max": 2080,
+        "samples": 2000,
+        "max_abs_ref_error": 0.0
+      },
+      {
+        "run_id": "xeon6-rep0-BF16-avx512-K64",
+        "config": {
+          "M": 16,
+          "N": 16,
+          "K": 64,
+          "input_precision": "BF16",
+          "accumulator": "FP32",
+          "path": "avx512",
+          "frequency_policy_khz": 2300000,
+          "seed": "0x20261121"
+        },
+        "cores": [
+          9
+        ],
+        "time_scope": "single matrix multiply ns, prepared weight layout and AMX tile configuration",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "amortized": null,
+        "p50": 1149,
+        "p95": 1153,
+        "p99": 1155,
+        "max": 3250,
+        "samples": 2000,
+        "max_abs_ref_error": 0.0
+      },
+      {
+        "run_id": "xeon6-rep0-BF16-amx-K64",
+        "config": {
+          "M": 16,
+          "N": 16,
+          "K": 64,
+          "input_precision": "BF16",
+          "accumulator": "FP32",
+          "path": "amx",
+          "frequency_policy_khz": 2300000,
+          "seed": "0x20261121"
+        },
+        "cores": [
+          9
+        ],
+        "time_scope": "single matrix multiply ns, prepared weight layout and AMX tile configuration",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "amortized": null,
+        "p50": 84,
+        "p95": 325,
+        "p99": 343,
+        "max": 783,
+        "samples": 2000,
+        "max_abs_ref_error": 0.0
+      },
+      {
+        "run_id": "xeon6-rep0-BF16-avx512-K128",
+        "config": {
+          "M": 16,
+          "N": 16,
+          "K": 128,
+          "input_precision": "BF16",
+          "accumulator": "FP32",
+          "path": "avx512",
+          "frequency_policy_khz": 2300000,
+          "seed": "0x20261121"
+        },
+        "cores": [
+          9
+        ],
+        "time_scope": "single matrix multiply ns, prepared weight layout and AMX tile configuration",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "amortized": null,
+        "p50": 2607,
+        "p95": 2616,
+        "p99": 2620,
+        "max": 4206,
+        "samples": 2000,
+        "max_abs_ref_error": 0.0
+      },
+      {
+        "run_id": "xeon6-rep0-BF16-amx-K128",
+        "config": {
+          "M": 16,
+          "N": 16,
+          "K": 128,
+          "input_precision": "BF16",
+          "accumulator": "FP32",
+          "path": "amx",
+          "frequency_policy_khz": 2300000,
+          "seed": "0x20261121"
+        },
+        "cores": [
+          9
+        ],
+        "time_scope": "single matrix multiply ns, prepared weight layout and AMX tile configuration",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "amortized": null,
+        "p50": 103,
+        "p95": 357,
+        "p99": 794,
+        "max": 2576,
+        "samples": 2000,
+        "max_abs_ref_error": 0.0
+      },
+      {
+        "run_id": "xeon6-rep1-FP16-avx512-K4",
+        "config": {
+          "M": 16,
+          "N": 16,
+          "K": 4,
+          "input_precision": "FP16",
+          "accumulator": "FP32",
+          "path": "avx512",
+          "frequency_policy_khz": 2300000,
+          "seed": "0x20261121"
+        },
+        "cores": [
+          9
+        ],
+        "time_scope": "single matrix multiply ns, prepared weight layout and AMX tile configuration",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "amortized": null,
+        "p50": 255,
+        "p95": 259,
+        "p99": 260,
+        "max": 3900,
+        "samples": 2000,
+        "max_abs_ref_error": 0.0
+      },
+      {
+        "run_id": "xeon6-rep1-FP16-amx-K4",
+        "config": {
+          "M": 16,
+          "N": 16,
+          "K": 4,
+          "input_precision": "FP16",
+          "accumulator": "FP32",
+          "path": "amx",
+          "frequency_policy_khz": 2300000,
+          "seed": "0x20261121"
+        },
+        "cores": [
+          9
+        ],
+        "time_scope": "single matrix multiply ns, prepared weight layout and AMX tile configuration",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "amortized": null,
+        "p50": 62,
+        "p95": 64,
+        "p99": 65,
+        "max": 1509,
+        "samples": 2000,
+        "max_abs_ref_error": 0.0
+      },
+      {
+        "run_id": "xeon6-rep1-FP16-avx512-K8",
+        "config": {
+          "M": 16,
+          "N": 16,
+          "K": 8,
+          "input_precision": "FP16",
+          "accumulator": "FP32",
+          "path": "avx512",
+          "frequency_policy_khz": 2300000,
+          "seed": "0x20261121"
+        },
+        "cores": [
+          9
+        ],
+        "time_scope": "single matrix multiply ns, prepared weight layout and AMX tile configuration",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "amortized": null,
+        "p50": 481,
+        "p95": 486,
+        "p99": 489,
+        "max": 9586,
+        "samples": 2000,
+        "max_abs_ref_error": 0.0
+      },
+      {
+        "run_id": "xeon6-rep1-FP16-amx-K8",
+        "config": {
+          "M": 16,
+          "N": 16,
+          "K": 8,
+          "input_precision": "FP16",
+          "accumulator": "FP32",
+          "path": "amx",
+          "frequency_policy_khz": 2300000,
+          "seed": "0x20261121"
+        },
+        "cores": [
+          9
+        ],
+        "time_scope": "single matrix multiply ns, prepared weight layout and AMX tile configuration",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "amortized": null,
+        "p50": 66,
+        "p95": 319,
+        "p99": 322,
+        "max": 1134,
+        "samples": 2000,
+        "max_abs_ref_error": 0.0
+      },
+      {
+        "run_id": "xeon6-rep1-FP16-avx512-K12",
+        "config": {
+          "M": 16,
+          "N": 16,
+          "K": 12,
+          "input_precision": "FP16",
+          "accumulator": "FP32",
+          "path": "avx512",
+          "frequency_policy_khz": 2300000,
+          "seed": "0x20261121"
+        },
+        "cores": [
+          9
+        ],
+        "time_scope": "single matrix multiply ns, prepared weight layout and AMX tile configuration",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "amortized": null,
+        "p50": 704,
+        "p95": 709,
+        "p99": 711,
+        "max": 6147,
+        "samples": 2000,
+        "max_abs_ref_error": 0.0
+      },
+      {
+        "run_id": "xeon6-rep1-FP16-amx-K12",
+        "config": {
+          "M": 16,
+          "N": 16,
+          "K": 12,
+          "input_precision": "FP16",
+          "accumulator": "FP32",
+          "path": "amx",
+          "frequency_policy_khz": 2300000,
+          "seed": "0x20261121"
+        },
+        "cores": [
+          9
+        ],
+        "time_scope": "single matrix multiply ns, prepared weight layout and AMX tile configuration",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "amortized": null,
+        "p50": 67,
+        "p95": 315,
+        "p99": 336,
+        "max": 1354,
+        "samples": 2000,
+        "max_abs_ref_error": 0.0
+      },
+      {
+        "run_id": "xeon6-rep1-FP16-avx512-K16",
+        "config": {
+          "M": 16,
+          "N": 16,
+          "K": 16,
+          "input_precision": "FP16",
+          "accumulator": "FP32",
+          "path": "avx512",
+          "frequency_policy_khz": 2300000,
+          "seed": "0x20261121"
+        },
+        "cores": [
+          9
+        ],
+        "time_scope": "single matrix multiply ns, prepared weight layout and AMX tile configuration",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "amortized": null,
+        "p50": 951,
+        "p95": 965,
+        "p99": 969,
+        "max": 11465,
+        "samples": 2000,
+        "max_abs_ref_error": 0.0
+      },
+      {
+        "run_id": "xeon6-rep1-FP16-amx-K16",
+        "config": {
+          "M": 16,
+          "N": 16,
+          "K": 16,
+          "input_precision": "FP16",
+          "accumulator": "FP32",
+          "path": "amx",
+          "frequency_policy_khz": 2300000,
+          "seed": "0x20261121"
+        },
+        "cores": [
+          9
+        ],
+        "time_scope": "single matrix multiply ns, prepared weight layout and AMX tile configuration",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "amortized": null,
+        "p50": 299,
+        "p95": 329,
+        "p99": 336,
+        "max": 5698,
+        "samples": 2000,
+        "max_abs_ref_error": 0.0
+      },
+      {
+        "run_id": "xeon6-rep1-FP16-avx512-K24",
+        "config": {
+          "M": 16,
+          "N": 16,
+          "K": 24,
+          "input_precision": "FP16",
+          "accumulator": "FP32",
+          "path": "avx512",
+          "frequency_policy_khz": 2300000,
+          "seed": "0x20261121"
+        },
+        "cores": [
+          9
+        ],
+        "time_scope": "single matrix multiply ns, prepared weight layout and AMX tile configuration",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "amortized": null,
+        "p50": 1410,
+        "p95": 1418,
+        "p99": 1420,
+        "max": 7755,
+        "samples": 2000,
+        "max_abs_ref_error": 0.0
+      },
+      {
+        "run_id": "xeon6-rep1-FP16-amx-K24",
+        "config": {
+          "M": 16,
+          "N": 16,
+          "K": 24,
+          "input_precision": "FP16",
+          "accumulator": "FP32",
+          "path": "amx",
+          "frequency_policy_khz": 2300000,
+          "seed": "0x20261121"
+        },
+        "cores": [
+          9
+        ],
+        "time_scope": "single matrix multiply ns, prepared weight layout and AMX tile configuration",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "amortized": null,
+        "p50": 300,
+        "p95": 1455,
+        "p99": 1461,
+        "max": 5870,
+        "samples": 2000,
+        "max_abs_ref_error": 0.0
+      },
+      {
+        "run_id": "xeon6-rep1-FP16-avx512-K32",
+        "config": {
+          "M": 16,
+          "N": 16,
+          "K": 32,
+          "input_precision": "FP16",
+          "accumulator": "FP32",
+          "path": "avx512",
+          "frequency_policy_khz": 2300000,
+          "seed": "0x20261121"
+        },
+        "cores": [
+          9
+        ],
+        "time_scope": "single matrix multiply ns, prepared weight layout and AMX tile configuration",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "amortized": null,
+        "p50": 1874,
+        "p95": 1905,
+        "p99": 1910,
+        "max": 6169,
+        "samples": 2000,
+        "max_abs_ref_error": 0.0
+      },
+      {
+        "run_id": "xeon6-rep1-FP16-amx-K32",
+        "config": {
+          "M": 16,
+          "N": 16,
+          "K": 32,
+          "input_precision": "FP16",
+          "accumulator": "FP32",
+          "path": "amx",
+          "frequency_policy_khz": 2300000,
+          "seed": "0x20261121"
+        },
+        "cores": [
+          9
+        ],
+        "time_scope": "single matrix multiply ns, prepared weight layout and AMX tile configuration",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "amortized": null,
+        "p50": 70,
+        "p95": 335,
+        "p99": 338,
+        "max": 340,
+        "samples": 2000,
+        "max_abs_ref_error": 0.0
+      },
+      {
+        "run_id": "xeon6-rep1-FP16-avx512-K64",
+        "config": {
+          "M": 16,
+          "N": 16,
+          "K": 64,
+          "input_precision": "FP16",
+          "accumulator": "FP32",
+          "path": "avx512",
+          "frequency_policy_khz": 2300000,
+          "seed": "0x20261121"
+        },
+        "cores": [
+          9
+        ],
+        "time_scope": "single matrix multiply ns, prepared weight layout and AMX tile configuration",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "amortized": null,
+        "p50": 3616,
+        "p95": 3626,
+        "p99": 3630,
+        "max": 8317,
+        "samples": 2000,
+        "max_abs_ref_error": 0.0
+      },
+      {
+        "run_id": "xeon6-rep1-FP16-amx-K64",
+        "config": {
+          "M": 16,
+          "N": 16,
+          "K": 64,
+          "input_precision": "FP16",
+          "accumulator": "FP32",
+          "path": "amx",
+          "frequency_policy_khz": 2300000,
+          "seed": "0x20261121"
+        },
+        "cores": [
+          9
+        ],
+        "time_scope": "single matrix multiply ns, prepared weight layout and AMX tile configuration",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "amortized": null,
+        "p50": 86,
+        "p95": 777,
+        "p99": 788,
+        "max": 883,
+        "samples": 2000,
+        "max_abs_ref_error": 0.0
+      },
+      {
+        "run_id": "xeon6-rep1-FP16-avx512-K128",
+        "config": {
+          "M": 16,
+          "N": 16,
+          "K": 128,
+          "input_precision": "FP16",
+          "accumulator": "FP32",
+          "path": "avx512",
+          "frequency_policy_khz": 2300000,
+          "seed": "0x20261121"
+        },
+        "cores": [
+          9
+        ],
+        "time_scope": "single matrix multiply ns, prepared weight layout and AMX tile configuration",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "amortized": null,
+        "p50": 7201,
+        "p95": 7219,
+        "p99": 7228,
+        "max": 10755,
+        "samples": 2000,
+        "max_abs_ref_error": 0.0
+      },
+      {
+        "run_id": "xeon6-rep1-FP16-amx-K128",
+        "config": {
+          "M": 16,
+          "N": 16,
+          "K": 128,
+          "input_precision": "FP16",
+          "accumulator": "FP32",
+          "path": "amx",
+          "frequency_policy_khz": 2300000,
+          "seed": "0x20261121"
+        },
+        "cores": [
+          9
+        ],
+        "time_scope": "single matrix multiply ns, prepared weight layout and AMX tile configuration",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "amortized": null,
+        "p50": 320,
+        "p95": 789,
+        "p99": 859,
+        "max": 3104,
+        "samples": 2000,
+        "max_abs_ref_error": 0.0
+      },
+      {
+        "run_id": "xeon6-rep1-BF16-avx512-K4",
+        "config": {
+          "M": 16,
+          "N": 16,
+          "K": 4,
+          "input_precision": "BF16",
+          "accumulator": "FP32",
+          "path": "avx512",
+          "frequency_policy_khz": 2300000,
+          "seed": "0x20261121"
+        },
+        "cores": [
+          9
+        ],
+        "time_scope": "single matrix multiply ns, prepared weight layout and AMX tile configuration",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "amortized": null,
+        "p50": 84,
+        "p95": 86,
+        "p99": 87,
+        "max": 101,
+        "samples": 2000,
+        "max_abs_ref_error": 0.0
+      },
+      {
+        "run_id": "xeon6-rep1-BF16-amx-K4",
+        "config": {
+          "M": 16,
+          "N": 16,
+          "K": 4,
+          "input_precision": "BF16",
+          "accumulator": "FP32",
+          "path": "amx",
+          "frequency_policy_khz": 2300000,
+          "seed": "0x20261121"
+        },
+        "cores": [
+          9
+        ],
+        "time_scope": "single matrix multiply ns, prepared weight layout and AMX tile configuration",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "amortized": null,
+        "p50": 63,
+        "p95": 65,
+        "p99": 66,
+        "max": 328,
+        "samples": 2000,
+        "max_abs_ref_error": 0.0
+      },
+      {
+        "run_id": "xeon6-rep1-BF16-avx512-K8",
+        "config": {
+          "M": 16,
+          "N": 16,
+          "K": 8,
+          "input_precision": "BF16",
+          "accumulator": "FP32",
+          "path": "avx512",
+          "frequency_policy_khz": 2300000,
+          "seed": "0x20261121"
+        },
+        "cores": [
+          9
+        ],
+        "time_scope": "single matrix multiply ns, prepared weight layout and AMX tile configuration",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "amortized": null,
+        "p50": 132,
+        "p95": 135,
+        "p99": 136,
+        "max": 138,
+        "samples": 2000,
+        "max_abs_ref_error": 0.0
+      },
+      {
+        "run_id": "xeon6-rep1-BF16-amx-K8",
+        "config": {
+          "M": 16,
+          "N": 16,
+          "K": 8,
+          "input_precision": "BF16",
+          "accumulator": "FP32",
+          "path": "amx",
+          "frequency_policy_khz": 2300000,
+          "seed": "0x20261121"
+        },
+        "cores": [
+          9
+        ],
+        "time_scope": "single matrix multiply ns, prepared weight layout and AMX tile configuration",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "amortized": null,
+        "p50": 63,
+        "p95": 65,
+        "p99": 66,
+        "max": 311,
+        "samples": 2000,
+        "max_abs_ref_error": 0.0
+      },
+      {
+        "run_id": "xeon6-rep1-BF16-avx512-K12",
+        "config": {
+          "M": 16,
+          "N": 16,
+          "K": 12,
+          "input_precision": "BF16",
+          "accumulator": "FP32",
+          "path": "avx512",
+          "frequency_policy_khz": 2300000,
+          "seed": "0x20261121"
+        },
+        "cores": [
+          9
+        ],
+        "time_scope": "single matrix multiply ns, prepared weight layout and AMX tile configuration",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "amortized": null,
+        "p50": 184,
+        "p95": 190,
+        "p99": 191,
+        "max": 2007,
+        "samples": 2000,
+        "max_abs_ref_error": 0.0
+      },
+      {
+        "run_id": "xeon6-rep1-BF16-amx-K12",
+        "config": {
+          "M": 16,
+          "N": 16,
+          "K": 12,
+          "input_precision": "BF16",
+          "accumulator": "FP32",
+          "path": "amx",
+          "frequency_policy_khz": 2300000,
+          "seed": "0x20261121"
+        },
+        "cores": [
+          9
+        ],
+        "time_scope": "single matrix multiply ns, prepared weight layout and AMX tile configuration",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "amortized": null,
+        "p50": 63,
+        "p95": 65,
+        "p99": 66,
+        "max": 324,
+        "samples": 2000,
+        "max_abs_ref_error": 0.0
+      },
+      {
+        "run_id": "xeon6-rep1-BF16-avx512-K16",
+        "config": {
+          "M": 16,
+          "N": 16,
+          "K": 16,
+          "input_precision": "BF16",
+          "accumulator": "FP32",
+          "path": "avx512",
+          "frequency_policy_khz": 2300000,
+          "seed": "0x20261121"
+        },
+        "cores": [
+          9
+        ],
+        "time_scope": "single matrix multiply ns, prepared weight layout and AMX tile configuration",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "amortized": null,
+        "p50": 239,
+        "p95": 244,
+        "p99": 246,
+        "max": 2209,
+        "samples": 2000,
+        "max_abs_ref_error": 0.0
+      },
+      {
+        "run_id": "xeon6-rep1-BF16-amx-K16",
+        "config": {
+          "M": 16,
+          "N": 16,
+          "K": 16,
+          "input_precision": "BF16",
+          "accumulator": "FP32",
+          "path": "amx",
+          "frequency_policy_khz": 2300000,
+          "seed": "0x20261121"
+        },
+        "cores": [
+          9
+        ],
+        "time_scope": "single matrix multiply ns, prepared weight layout and AMX tile configuration",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "amortized": null,
+        "p50": 63,
+        "p95": 65,
+        "p99": 65,
+        "max": 338,
+        "samples": 2000,
+        "max_abs_ref_error": 0.0
+      },
+      {
+        "run_id": "xeon6-rep1-BF16-avx512-K24",
+        "config": {
+          "M": 16,
+          "N": 16,
+          "K": 24,
+          "input_precision": "BF16",
+          "accumulator": "FP32",
+          "path": "avx512",
+          "frequency_policy_khz": 2300000,
+          "seed": "0x20261121"
+        },
+        "cores": [
+          9
+        ],
+        "time_scope": "single matrix multiply ns, prepared weight layout and AMX tile configuration",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "amortized": null,
+        "p50": 355,
+        "p95": 359,
+        "p99": 360,
+        "max": 396,
+        "samples": 2000,
+        "max_abs_ref_error": 0.0
+      },
+      {
+        "run_id": "xeon6-rep1-BF16-amx-K24",
+        "config": {
+          "M": 16,
+          "N": 16,
+          "K": 24,
+          "input_precision": "BF16",
+          "accumulator": "FP32",
+          "path": "amx",
+          "frequency_policy_khz": 2300000,
+          "seed": "0x20261121"
+        },
+        "cores": [
+          9
+        ],
+        "time_scope": "single matrix multiply ns, prepared weight layout and AMX tile configuration",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "amortized": null,
+        "p50": 64,
+        "p95": 65,
+        "p99": 66,
+        "max": 2166,
+        "samples": 2000,
+        "max_abs_ref_error": 0.0
+      },
+      {
+        "run_id": "xeon6-rep1-BF16-avx512-K32",
+        "config": {
+          "M": 16,
+          "N": 16,
+          "K": 32,
+          "input_precision": "BF16",
+          "accumulator": "FP32",
+          "path": "avx512",
+          "frequency_policy_khz": 2300000,
+          "seed": "0x20261121"
+        },
+        "cores": [
+          9
+        ],
+        "time_scope": "single matrix multiply ns, prepared weight layout and AMX tile configuration",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "amortized": null,
+        "p50": 491,
+        "p95": 494,
+        "p99": 496,
+        "max": 2553,
+        "samples": 2000,
+        "max_abs_ref_error": 0.0
+      },
+      {
+        "run_id": "xeon6-rep1-BF16-amx-K32",
+        "config": {
+          "M": 16,
+          "N": 16,
+          "K": 32,
+          "input_precision": "BF16",
+          "accumulator": "FP32",
+          "path": "amx",
+          "frequency_policy_khz": 2300000,
+          "seed": "0x20261121"
+        },
+        "cores": [
+          9
+        ],
+        "time_scope": "single matrix multiply ns, prepared weight layout and AMX tile configuration",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "amortized": null,
+        "p50": 70,
+        "p95": 327,
+        "p99": 330,
+        "max": 1230,
+        "samples": 2000,
+        "max_abs_ref_error": 0.0
+      },
+      {
+        "run_id": "xeon6-rep1-BF16-avx512-K64",
+        "config": {
+          "M": 16,
+          "N": 16,
+          "K": 64,
+          "input_precision": "BF16",
+          "accumulator": "FP32",
+          "path": "avx512",
+          "frequency_policy_khz": 2300000,
+          "seed": "0x20261121"
+        },
+        "cores": [
+          9
+        ],
+        "time_scope": "single matrix multiply ns, prepared weight layout and AMX tile configuration",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "amortized": null,
+        "p50": 1150,
+        "p95": 1154,
+        "p99": 1156,
+        "max": 3369,
+        "samples": 2000,
+        "max_abs_ref_error": 0.0
+      },
+      {
+        "run_id": "xeon6-rep1-BF16-amx-K64",
+        "config": {
+          "M": 16,
+          "N": 16,
+          "K": 64,
+          "input_precision": "BF16",
+          "accumulator": "FP32",
+          "path": "amx",
+          "frequency_policy_khz": 2300000,
+          "seed": "0x20261121"
+        },
+        "cores": [
+          9
+        ],
+        "time_scope": "single matrix multiply ns, prepared weight layout and AMX tile configuration",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "amortized": null,
+        "p50": 82,
+        "p95": 323,
+        "p99": 327,
+        "max": 853,
+        "samples": 2000,
+        "max_abs_ref_error": 0.0
+      },
+      {
+        "run_id": "xeon6-rep1-BF16-avx512-K128",
+        "config": {
+          "M": 16,
+          "N": 16,
+          "K": 128,
+          "input_precision": "BF16",
+          "accumulator": "FP32",
+          "path": "avx512",
+          "frequency_policy_khz": 2300000,
+          "seed": "0x20261121"
+        },
+        "cores": [
+          9
+        ],
+        "time_scope": "single matrix multiply ns, prepared weight layout and AMX tile configuration",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "amortized": null,
+        "p50": 2608,
+        "p95": 2617,
+        "p99": 4324,
+        "max": 10098,
+        "samples": 2000,
+        "max_abs_ref_error": 0.0
+      },
+      {
+        "run_id": "xeon6-rep1-BF16-amx-K128",
+        "config": {
+          "M": 16,
+          "N": 16,
+          "K": 128,
+          "input_precision": "BF16",
+          "accumulator": "FP32",
+          "path": "amx",
+          "frequency_policy_khz": 2300000,
+          "seed": "0x20261121"
+        },
+        "cores": [
+          9
+        ],
+        "time_scope": "single matrix multiply ns, prepared weight layout and AMX tile configuration",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "amortized": null,
+        "p50": 104,
+        "p95": 788,
+        "p99": 798,
+        "max": 869,
+        "samples": 2000,
+        "max_abs_ref_error": 0.0
+      },
+      {
+        "run_id": "xeon6-rep2-FP16-avx512-K4",
+        "config": {
+          "M": 16,
+          "N": 16,
+          "K": 4,
+          "input_precision": "FP16",
+          "accumulator": "FP32",
+          "path": "avx512",
+          "frequency_policy_khz": 2300000,
+          "seed": "0x20261121"
+        },
+        "cores": [
+          9
+        ],
+        "time_scope": "single matrix multiply ns, prepared weight layout and AMX tile configuration",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "amortized": null,
+        "p50": 255,
+        "p95": 258,
+        "p99": 260,
+        "max": 265,
+        "samples": 2000,
+        "max_abs_ref_error": 0.0
+      },
+      {
+        "run_id": "xeon6-rep2-FP16-amx-K4",
+        "config": {
+          "M": 16,
+          "N": 16,
+          "K": 4,
+          "input_precision": "FP16",
+          "accumulator": "FP32",
+          "path": "amx",
+          "frequency_policy_khz": 2300000,
+          "seed": "0x20261121"
+        },
+        "cores": [
+          9
+        ],
+        "time_scope": "single matrix multiply ns, prepared weight layout and AMX tile configuration",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "amortized": null,
+        "p50": 62,
+        "p95": 64,
+        "p99": 65,
+        "max": 73,
+        "samples": 2000,
+        "max_abs_ref_error": 0.0
+      },
+      {
+        "run_id": "xeon6-rep2-FP16-avx512-K8",
+        "config": {
+          "M": 16,
+          "N": 16,
+          "K": 8,
+          "input_precision": "FP16",
+          "accumulator": "FP32",
+          "path": "avx512",
+          "frequency_policy_khz": 2300000,
+          "seed": "0x20261121"
+        },
+        "cores": [
+          9
+        ],
+        "time_scope": "single matrix multiply ns, prepared weight layout and AMX tile configuration",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "amortized": null,
+        "p50": 481,
+        "p95": 486,
+        "p99": 487,
+        "max": 3937,
+        "samples": 2000,
+        "max_abs_ref_error": 0.0
+      },
+      {
+        "run_id": "xeon6-rep2-FP16-amx-K8",
+        "config": {
+          "M": 16,
+          "N": 16,
+          "K": 8,
+          "input_precision": "FP16",
+          "accumulator": "FP32",
+          "path": "amx",
+          "frequency_policy_khz": 2300000,
+          "seed": "0x20261121"
+        },
+        "cores": [
+          9
+        ],
+        "time_scope": "single matrix multiply ns, prepared weight layout and AMX tile configuration",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "amortized": null,
+        "p50": 74,
+        "p95": 319,
+        "p99": 322,
+        "max": 336,
+        "samples": 2000,
+        "max_abs_ref_error": 0.0
+      },
+      {
+        "run_id": "xeon6-rep2-FP16-avx512-K12",
+        "config": {
+          "M": 16,
+          "N": 16,
+          "K": 12,
+          "input_precision": "FP16",
+          "accumulator": "FP32",
+          "path": "avx512",
+          "frequency_policy_khz": 2300000,
+          "seed": "0x20261121"
+        },
+        "cores": [
+          9
+        ],
+        "time_scope": "single matrix multiply ns, prepared weight layout and AMX tile configuration",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "amortized": null,
+        "p50": 703,
+        "p95": 709,
+        "p99": 711,
+        "max": 4124,
+        "samples": 2000,
+        "max_abs_ref_error": 0.0
+      },
+      {
+        "run_id": "xeon6-rep2-FP16-amx-K12",
+        "config": {
+          "M": 16,
+          "N": 16,
+          "K": 12,
+          "input_precision": "FP16",
+          "accumulator": "FP32",
+          "path": "amx",
+          "frequency_policy_khz": 2300000,
+          "seed": "0x20261121"
+        },
+        "cores": [
+          9
+        ],
+        "time_scope": "single matrix multiply ns, prepared weight layout and AMX tile configuration",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "amortized": null,
+        "p50": 67,
+        "p95": 315,
+        "p99": 319,
+        "max": 1382,
+        "samples": 2000,
+        "max_abs_ref_error": 0.0
+      },
+      {
+        "run_id": "xeon6-rep2-FP16-avx512-K16",
+        "config": {
+          "M": 16,
+          "N": 16,
+          "K": 16,
+          "input_precision": "FP16",
+          "accumulator": "FP32",
+          "path": "avx512",
+          "frequency_policy_khz": 2300000,
+          "seed": "0x20261121"
+        },
+        "cores": [
+          9
+        ],
+        "time_scope": "single matrix multiply ns, prepared weight layout and AMX tile configuration",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "amortized": null,
+        "p50": 951,
+        "p95": 956,
+        "p99": 964,
+        "max": 26264,
+        "samples": 2000,
+        "max_abs_ref_error": 0.0
+      },
+      {
+        "run_id": "xeon6-rep2-FP16-amx-K16",
+        "config": {
+          "M": 16,
+          "N": 16,
+          "K": 16,
+          "input_precision": "FP16",
+          "accumulator": "FP32",
+          "path": "amx",
+          "frequency_policy_khz": 2300000,
+          "seed": "0x20261121"
+        },
+        "cores": [
+          9
+        ],
+        "time_scope": "single matrix multiply ns, prepared weight layout and AMX tile configuration",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "amortized": null,
+        "p50": 66,
+        "p95": 332,
+        "p99": 338,
+        "max": 846,
+        "samples": 2000,
+        "max_abs_ref_error": 0.0
+      },
+      {
+        "run_id": "xeon6-rep2-FP16-avx512-K24",
+        "config": {
+          "M": 16,
+          "N": 16,
+          "K": 24,
+          "input_precision": "FP16",
+          "accumulator": "FP32",
+          "path": "avx512",
+          "frequency_policy_khz": 2300000,
+          "seed": "0x20261121"
+        },
+        "cores": [
+          9
+        ],
+        "time_scope": "single matrix multiply ns, prepared weight layout and AMX tile configuration",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "amortized": null,
+        "p50": 1412,
+        "p95": 1436,
+        "p99": 1440,
+        "max": 5401,
+        "samples": 2000,
+        "max_abs_ref_error": 0.0
+      },
+      {
+        "run_id": "xeon6-rep2-FP16-amx-K24",
+        "config": {
+          "M": 16,
+          "N": 16,
+          "K": 24,
+          "input_precision": "FP16",
+          "accumulator": "FP32",
+          "path": "amx",
+          "frequency_policy_khz": 2300000,
+          "seed": "0x20261121"
+        },
+        "cores": [
+          9
+        ],
+        "time_scope": "single matrix multiply ns, prepared weight layout and AMX tile configuration",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "amortized": null,
+        "p50": 70,
+        "p95": 334,
+        "p99": 338,
+        "max": 771,
+        "samples": 2000,
+        "max_abs_ref_error": 0.0
+      },
+      {
+        "run_id": "xeon6-rep2-FP16-avx512-K32",
+        "config": {
+          "M": 16,
+          "N": 16,
+          "K": 32,
+          "input_precision": "FP16",
+          "accumulator": "FP32",
+          "path": "avx512",
+          "frequency_policy_khz": 2300000,
+          "seed": "0x20261121"
+        },
+        "cores": [
+          9
+        ],
+        "time_scope": "single matrix multiply ns, prepared weight layout and AMX tile configuration",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "amortized": null,
+        "p50": 1875,
+        "p95": 1881,
+        "p99": 1884,
+        "max": 21826,
+        "samples": 2000,
+        "max_abs_ref_error": 0.0
+      },
+      {
+        "run_id": "xeon6-rep2-FP16-amx-K32",
+        "config": {
+          "M": 16,
+          "N": 16,
+          "K": 32,
+          "input_precision": "FP16",
+          "accumulator": "FP32",
+          "path": "amx",
+          "frequency_policy_khz": 2300000,
+          "seed": "0x20261121"
+        },
+        "cores": [
+          9
+        ],
+        "time_scope": "single matrix multiply ns, prepared weight layout and AMX tile configuration",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "amortized": null,
+        "p50": 298,
+        "p95": 771,
+        "p99": 846,
+        "max": 4641,
+        "samples": 2000,
+        "max_abs_ref_error": 0.0
+      },
+      {
+        "run_id": "xeon6-rep2-FP16-avx512-K64",
+        "config": {
+          "M": 16,
+          "N": 16,
+          "K": 64,
+          "input_precision": "FP16",
+          "accumulator": "FP32",
+          "path": "avx512",
+          "frequency_policy_khz": 2300000,
+          "seed": "0x20261121"
+        },
+        "cores": [
+          9
+        ],
+        "time_scope": "single matrix multiply ns, prepared weight layout and AMX tile configuration",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "amortized": null,
+        "p50": 3616,
+        "p95": 3626,
+        "p99": 3631,
+        "max": 7953,
+        "samples": 2000,
+        "max_abs_ref_error": 0.0
+      },
+      {
+        "run_id": "xeon6-rep2-FP16-amx-K64",
+        "config": {
+          "M": 16,
+          "N": 16,
+          "K": 64,
+          "input_precision": "FP16",
+          "accumulator": "FP32",
+          "path": "amx",
+          "frequency_policy_khz": 2300000,
+          "seed": "0x20261121"
+        },
+        "cores": [
+          9
+        ],
+        "time_scope": "single matrix multiply ns, prepared weight layout and AMX tile configuration",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "amortized": null,
+        "p50": 306,
+        "p95": 774,
+        "p99": 782,
+        "max": 3516,
+        "samples": 2000,
+        "max_abs_ref_error": 0.0
+      },
+      {
+        "run_id": "xeon6-rep2-FP16-avx512-K128",
+        "config": {
+          "M": 16,
+          "N": 16,
+          "K": 128,
+          "input_precision": "FP16",
+          "accumulator": "FP32",
+          "path": "avx512",
+          "frequency_policy_khz": 2300000,
+          "seed": "0x20261121"
+        },
+        "cores": [
+          9
+        ],
+        "time_scope": "single matrix multiply ns, prepared weight layout and AMX tile configuration",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "amortized": null,
+        "p50": 7201,
+        "p95": 7220,
+        "p99": 7228,
+        "max": 12467,
+        "samples": 2000,
+        "max_abs_ref_error": 0.0
+      },
+      {
+        "run_id": "xeon6-rep2-FP16-amx-K128",
+        "config": {
+          "M": 16,
+          "N": 16,
+          "K": 128,
+          "input_precision": "FP16",
+          "accumulator": "FP32",
+          "path": "amx",
+          "frequency_policy_khz": 2300000,
+          "seed": "0x20261121"
+        },
+        "cores": [
+          9
+        ],
+        "time_scope": "single matrix multiply ns, prepared weight layout and AMX tile configuration",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "amortized": null,
+        "p50": 105,
+        "p95": 793,
+        "p99": 866,
+        "max": 2716,
+        "samples": 2000,
+        "max_abs_ref_error": 0.0
+      },
+      {
+        "run_id": "xeon6-rep2-BF16-avx512-K4",
+        "config": {
+          "M": 16,
+          "N": 16,
+          "K": 4,
+          "input_precision": "BF16",
+          "accumulator": "FP32",
+          "path": "avx512",
+          "frequency_policy_khz": 2300000,
+          "seed": "0x20261121"
+        },
+        "cores": [
+          9
+        ],
+        "time_scope": "single matrix multiply ns, prepared weight layout and AMX tile configuration",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "amortized": null,
+        "p50": 84,
+        "p95": 86,
+        "p99": 87,
+        "max": 102,
+        "samples": 2000,
+        "max_abs_ref_error": 0.0
+      },
+      {
+        "run_id": "xeon6-rep2-BF16-amx-K4",
+        "config": {
+          "M": 16,
+          "N": 16,
+          "K": 4,
+          "input_precision": "BF16",
+          "accumulator": "FP32",
+          "path": "amx",
+          "frequency_policy_khz": 2300000,
+          "seed": "0x20261121"
+        },
+        "cores": [
+          9
+        ],
+        "time_scope": "single matrix multiply ns, prepared weight layout and AMX tile configuration",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "amortized": null,
+        "p50": 63,
+        "p95": 65,
+        "p99": 66,
+        "max": 300,
+        "samples": 2000,
+        "max_abs_ref_error": 0.0
+      },
+      {
+        "run_id": "xeon6-rep2-BF16-avx512-K8",
+        "config": {
+          "M": 16,
+          "N": 16,
+          "K": 8,
+          "input_precision": "BF16",
+          "accumulator": "FP32",
+          "path": "avx512",
+          "frequency_policy_khz": 2300000,
+          "seed": "0x20261121"
+        },
+        "cores": [
+          9
+        ],
+        "time_scope": "single matrix multiply ns, prepared weight layout and AMX tile configuration",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "amortized": null,
+        "p50": 132,
+        "p95": 134,
+        "p99": 136,
+        "max": 2535,
+        "samples": 2000,
+        "max_abs_ref_error": 0.0
+      },
+      {
+        "run_id": "xeon6-rep2-BF16-amx-K8",
+        "config": {
+          "M": 16,
+          "N": 16,
+          "K": 8,
+          "input_precision": "BF16",
+          "accumulator": "FP32",
+          "path": "amx",
+          "frequency_policy_khz": 2300000,
+          "seed": "0x20261121"
+        },
+        "cores": [
+          9
+        ],
+        "time_scope": "single matrix multiply ns, prepared weight layout and AMX tile configuration",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "amortized": null,
+        "p50": 63,
+        "p95": 65,
+        "p99": 66,
+        "max": 340,
+        "samples": 2000,
+        "max_abs_ref_error": 0.0
+      },
+      {
+        "run_id": "xeon6-rep2-BF16-avx512-K12",
+        "config": {
+          "M": 16,
+          "N": 16,
+          "K": 12,
+          "input_precision": "BF16",
+          "accumulator": "FP32",
+          "path": "avx512",
+          "frequency_policy_khz": 2300000,
+          "seed": "0x20261121"
+        },
+        "cores": [
+          9
+        ],
+        "time_scope": "single matrix multiply ns, prepared weight layout and AMX tile configuration",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "amortized": null,
+        "p50": 184,
+        "p95": 189,
+        "p99": 191,
+        "max": 2253,
+        "samples": 2000,
+        "max_abs_ref_error": 0.0
+      },
+      {
+        "run_id": "xeon6-rep2-BF16-amx-K12",
+        "config": {
+          "M": 16,
+          "N": 16,
+          "K": 12,
+          "input_precision": "BF16",
+          "accumulator": "FP32",
+          "path": "amx",
+          "frequency_policy_khz": 2300000,
+          "seed": "0x20261121"
+        },
+        "cores": [
+          9
+        ],
+        "time_scope": "single matrix multiply ns, prepared weight layout and AMX tile configuration",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "amortized": null,
+        "p50": 63,
+        "p95": 65,
+        "p99": 66,
+        "max": 340,
+        "samples": 2000,
+        "max_abs_ref_error": 0.0
+      },
+      {
+        "run_id": "xeon6-rep2-BF16-avx512-K16",
+        "config": {
+          "M": 16,
+          "N": 16,
+          "K": 16,
+          "input_precision": "BF16",
+          "accumulator": "FP32",
+          "path": "avx512",
+          "frequency_policy_khz": 2300000,
+          "seed": "0x20261121"
+        },
+        "cores": [
+          9
+        ],
+        "time_scope": "single matrix multiply ns, prepared weight layout and AMX tile configuration",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "amortized": null,
+        "p50": 239,
+        "p95": 244,
+        "p99": 245,
+        "max": 2730,
+        "samples": 2000,
+        "max_abs_ref_error": 0.0
+      },
+      {
+        "run_id": "xeon6-rep2-BF16-amx-K16",
+        "config": {
+          "M": 16,
+          "N": 16,
+          "K": 16,
+          "input_precision": "BF16",
+          "accumulator": "FP32",
+          "path": "amx",
+          "frequency_policy_khz": 2300000,
+          "seed": "0x20261121"
+        },
+        "cores": [
+          9
+        ],
+        "time_scope": "single matrix multiply ns, prepared weight layout and AMX tile configuration",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "amortized": null,
+        "p50": 63,
+        "p95": 64,
+        "p99": 65,
+        "max": 1278,
+        "samples": 2000,
+        "max_abs_ref_error": 0.0
+      },
+      {
+        "run_id": "xeon6-rep2-BF16-avx512-K24",
+        "config": {
+          "M": 16,
+          "N": 16,
+          "K": 24,
+          "input_precision": "BF16",
+          "accumulator": "FP32",
+          "path": "avx512",
+          "frequency_policy_khz": 2300000,
+          "seed": "0x20261121"
+        },
+        "cores": [
+          9
+        ],
+        "time_scope": "single matrix multiply ns, prepared weight layout and AMX tile configuration",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "amortized": null,
+        "p50": 354,
+        "p95": 358,
+        "p99": 359,
+        "max": 2600,
+        "samples": 2000,
+        "max_abs_ref_error": 0.0
+      },
+      {
+        "run_id": "xeon6-rep2-BF16-amx-K24",
+        "config": {
+          "M": 16,
+          "N": 16,
+          "K": 24,
+          "input_precision": "BF16",
+          "accumulator": "FP32",
+          "path": "amx",
+          "frequency_policy_khz": 2300000,
+          "seed": "0x20261121"
+        },
+        "cores": [
+          9
+        ],
+        "time_scope": "single matrix multiply ns, prepared weight layout and AMX tile configuration",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "amortized": null,
+        "p50": 64,
+        "p95": 65,
+        "p99": 66,
+        "max": 1298,
+        "samples": 2000,
+        "max_abs_ref_error": 0.0
+      },
+      {
+        "run_id": "xeon6-rep2-BF16-avx512-K32",
+        "config": {
+          "M": 16,
+          "N": 16,
+          "K": 32,
+          "input_precision": "BF16",
+          "accumulator": "FP32",
+          "path": "avx512",
+          "frequency_policy_khz": 2300000,
+          "seed": "0x20261121"
+        },
+        "cores": [
+          9
+        ],
+        "time_scope": "single matrix multiply ns, prepared weight layout and AMX tile configuration",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "amortized": null,
+        "p50": 491,
+        "p95": 494,
+        "p99": 495,
+        "max": 2735,
+        "samples": 2000,
+        "max_abs_ref_error": 0.0
+      },
+      {
+        "run_id": "xeon6-rep2-BF16-amx-K32",
+        "config": {
+          "M": 16,
+          "N": 16,
+          "K": 32,
+          "input_precision": "BF16",
+          "accumulator": "FP32",
+          "path": "amx",
+          "frequency_policy_khz": 2300000,
+          "seed": "0x20261121"
+        },
+        "cores": [
+          9
+        ],
+        "time_scope": "single matrix multiply ns, prepared weight layout and AMX tile configuration",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "amortized": null,
+        "p50": 70,
+        "p95": 326,
+        "p99": 328,
+        "max": 1229,
+        "samples": 2000,
+        "max_abs_ref_error": 0.0
+      },
+      {
+        "run_id": "xeon6-rep2-BF16-avx512-K64",
+        "config": {
+          "M": 16,
+          "N": 16,
+          "K": 64,
+          "input_precision": "BF16",
+          "accumulator": "FP32",
+          "path": "avx512",
+          "frequency_policy_khz": 2300000,
+          "seed": "0x20261121"
+        },
+        "cores": [
+          9
+        ],
+        "time_scope": "single matrix multiply ns, prepared weight layout and AMX tile configuration",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "amortized": null,
+        "p50": 1150,
+        "p95": 1156,
+        "p99": 1158,
+        "max": 3423,
+        "samples": 2000,
+        "max_abs_ref_error": 0.0
+      },
+      {
+        "run_id": "xeon6-rep2-BF16-amx-K64",
+        "config": {
+          "M": 16,
+          "N": 16,
+          "K": 64,
+          "input_precision": "BF16",
+          "accumulator": "FP32",
+          "path": "amx",
+          "frequency_policy_khz": 2300000,
+          "seed": "0x20261121"
+        },
+        "cores": [
+          9
+        ],
+        "time_scope": "single matrix multiply ns, prepared weight layout and AMX tile configuration",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "amortized": null,
+        "p50": 83,
+        "p95": 323,
+        "p99": 328,
+        "max": 852,
+        "samples": 2000,
+        "max_abs_ref_error": 0.0
+      },
+      {
+        "run_id": "xeon6-rep2-BF16-avx512-K128",
+        "config": {
+          "M": 16,
+          "N": 16,
+          "K": 128,
+          "input_precision": "BF16",
+          "accumulator": "FP32",
+          "path": "avx512",
+          "frequency_policy_khz": 2300000,
+          "seed": "0x20261121"
+        },
+        "cores": [
+          9
+        ],
+        "time_scope": "single matrix multiply ns, prepared weight layout and AMX tile configuration",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "amortized": null,
+        "p50": 2609,
+        "p95": 2618,
+        "p99": 2621,
+        "max": 4769,
+        "samples": 2000,
+        "max_abs_ref_error": 0.0
+      },
+      {
+        "run_id": "xeon6-rep2-BF16-amx-K128",
+        "config": {
+          "M": 16,
+          "N": 16,
+          "K": 128,
+          "input_precision": "BF16",
+          "accumulator": "FP32",
+          "path": "amx",
+          "frequency_policy_khz": 2300000,
+          "seed": "0x20261121"
+        },
+        "cores": [
+          9
+        ],
+        "time_scope": "single matrix multiply ns, prepared weight layout and AMX tile configuration",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "amortized": null,
+        "p50": 99,
+        "p95": 358,
+        "p99": 794,
+        "max": 870,
+        "samples": 2000,
+        "max_abs_ref_error": 0.0
+      }
+    ]
+  },
+  "gpu_fixed_40mhz": {
+    "machine": "aede87beb6ab",
+    "device": "NVIDIA GeForce RTX 5090",
+    "gpu_mode": "private single-card CUDA MPS",
+    "expected_batches": [
+      1,
+      8,
+      16,
+      32,
+      39,
+      42,
+      48,
+      64
+    ],
+    "results": [
+      {
+        "run_id": "k3-audit-aerial-20261121.B1",
+        "config": {
+          "bw_mhz": 40,
+          "prb": 106,
+          "qm": 4,
+          "C": 4,
+          "Z": 384,
+          "I_max": 5,
+          "B": 1,
+          "seed": "0x20261118 + 40*999 + (slot<<32)",
+          "waveform": "Seeded BG1/16QAM OFDM, 14x2048 Q15 per slot, 12 data symbols"
+        },
+        "cores": {
+          "host_affinity": [
+            2,
+            3
+          ],
+          "gpu": "GPU-0b540c51-2bd3-1059-c127-036fa3af5561"
+        },
+        "samples": 200,
+        "p50": 159.005,
+        "p95": 167.247,
+        "p99": 169.391,
+        "max": 174.028076,
+        "unit": "us",
+        "time_scope": "synchronous host submission to batch completion, ready inputs",
+        "amortized": {
+          "p50": 159.005,
+          "p95": 167.247,
+          "p99": 169.391,
+          "max": 174.028076
+        },
+        "power_w": 76.5530303030303,
+        "power_scope": "nvidia-smi card-only, sustained workload window in same process",
+        "power_samples": [
+          {
+            "monotonic_s": 1818570.819300567,
+            "watts": 62.2,
+            "sm_mhz": 2392.0,
+            "temp_c": 35.0
+          },
+          {
+            "monotonic_s": 1818571.009334407,
+            "watts": 62.2,
+            "sm_mhz": 2392.0,
+            "temp_c": 35.0
+          },
+          {
+            "monotonic_s": 1818571.190576357,
+            "watts": 62.2,
+            "sm_mhz": 2392.0,
+            "temp_c": 35.0
+          },
+          {
+            "monotonic_s": 1818571.369210099,
+            "watts": 62.2,
+            "sm_mhz": 2392.0,
+            "temp_c": 35.0
+          },
+          {
+            "monotonic_s": 1818571.547547321,
+            "watts": 62.2,
+            "sm_mhz": 2392.0,
+            "temp_c": 35.0
+          },
+          {
+            "monotonic_s": 1818571.726793768,
+            "watts": 77.07,
+            "sm_mhz": 2392.0,
+            "temp_c": 36.0
+          },
+          {
+            "monotonic_s": 1818571.904439001,
+            "watts": 77.07,
+            "sm_mhz": 2392.0,
+            "temp_c": 36.0
+          },
+          {
+            "monotonic_s": 1818572.087170137,
+            "watts": 77.07,
+            "sm_mhz": 2392.0,
+            "temp_c": 36.0
+          },
+          {
+            "monotonic_s": 1818572.269870249,
+            "watts": 79.13,
+            "sm_mhz": 2392.0,
+            "temp_c": 36.0
+          },
+          {
+            "monotonic_s": 1818572.448831648,
+            "watts": 79.13,
+            "sm_mhz": 2392.0,
+            "temp_c": 36.0
+          },
+          {
+            "monotonic_s": 1818572.625977968,
+            "watts": 79.13,
+            "sm_mhz": 2392.0,
+            "temp_c": 36.0
+          },
+          {
+            "monotonic_s": 1818572.805130125,
+            "watts": 79.16,
+            "sm_mhz": 2392.0,
+            "temp_c": 36.0
+          },
+          {
+            "monotonic_s": 1818572.985428581,
+            "watts": 79.16,
+            "sm_mhz": 2392.0,
+            "temp_c": 36.0
+          },
+          {
+            "monotonic_s": 1818573.166151164,
+            "watts": 79.16,
+            "sm_mhz": 2392.0,
+            "temp_c": 36.0
+          },
+          {
+            "monotonic_s": 1818573.345944359,
+            "watts": 79.32,
+            "sm_mhz": 2392.0,
+            "temp_c": 37.0
+          },
+          {
+            "monotonic_s": 1818573.525814596,
+            "watts": 79.32,
+            "sm_mhz": 2392.0,
+            "temp_c": 37.0
+          },
+          {
+            "monotonic_s": 1818573.705314111,
+            "watts": 79.36,
+            "sm_mhz": 2392.0,
+            "temp_c": 37.0
+          },
+          {
+            "monotonic_s": 1818573.88516317,
+            "watts": 79.36,
+            "sm_mhz": 2392.0,
+            "temp_c": 37.0
+          },
+          {
+            "monotonic_s": 1818574.063405502,
+            "watts": 79.36,
+            "sm_mhz": 2392.0,
+            "temp_c": 37.0
+          },
+          {
+            "monotonic_s": 1818574.242554482,
+            "watts": 79.4,
+            "sm_mhz": 2392.0,
+            "temp_c": 37.0
+          },
+          {
+            "monotonic_s": 1818574.424569371,
+            "watts": 79.4,
+            "sm_mhz": 2392.0,
+            "temp_c": 37.0
+          },
+          {
+            "monotonic_s": 1818574.604273336,
+            "watts": 79.4,
+            "sm_mhz": 2392.0,
+            "temp_c": 37.0
+          },
+          {
+            "monotonic_s": 1818574.785798826,
+            "watts": 79.42,
+            "sm_mhz": 2392.0,
+            "temp_c": 37.0
+          },
+          {
+            "monotonic_s": 1818574.966235846,
+            "watts": 79.42,
+            "sm_mhz": 2392.0,
+            "temp_c": 37.0
+          },
+          {
+            "monotonic_s": 1818575.145463453,
+            "watts": 79.42,
+            "sm_mhz": 2392.0,
+            "temp_c": 37.0
+          },
+          {
+            "monotonic_s": 1818575.324787257,
+            "watts": 79.39,
+            "sm_mhz": 2392.0,
+            "temp_c": 37.0
+          },
+          {
+            "monotonic_s": 1818575.504057352,
+            "watts": 79.39,
+            "sm_mhz": 2392.0,
+            "temp_c": 37.0
+          },
+          {
+            "monotonic_s": 1818575.683597785,
+            "watts": 79.5,
+            "sm_mhz": 2392.0,
+            "temp_c": 37.0
+          },
+          {
+            "monotonic_s": 1818575.863717406,
+            "watts": 79.5,
+            "sm_mhz": 2392.0,
+            "temp_c": 37.0
+          },
+          {
+            "monotonic_s": 1818576.045095106,
+            "watts": 79.5,
+            "sm_mhz": 2392.0,
+            "temp_c": 37.0
+          },
+          {
+            "monotonic_s": 1818576.224488235,
+            "watts": 79.57,
+            "sm_mhz": 2392.0,
+            "temp_c": 37.0
+          },
+          {
+            "monotonic_s": 1818576.402333897,
+            "watts": 79.57,
+            "sm_mhz": 2392.0,
+            "temp_c": 37.0
+          },
+          {
+            "monotonic_s": 1818576.5798565,
+            "watts": 79.57,
+            "sm_mhz": 2392.0,
+            "temp_c": 37.0
+          }
+        ],
+        "raw_file": "gpu_B1.raw.json",
+        "source_sha256": "4aa50b62abafc6c5c6fb25a2159bf2eda3b3423a30f83d1e96dead4a9196888c"
+      },
+      {
+        "run_id": "k3-audit-aerial-20261121.B8",
+        "config": {
+          "bw_mhz": 40,
+          "prb": 106,
+          "qm": 4,
+          "C": 4,
+          "Z": 384,
+          "I_max": 5,
+          "B": 8,
+          "seed": "0x20261118 + 40*999 + (slot<<32)",
+          "waveform": "Seeded BG1/16QAM OFDM, 14x2048 Q15 per slot, 12 data symbols"
+        },
+        "cores": {
+          "host_affinity": [
+            2,
+            3
+          ],
+          "gpu": "GPU-0b540c51-2bd3-1059-c127-036fa3af5561"
+        },
+        "samples": 200,
+        "p50": 179.132,
+        "p95": 182.109,
+        "p99": 182.401,
+        "max": 183.25,
+        "unit": "us",
+        "time_scope": "synchronous host submission to batch completion, ready inputs",
+        "amortized": {
+          "p50": 22.3915,
+          "p95": 22.763625,
+          "p99": 22.800125,
+          "max": 22.90625
+        },
+        "power_w": 102.06088235294118,
+        "power_scope": "nvidia-smi card-only, sustained workload window in same process",
+        "power_samples": [
+          {
+            "monotonic_s": 1818578.112737179,
+            "watts": 66.56,
+            "sm_mhz": 2392.0,
+            "temp_c": 37.0
+          },
+          {
+            "monotonic_s": 1818578.295901186,
+            "watts": 66.56,
+            "sm_mhz": 2392.0,
+            "temp_c": 38.0
+          },
+          {
+            "monotonic_s": 1818578.473089379,
+            "watts": 66.56,
+            "sm_mhz": 2392.0,
+            "temp_c": 38.0
+          },
+          {
+            "monotonic_s": 1818578.649245137,
+            "watts": 66.56,
+            "sm_mhz": 2392.0,
+            "temp_c": 38.0
+          },
+          {
+            "monotonic_s": 1818578.827677216,
+            "watts": 66.56,
+            "sm_mhz": 2392.0,
+            "temp_c": 38.0
+          },
+          {
+            "monotonic_s": 1818579.002935298,
+            "watts": 106.0,
+            "sm_mhz": 2392.0,
+            "temp_c": 38.0
+          },
+          {
+            "monotonic_s": 1818579.176896608,
+            "watts": 106.0,
+            "sm_mhz": 2392.0,
+            "temp_c": 38.0
+          },
+          {
+            "monotonic_s": 1818579.350207313,
+            "watts": 106.0,
+            "sm_mhz": 2392.0,
+            "temp_c": 38.0
+          },
+          {
+            "monotonic_s": 1818579.523885415,
+            "watts": 108.18,
+            "sm_mhz": 2392.0,
+            "temp_c": 39.0
+          },
+          {
+            "monotonic_s": 1818579.697401501,
+            "watts": 108.18,
+            "sm_mhz": 2392.0,
+            "temp_c": 39.0
+          },
+          {
+            "monotonic_s": 1818579.87229507,
+            "watts": 108.18,
+            "sm_mhz": 2392.0,
+            "temp_c": 39.0
+          },
+          {
+            "monotonic_s": 1818580.047022748,
+            "watts": 108.38,
+            "sm_mhz": 2392.0,
+            "temp_c": 39.0
+          },
+          {
+            "monotonic_s": 1818580.220858779,
+            "watts": 108.38,
+            "sm_mhz": 2392.0,
+            "temp_c": 39.0
+          },
+          {
+            "monotonic_s": 1818580.395203072,
+            "watts": 108.38,
+            "sm_mhz": 2392.0,
+            "temp_c": 39.0
+          },
+          {
+            "monotonic_s": 1818580.570028278,
+            "watts": 108.43,
+            "sm_mhz": 2392.0,
+            "temp_c": 39.0
+          },
+          {
+            "monotonic_s": 1818580.746372499,
+            "watts": 108.43,
+            "sm_mhz": 2392.0,
+            "temp_c": 39.0
+          },
+          {
+            "monotonic_s": 1818580.920849909,
+            "watts": 108.43,
+            "sm_mhz": 2392.0,
+            "temp_c": 39.0
+          },
+          {
+            "monotonic_s": 1818581.094676215,
+            "watts": 108.45,
+            "sm_mhz": 2392.0,
+            "temp_c": 39.0
+          },
+          {
+            "monotonic_s": 1818581.26884612,
+            "watts": 108.45,
+            "sm_mhz": 2392.0,
+            "temp_c": 39.0
+          },
+          {
+            "monotonic_s": 1818581.443959527,
+            "watts": 108.45,
+            "sm_mhz": 2392.0,
+            "temp_c": 39.0
+          },
+          {
+            "monotonic_s": 1818581.619088549,
+            "watts": 108.61,
+            "sm_mhz": 2392.0,
+            "temp_c": 39.0
+          },
+          {
+            "monotonic_s": 1818581.792893787,
+            "watts": 108.61,
+            "sm_mhz": 2392.0,
+            "temp_c": 39.0
+          },
+          {
+            "monotonic_s": 1818581.966093522,
+            "watts": 108.61,
+            "sm_mhz": 2392.0,
+            "temp_c": 39.0
+          },
+          {
+            "monotonic_s": 1818582.140151694,
+            "watts": 108.59,
+            "sm_mhz": 2392.0,
+            "temp_c": 39.0
+          },
+          {
+            "monotonic_s": 1818582.315627341,
+            "watts": 108.59,
+            "sm_mhz": 2392.0,
+            "temp_c": 39.0
+          },
+          {
+            "monotonic_s": 1818582.490116441,
+            "watts": 108.59,
+            "sm_mhz": 2392.0,
+            "temp_c": 39.0
+          },
+          {
+            "monotonic_s": 1818582.663670615,
+            "watts": 108.4,
+            "sm_mhz": 2392.0,
+            "temp_c": 39.0
+          },
+          {
+            "monotonic_s": 1818582.836891251,
+            "watts": 108.4,
+            "sm_mhz": 2392.0,
+            "temp_c": 39.0
+          },
+          {
+            "monotonic_s": 1818583.009931147,
+            "watts": 108.37,
+            "sm_mhz": 2392.0,
+            "temp_c": 39.0
+          },
+          {
+            "monotonic_s": 1818583.18277209,
+            "watts": 108.37,
+            "sm_mhz": 2392.0,
+            "temp_c": 39.0
+          },
+          {
+            "monotonic_s": 1818583.355756882,
+            "watts": 108.37,
+            "sm_mhz": 2392.0,
+            "temp_c": 39.0
+          },
+          {
+            "monotonic_s": 1818583.531053106,
+            "watts": 108.48,
+            "sm_mhz": 2392.0,
+            "temp_c": 39.0
+          },
+          {
+            "monotonic_s": 1818583.704634103,
+            "watts": 108.48,
+            "sm_mhz": 2392.0,
+            "temp_c": 39.0
+          },
+          {
+            "monotonic_s": 1818583.879116129,
+            "watts": 108.48,
+            "sm_mhz": 2392.0,
+            "temp_c": 39.0
+          }
+        ],
+        "raw_file": "gpu_B8.raw.json",
+        "source_sha256": "4aa50b62abafc6c5c6fb25a2159bf2eda3b3423a30f83d1e96dead4a9196888c"
+      },
+      {
+        "run_id": "k3-audit-aerial-20261121.B16",
+        "config": {
+          "bw_mhz": 40,
+          "prb": 106,
+          "qm": 4,
+          "C": 4,
+          "Z": 384,
+          "I_max": 5,
+          "B": 16,
+          "seed": "0x20261118 + 40*999 + (slot<<32)",
+          "waveform": "Seeded BG1/16QAM OFDM, 14x2048 Q15 per slot, 12 data symbols"
+        },
+        "cores": {
+          "host_affinity": [
+            2,
+            3
+          ],
+          "gpu": "GPU-0b540c51-2bd3-1059-c127-036fa3af5561"
+        },
+        "samples": 200,
+        "p50": 193.74,
+        "p95": 196.396,
+        "p99": 200.837,
+        "max": 200.882812,
+        "unit": "us",
+        "time_scope": "synchronous host submission to batch completion, ready inputs",
+        "amortized": {
+          "p50": 12.10875,
+          "p95": 12.27475,
+          "p99": 12.5523125,
+          "max": 12.55517575
+        },
+        "power_w": 124.92677419354838,
+        "power_scope": "nvidia-smi card-only, sustained workload window in same process",
+        "power_samples": [
+          {
+            "monotonic_s": 1818585.454482188,
+            "watts": 65.11,
+            "sm_mhz": 2392.0,
+            "temp_c": 39.0
+          },
+          {
+            "monotonic_s": 1818585.638102937,
+            "watts": 65.11,
+            "sm_mhz": 2392.0,
+            "temp_c": 40.0
+          },
+          {
+            "monotonic_s": 1818585.813976633,
+            "watts": 65.11,
+            "sm_mhz": 2392.0,
+            "temp_c": 40.0
+          },
+          {
+            "monotonic_s": 1818585.98787613,
+            "watts": 65.11,
+            "sm_mhz": 2392.0,
+            "temp_c": 40.0
+          },
+          {
+            "monotonic_s": 1818586.162288925,
+            "watts": 65.11,
+            "sm_mhz": 2392.0,
+            "temp_c": 40.0
+          },
+          {
+            "monotonic_s": 1818586.336340904,
+            "watts": 65.11,
+            "sm_mhz": 2392.0,
+            "temp_c": 40.0
+          },
+          {
+            "monotonic_s": 1818586.510079046,
+            "watts": 137.65,
+            "sm_mhz": 2385.0,
+            "temp_c": 41.0
+          },
+          {
+            "monotonic_s": 1818586.68374341,
+            "watts": 139.66,
+            "sm_mhz": 2385.0,
+            "temp_c": 42.0
+          },
+          {
+            "monotonic_s": 1818587.573377912,
+            "watts": 139.66,
+            "sm_mhz": 2385.0,
+            "temp_c": 42.0
+          },
+          {
+            "monotonic_s": 1818587.750278032,
+            "watts": 140.09,
+            "sm_mhz": 2385.0,
+            "temp_c": 42.0
+          },
+          {
+            "monotonic_s": 1818587.924849328,
+            "watts": 140.09,
+            "sm_mhz": 2385.0,
+            "temp_c": 42.0
+          },
+          {
+            "monotonic_s": 1818588.098558161,
+            "watts": 140.09,
+            "sm_mhz": 2385.0,
+            "temp_c": 42.0
+          },
+          {
+            "monotonic_s": 1818588.271989104,
+            "watts": 139.39,
+            "sm_mhz": 2377.0,
+            "temp_c": 42.0
+          },
+          {
+            "monotonic_s": 1818588.445361618,
+            "watts": 139.39,
+            "sm_mhz": 2377.0,
+            "temp_c": 42.0
+          },
+          {
+            "monotonic_s": 1818588.618858233,
+            "watts": 139.39,
+            "sm_mhz": 2377.0,
+            "temp_c": 42.0
+          },
+          {
+            "monotonic_s": 1818588.795465102,
+            "watts": 139.06,
+            "sm_mhz": 2385.0,
+            "temp_c": 42.0
+          },
+          {
+            "monotonic_s": 1818588.972816547,
+            "watts": 139.06,
+            "sm_mhz": 2385.0,
+            "temp_c": 42.0
+          },
+          {
+            "monotonic_s": 1818589.147989365,
+            "watts": 139.06,
+            "sm_mhz": 2385.0,
+            "temp_c": 42.0
+          },
+          {
+            "monotonic_s": 1818589.321600959,
+            "watts": 138.93,
+            "sm_mhz": 2385.0,
+            "temp_c": 42.0
+          },
+          {
+            "monotonic_s": 1818589.494799818,
+            "watts": 138.93,
+            "sm_mhz": 2385.0,
+            "temp_c": 42.0
+          },
+          {
+            "monotonic_s": 1818589.66789293,
+            "watts": 138.93,
+            "sm_mhz": 2385.0,
+            "temp_c": 42.0
+          },
+          {
+            "monotonic_s": 1818589.840849635,
+            "watts": 139.02,
+            "sm_mhz": 2385.0,
+            "temp_c": 42.0
+          },
+          {
+            "monotonic_s": 1818590.016210649,
+            "watts": 139.02,
+            "sm_mhz": 2385.0,
+            "temp_c": 42.0
+          },
+          {
+            "monotonic_s": 1818590.189947501,
+            "watts": 139.02,
+            "sm_mhz": 2385.0,
+            "temp_c": 42.0
+          },
+          {
+            "monotonic_s": 1818590.362810735,
+            "watts": 139.25,
+            "sm_mhz": 2385.0,
+            "temp_c": 42.0
+          },
+          {
+            "monotonic_s": 1818590.535725972,
+            "watts": 139.25,
+            "sm_mhz": 2385.0,
+            "temp_c": 42.0
+          },
+          {
+            "monotonic_s": 1818590.709112093,
+            "watts": 139.25,
+            "sm_mhz": 2385.0,
+            "temp_c": 42.0
+          },
+          {
+            "monotonic_s": 1818590.882072142,
+            "watts": 139.43,
+            "sm_mhz": 2377.0,
+            "temp_c": 42.0
+          },
+          {
+            "monotonic_s": 1818591.05494745,
+            "watts": 139.43,
+            "sm_mhz": 2377.0,
+            "temp_c": 42.0
+          },
+          {
+            "monotonic_s": 1818591.227902609,
+            "watts": 139.51,
+            "sm_mhz": 2385.0,
+            "temp_c": 42.0
+          },
+          {
+            "monotonic_s": 1818591.401366771,
+            "watts": 139.51,
+            "sm_mhz": 2385.0,
+            "temp_c": 42.0
+          }
+        ],
+        "raw_file": "gpu_B16.raw.json",
+        "source_sha256": "4aa50b62abafc6c5c6fb25a2159bf2eda3b3423a30f83d1e96dead4a9196888c"
+      },
+      {
+        "run_id": "k3-audit-aerial-20261121.B32",
+        "config": {
+          "bw_mhz": 40,
+          "prb": 106,
+          "qm": 4,
+          "C": 4,
+          "Z": 384,
+          "I_max": 5,
+          "B": 32,
+          "seed": "0x20261118 + 40*999 + (slot<<32)",
+          "waveform": "Seeded BG1/16QAM OFDM, 14x2048 Q15 per slot, 12 data symbols"
+        },
+        "cores": {
+          "host_affinity": [
+            2,
+            3
+          ],
+          "gpu": "GPU-0b540c51-2bd3-1059-c127-036fa3af5561"
+        },
+        "samples": 200,
+        "p50": 234.425,
+        "p95": 238.216,
+        "p99": 239.787,
+        "max": 246.572021,
+        "unit": "us",
+        "time_scope": "synchronous host submission to batch completion, ready inputs",
+        "amortized": {
+          "p50": 7.32578125,
+          "p95": 7.44425,
+          "p99": 7.49334375,
+          "max": 7.70537565625
+        },
+        "power_w": 163.9085294117647,
+        "power_scope": "nvidia-smi card-only, sustained workload window in same process",
+        "power_samples": [
+          {
+            "monotonic_s": 1818592.930390126,
+            "watts": 65.4,
+            "sm_mhz": 2392.0,
+            "temp_c": 42.0
+          },
+          {
+            "monotonic_s": 1818593.113045729,
+            "watts": 65.4,
+            "sm_mhz": 2377.0,
+            "temp_c": 42.0
+          },
+          {
+            "monotonic_s": 1818593.28874321,
+            "watts": 65.4,
+            "sm_mhz": 2377.0,
+            "temp_c": 42.0
+          },
+          {
+            "monotonic_s": 1818593.46336871,
+            "watts": 65.4,
+            "sm_mhz": 2377.0,
+            "temp_c": 42.0
+          },
+          {
+            "monotonic_s": 1818593.638387632,
+            "watts": 65.4,
+            "sm_mhz": 2377.0,
+            "temp_c": 42.0
+          },
+          {
+            "monotonic_s": 1818593.811959083,
+            "watts": 170.64,
+            "sm_mhz": 2370.0,
+            "temp_c": 44.0
+          },
+          {
+            "monotonic_s": 1818593.985136259,
+            "watts": 170.64,
+            "sm_mhz": 2370.0,
+            "temp_c": 44.0
+          },
+          {
+            "monotonic_s": 1818594.16081378,
+            "watts": 170.64,
+            "sm_mhz": 2370.0,
+            "temp_c": 44.0
+          },
+          {
+            "monotonic_s": 1818594.334744891,
+            "watts": 181.42,
+            "sm_mhz": 2370.0,
+            "temp_c": 45.0
+          },
+          {
+            "monotonic_s": 1818594.508042399,
+            "watts": 181.42,
+            "sm_mhz": 2370.0,
+            "temp_c": 45.0
+          },
+          {
+            "monotonic_s": 1818594.684759595,
+            "watts": 181.51,
+            "sm_mhz": 2370.0,
+            "temp_c": 45.0
+          },
+          {
+            "monotonic_s": 1818594.858828957,
+            "watts": 181.51,
+            "sm_mhz": 2370.0,
+            "temp_c": 45.0
+          },
+          {
+            "monotonic_s": 1818595.033320431,
+            "watts": 181.51,
+            "sm_mhz": 2370.0,
+            "temp_c": 45.0
+          },
+          {
+            "monotonic_s": 1818595.207871864,
+            "watts": 181.72,
+            "sm_mhz": 2370.0,
+            "temp_c": 45.0
+          },
+          {
+            "monotonic_s": 1818595.382662618,
+            "watts": 181.72,
+            "sm_mhz": 2370.0,
+            "temp_c": 45.0
+          },
+          {
+            "monotonic_s": 1818595.557889402,
+            "watts": 181.72,
+            "sm_mhz": 2370.0,
+            "temp_c": 45.0
+          },
+          {
+            "monotonic_s": 1818595.73229158,
+            "watts": 182.02,
+            "sm_mhz": 2370.0,
+            "temp_c": 45.0
+          },
+          {
+            "monotonic_s": 1818595.905734199,
+            "watts": 182.02,
+            "sm_mhz": 2370.0,
+            "temp_c": 45.0
+          },
+          {
+            "monotonic_s": 1818596.078853068,
+            "watts": 182.02,
+            "sm_mhz": 2370.0,
+            "temp_c": 45.0
+          },
+          {
+            "monotonic_s": 1818596.252634173,
+            "watts": 182.23,
+            "sm_mhz": 2370.0,
+            "temp_c": 45.0
+          },
+          {
+            "monotonic_s": 1818596.426555195,
+            "watts": 182.23,
+            "sm_mhz": 2370.0,
+            "temp_c": 45.0
+          },
+          {
+            "monotonic_s": 1818596.599622492,
+            "watts": 182.23,
+            "sm_mhz": 2370.0,
+            "temp_c": 45.0
+          },
+          {
+            "monotonic_s": 1818596.772931997,
+            "watts": 182.44,
+            "sm_mhz": 2370.0,
+            "temp_c": 45.0
+          },
+          {
+            "monotonic_s": 1818596.946862502,
+            "watts": 182.44,
+            "sm_mhz": 2370.0,
+            "temp_c": 45.0
+          },
+          {
+            "monotonic_s": 1818597.121574531,
+            "watts": 182.44,
+            "sm_mhz": 2370.0,
+            "temp_c": 45.0
+          },
+          {
+            "monotonic_s": 1818597.296557716,
+            "watts": 182.37,
+            "sm_mhz": 2370.0,
+            "temp_c": 45.0
+          },
+          {
+            "monotonic_s": 1818597.470354758,
+            "watts": 182.37,
+            "sm_mhz": 2370.0,
+            "temp_c": 45.0
+          },
+          {
+            "monotonic_s": 1818597.64323707,
+            "watts": 182.37,
+            "sm_mhz": 2370.0,
+            "temp_c": 45.0
+          },
+          {
+            "monotonic_s": 1818597.815979974,
+            "watts": 182.29,
+            "sm_mhz": 2370.0,
+            "temp_c": 46.0
+          },
+          {
+            "monotonic_s": 1818597.988757599,
+            "watts": 182.29,
+            "sm_mhz": 2370.0,
+            "temp_c": 46.0
+          },
+          {
+            "monotonic_s": 1818598.161468369,
+            "watts": 182.29,
+            "sm_mhz": 2370.0,
+            "temp_c": 46.0
+          },
+          {
+            "monotonic_s": 1818598.334144599,
+            "watts": 182.41,
+            "sm_mhz": 2370.0,
+            "temp_c": 46.0
+          },
+          {
+            "monotonic_s": 1818598.507518296,
+            "watts": 182.41,
+            "sm_mhz": 2370.0,
+            "temp_c": 46.0
+          },
+          {
+            "monotonic_s": 1818598.68088272,
+            "watts": 182.57,
+            "sm_mhz": 2370.0,
+            "temp_c": 46.0
+          }
+        ],
+        "raw_file": "gpu_B32.raw.json",
+        "source_sha256": "4aa50b62abafc6c5c6fb25a2159bf2eda3b3423a30f83d1e96dead4a9196888c"
+      },
+      {
+        "run_id": "k3-audit-aerial-20261121.B39",
+        "config": {
+          "bw_mhz": 40,
+          "prb": 106,
+          "qm": 4,
+          "C": 4,
+          "Z": 384,
+          "I_max": 5,
+          "B": 39,
+          "seed": "0x20261118 + 40*999 + (slot<<32)",
+          "waveform": "Seeded BG1/16QAM OFDM, 14x2048 Q15 per slot, 12 data symbols"
+        },
+        "cores": {
+          "host_affinity": [
+            2,
+            3
+          ],
+          "gpu": "GPU-0b540c51-2bd3-1059-c127-036fa3af5561"
+        },
+        "samples": 200,
+        "p50": 248.234,
+        "p95": 255.805,
+        "p99": 259.006,
+        "max": 262.207031,
+        "unit": "us",
+        "time_scope": "synchronous host submission to batch completion, ready inputs",
+        "amortized": {
+          "p50": 6.364974358974359,
+          "p95": 6.559102564102564,
+          "p99": 6.641179487179486,
+          "max": 6.7232572051282045
+        },
+        "power_w": 178.6494117647059,
+        "power_scope": "nvidia-smi card-only, sustained workload window in same process",
+        "power_samples": [
+          {
+            "monotonic_s": 1818600.362894307,
+            "watts": 65.07,
+            "sm_mhz": 2392.0,
+            "temp_c": 44.0
+          },
+          {
+            "monotonic_s": 1818600.545736006,
+            "watts": 65.07,
+            "sm_mhz": 2370.0,
+            "temp_c": 45.0
+          },
+          {
+            "monotonic_s": 1818600.721350426,
+            "watts": 65.07,
+            "sm_mhz": 2370.0,
+            "temp_c": 45.0
+          },
+          {
+            "monotonic_s": 1818600.895158373,
+            "watts": 65.07,
+            "sm_mhz": 2370.0,
+            "temp_c": 45.0
+          },
+          {
+            "monotonic_s": 1818601.068151786,
+            "watts": 65.07,
+            "sm_mhz": 2370.0,
+            "temp_c": 45.0
+          },
+          {
+            "monotonic_s": 1818601.241490517,
+            "watts": 177.91,
+            "sm_mhz": 2370.0,
+            "temp_c": 46.0
+          },
+          {
+            "monotonic_s": 1818601.414854129,
+            "watts": 177.91,
+            "sm_mhz": 2370.0,
+            "temp_c": 46.0
+          },
+          {
+            "monotonic_s": 1818601.587844482,
+            "watts": 177.91,
+            "sm_mhz": 2370.0,
+            "temp_c": 46.0
+          },
+          {
+            "monotonic_s": 1818601.7605654,
+            "watts": 200.26,
+            "sm_mhz": 2370.0,
+            "temp_c": 47.0
+          },
+          {
+            "monotonic_s": 1818601.933539715,
+            "watts": 200.26,
+            "sm_mhz": 2370.0,
+            "temp_c": 47.0
+          },
+          {
+            "monotonic_s": 1818602.106522989,
+            "watts": 200.45,
+            "sm_mhz": 2370.0,
+            "temp_c": 47.0
+          },
+          {
+            "monotonic_s": 1818602.279416187,
+            "watts": 200.45,
+            "sm_mhz": 2370.0,
+            "temp_c": 47.0
+          },
+          {
+            "monotonic_s": 1818602.457491285,
+            "watts": 200.45,
+            "sm_mhz": 2370.0,
+            "temp_c": 47.0
+          },
+          {
+            "monotonic_s": 1818602.634044603,
+            "watts": 200.38,
+            "sm_mhz": 2370.0,
+            "temp_c": 47.0
+          },
+          {
+            "monotonic_s": 1818602.809336335,
+            "watts": 200.38,
+            "sm_mhz": 2370.0,
+            "temp_c": 47.0
+          },
+          {
+            "monotonic_s": 1818602.983561744,
+            "watts": 200.38,
+            "sm_mhz": 2370.0,
+            "temp_c": 47.0
+          },
+          {
+            "monotonic_s": 1818603.156894291,
+            "watts": 200.66,
+            "sm_mhz": 2370.0,
+            "temp_c": 47.0
+          },
+          {
+            "monotonic_s": 1818603.332840203,
+            "watts": 200.66,
+            "sm_mhz": 2370.0,
+            "temp_c": 47.0
+          },
+          {
+            "monotonic_s": 1818603.506897881,
+            "watts": 200.66,
+            "sm_mhz": 2370.0,
+            "temp_c": 47.0
+          },
+          {
+            "monotonic_s": 1818603.682606089,
+            "watts": 201.03,
+            "sm_mhz": 2370.0,
+            "temp_c": 47.0
+          },
+          {
+            "monotonic_s": 1818603.856794786,
+            "watts": 201.03,
+            "sm_mhz": 2370.0,
+            "temp_c": 47.0
+          },
+          {
+            "monotonic_s": 1818604.032585726,
+            "watts": 201.03,
+            "sm_mhz": 2370.0,
+            "temp_c": 47.0
+          },
+          {
+            "monotonic_s": 1818604.20849731,
+            "watts": 200.77,
+            "sm_mhz": 2370.0,
+            "temp_c": 47.0
+          },
+          {
+            "monotonic_s": 1818604.385929564,
+            "watts": 200.77,
+            "sm_mhz": 2370.0,
+            "temp_c": 47.0
+          },
+          {
+            "monotonic_s": 1818604.560888936,
+            "watts": 200.77,
+            "sm_mhz": 2370.0,
+            "temp_c": 47.0
+          },
+          {
+            "monotonic_s": 1818604.7338629,
+            "watts": 200.46,
+            "sm_mhz": 2370.0,
+            "temp_c": 48.0
+          },
+          {
+            "monotonic_s": 1818604.907527907,
+            "watts": 200.46,
+            "sm_mhz": 2370.0,
+            "temp_c": 48.0
+          },
+          {
+            "monotonic_s": 1818605.081737748,
+            "watts": 200.46,
+            "sm_mhz": 2370.0,
+            "temp_c": 48.0
+          },
+          {
+            "monotonic_s": 1818605.257460709,
+            "watts": 200.41,
+            "sm_mhz": 2370.0,
+            "temp_c": 48.0
+          },
+          {
+            "monotonic_s": 1818605.431949657,
+            "watts": 200.41,
+            "sm_mhz": 2370.0,
+            "temp_c": 48.0
+          },
+          {
+            "monotonic_s": 1818605.605859219,
+            "watts": 200.55,
+            "sm_mhz": 2370.0,
+            "temp_c": 48.0
+          },
+          {
+            "monotonic_s": 1818605.781160727,
+            "watts": 200.55,
+            "sm_mhz": 2370.0,
+            "temp_c": 48.0
+          },
+          {
+            "monotonic_s": 1818605.954889135,
+            "watts": 200.55,
+            "sm_mhz": 2370.0,
+            "temp_c": 48.0
+          },
+          {
+            "monotonic_s": 1818606.128042387,
+            "watts": 200.76,
+            "sm_mhz": 2370.0,
+            "temp_c": 48.0
+          }
+        ],
+        "raw_file": "gpu_B39.raw.json",
+        "source_sha256": "4aa50b62abafc6c5c6fb25a2159bf2eda3b3423a30f83d1e96dead4a9196888c"
+      },
+      {
+        "run_id": "k3-audit-aerial-20261121.B42",
+        "config": {
+          "bw_mhz": 40,
+          "prb": 106,
+          "qm": 4,
+          "C": 4,
+          "Z": 384,
+          "I_max": 5,
+          "B": 42,
+          "seed": "0x20261118 + 40*999 + (slot<<32)",
+          "waveform": "Seeded BG1/16QAM OFDM, 14x2048 Q15 per slot, 12 data symbols"
+        },
+        "cores": {
+          "host_affinity": [
+            2,
+            3
+          ],
+          "gpu": "GPU-0b540c51-2bd3-1059-c127-036fa3af5561"
+        },
+        "samples": 200,
+        "p50": 258.125,
+        "p95": 261.305,
+        "p99": 265.078,
+        "max": 270.309082,
+        "unit": "us",
+        "time_scope": "synchronous host submission to batch completion, ready inputs",
+        "amortized": {
+          "p50": 6.145833333333333,
+          "p95": 6.2215476190476195,
+          "p99": 6.311380952380952,
+          "max": 6.435930523809524
+        },
+        "power_w": 181.77323529411765,
+        "power_scope": "nvidia-smi card-only, sustained workload window in same process",
+        "power_samples": [
+          {
+            "monotonic_s": 1818607.84114196,
+            "watts": 66.24,
+            "sm_mhz": 2385.0,
+            "temp_c": 45.0
+          },
+          {
+            "monotonic_s": 1818608.024374941,
+            "watts": 66.24,
+            "sm_mhz": 2385.0,
+            "temp_c": 46.0
+          },
+          {
+            "monotonic_s": 1818608.199700035,
+            "watts": 66.24,
+            "sm_mhz": 2385.0,
+            "temp_c": 46.0
+          },
+          {
+            "monotonic_s": 1818608.373424955,
+            "watts": 66.24,
+            "sm_mhz": 2385.0,
+            "temp_c": 46.0
+          },
+          {
+            "monotonic_s": 1818608.546836378,
+            "watts": 66.24,
+            "sm_mhz": 2385.0,
+            "temp_c": 46.0
+          },
+          {
+            "monotonic_s": 1818608.719776833,
+            "watts": 173.71,
+            "sm_mhz": 2370.0,
+            "temp_c": 48.0
+          },
+          {
+            "monotonic_s": 1818608.893238909,
+            "watts": 173.71,
+            "sm_mhz": 2370.0,
+            "temp_c": 48.0
+          },
+          {
+            "monotonic_s": 1818609.072220166,
+            "watts": 173.71,
+            "sm_mhz": 2370.0,
+            "temp_c": 48.0
+          },
+          {
+            "monotonic_s": 1818609.247303538,
+            "watts": 204.18,
+            "sm_mhz": 2370.0,
+            "temp_c": 48.0
+          },
+          {
+            "monotonic_s": 1818609.42205648,
+            "watts": 204.18,
+            "sm_mhz": 2370.0,
+            "temp_c": 48.0
+          },
+          {
+            "monotonic_s": 1818609.598129255,
+            "watts": 204.48,
+            "sm_mhz": 2370.0,
+            "temp_c": 48.0
+          },
+          {
+            "monotonic_s": 1818609.773850145,
+            "watts": 204.48,
+            "sm_mhz": 2370.0,
+            "temp_c": 48.0
+          },
+          {
+            "monotonic_s": 1818609.948410394,
+            "watts": 204.48,
+            "sm_mhz": 2370.0,
+            "temp_c": 48.0
+          },
+          {
+            "monotonic_s": 1818610.121979181,
+            "watts": 204.6,
+            "sm_mhz": 2370.0,
+            "temp_c": 49.0
+          },
+          {
+            "monotonic_s": 1818610.297152532,
+            "watts": 204.6,
+            "sm_mhz": 2370.0,
+            "temp_c": 49.0
+          },
+          {
+            "monotonic_s": 1818610.47295903,
+            "watts": 204.6,
+            "sm_mhz": 2370.0,
+            "temp_c": 49.0
+          },
+          {
+            "monotonic_s": 1818610.648017723,
+            "watts": 204.73,
+            "sm_mhz": 2370.0,
+            "temp_c": 49.0
+          },
+          {
+            "monotonic_s": 1818610.821847859,
+            "watts": 204.73,
+            "sm_mhz": 2370.0,
+            "temp_c": 49.0
+          },
+          {
+            "monotonic_s": 1818610.995107537,
+            "watts": 204.73,
+            "sm_mhz": 2370.0,
+            "temp_c": 49.0
+          },
+          {
+            "monotonic_s": 1818611.167902456,
+            "watts": 204.8,
+            "sm_mhz": 2370.0,
+            "temp_c": 49.0
+          },
+          {
+            "monotonic_s": 1818611.340699762,
+            "watts": 204.8,
+            "sm_mhz": 2370.0,
+            "temp_c": 49.0
+          },
+          {
+            "monotonic_s": 1818611.514102342,
+            "watts": 204.8,
+            "sm_mhz": 2370.0,
+            "temp_c": 49.0
+          },
+          {
+            "monotonic_s": 1818611.687406744,
+            "watts": 204.99,
+            "sm_mhz": 2370.0,
+            "temp_c": 49.0
+          },
+          {
+            "monotonic_s": 1818611.85980973,
+            "watts": 204.99,
+            "sm_mhz": 2370.0,
+            "temp_c": 49.0
+          },
+          {
+            "monotonic_s": 1818612.032559454,
+            "watts": 204.99,
+            "sm_mhz": 2370.0,
+            "temp_c": 49.0
+          },
+          {
+            "monotonic_s": 1818612.206309035,
+            "watts": 205.23,
+            "sm_mhz": 2362.0,
+            "temp_c": 49.0
+          },
+          {
+            "monotonic_s": 1818612.380179317,
+            "watts": 205.23,
+            "sm_mhz": 2362.0,
+            "temp_c": 49.0
+          },
+          {
+            "monotonic_s": 1818612.558077475,
+            "watts": 205.23,
+            "sm_mhz": 2362.0,
+            "temp_c": 49.0
+          },
+          {
+            "monotonic_s": 1818612.734108289,
+            "watts": 205.37,
+            "sm_mhz": 2370.0,
+            "temp_c": 49.0
+          },
+          {
+            "monotonic_s": 1818612.909376813,
+            "watts": 205.37,
+            "sm_mhz": 2370.0,
+            "temp_c": 49.0
+          },
+          {
+            "monotonic_s": 1818613.083916937,
+            "watts": 205.55,
+            "sm_mhz": 2370.0,
+            "temp_c": 49.0
+          },
+          {
+            "monotonic_s": 1818613.258856503,
+            "watts": 205.55,
+            "sm_mhz": 2370.0,
+            "temp_c": 49.0
+          },
+          {
+            "monotonic_s": 1818613.432488196,
+            "watts": 205.55,
+            "sm_mhz": 2370.0,
+            "temp_c": 49.0
+          },
+          {
+            "monotonic_s": 1818613.607205507,
+            "watts": 205.72,
+            "sm_mhz": 2370.0,
+            "temp_c": 49.0
+          }
+        ],
+        "raw_file": "gpu_B42.raw.json",
+        "source_sha256": "4aa50b62abafc6c5c6fb25a2159bf2eda3b3423a30f83d1e96dead4a9196888c"
+      },
+      {
+        "run_id": "k3-audit-aerial-20261121.B48",
+        "config": {
+          "bw_mhz": 40,
+          "prb": 106,
+          "qm": 4,
+          "C": 4,
+          "Z": 384,
+          "I_max": 5,
+          "B": 48,
+          "seed": "0x20261118 + 40*999 + (slot<<32)",
+          "waveform": "Seeded BG1/16QAM OFDM, 14x2048 Q15 per slot, 12 data symbols"
+        },
+        "cores": {
+          "host_affinity": [
+            2,
+            3
+          ],
+          "gpu": "GPU-0b540c51-2bd3-1059-c127-036fa3af5561"
+        },
+        "samples": 200,
+        "p50": 351.85,
+        "p95": 358.113,
+        "p99": 360.532,
+        "max": 361.181152,
+        "unit": "us",
+        "time_scope": "synchronous host submission to batch completion, ready inputs",
+        "amortized": {
+          "p50": 7.330208333333334,
+          "p95": 7.4606875,
+          "p99": 7.511083333333333,
+          "max": 7.524607333333333
+        },
+        "power_w": 166.94823529411764,
+        "power_scope": "nvidia-smi card-only, sustained workload window in same process",
+        "power_samples": [
+          {
+            "monotonic_s": 1818615.49454534,
+            "watts": 66.14,
+            "sm_mhz": 2370.0,
+            "temp_c": 46.0
+          },
+          {
+            "monotonic_s": 1818615.678314328,
+            "watts": 66.14,
+            "sm_mhz": 2370.0,
+            "temp_c": 46.0
+          },
+          {
+            "monotonic_s": 1818615.85499244,
+            "watts": 66.14,
+            "sm_mhz": 2370.0,
+            "temp_c": 46.0
+          },
+          {
+            "monotonic_s": 1818616.030484334,
+            "watts": 66.14,
+            "sm_mhz": 2370.0,
+            "temp_c": 46.0
+          },
+          {
+            "monotonic_s": 1818616.204824507,
+            "watts": 154.47,
+            "sm_mhz": 2370.0,
+            "temp_c": 48.0
+          },
+          {
+            "monotonic_s": 1818616.37907889,
+            "watts": 154.47,
+            "sm_mhz": 2370.0,
+            "temp_c": 48.0
+          },
+          {
+            "monotonic_s": 1818616.553157904,
+            "watts": 154.47,
+            "sm_mhz": 2370.0,
+            "temp_c": 48.0
+          },
+          {
+            "monotonic_s": 1818616.72641954,
+            "watts": 182.61,
+            "sm_mhz": 2370.0,
+            "temp_c": 48.0
+          },
+          {
+            "monotonic_s": 1818616.899973232,
+            "watts": 182.61,
+            "sm_mhz": 2370.0,
+            "temp_c": 48.0
+          },
+          {
+            "monotonic_s": 1818617.073211036,
+            "watts": 182.61,
+            "sm_mhz": 2370.0,
+            "temp_c": 48.0
+          },
+          {
+            "monotonic_s": 1818617.246808107,
+            "watts": 182.96,
+            "sm_mhz": 2370.0,
+            "temp_c": 48.0
+          },
+          {
+            "monotonic_s": 1818617.420020775,
+            "watts": 182.96,
+            "sm_mhz": 2370.0,
+            "temp_c": 48.0
+          },
+          {
+            "monotonic_s": 1818617.594832028,
+            "watts": 183.16,
+            "sm_mhz": 2370.0,
+            "temp_c": 48.0
+          },
+          {
+            "monotonic_s": 1818617.769079272,
+            "watts": 183.16,
+            "sm_mhz": 2370.0,
+            "temp_c": 48.0
+          },
+          {
+            "monotonic_s": 1818617.942645885,
+            "watts": 183.16,
+            "sm_mhz": 2370.0,
+            "temp_c": 48.0
+          },
+          {
+            "monotonic_s": 1818618.115882974,
+            "watts": 183.15,
+            "sm_mhz": 2370.0,
+            "temp_c": 49.0
+          },
+          {
+            "monotonic_s": 1818618.288909608,
+            "watts": 183.15,
+            "sm_mhz": 2370.0,
+            "temp_c": 49.0
+          },
+          {
+            "monotonic_s": 1818618.462158657,
+            "watts": 183.15,
+            "sm_mhz": 2370.0,
+            "temp_c": 49.0
+          },
+          {
+            "monotonic_s": 1818618.635222847,
+            "watts": 183.27,
+            "sm_mhz": 2370.0,
+            "temp_c": 49.0
+          },
+          {
+            "monotonic_s": 1818618.808039303,
+            "watts": 183.27,
+            "sm_mhz": 2370.0,
+            "temp_c": 49.0
+          },
+          {
+            "monotonic_s": 1818618.981891782,
+            "watts": 183.27,
+            "sm_mhz": 2370.0,
+            "temp_c": 49.0
+          },
+          {
+            "monotonic_s": 1818619.160166687,
+            "watts": 183.6,
+            "sm_mhz": 2370.0,
+            "temp_c": 49.0
+          },
+          {
+            "monotonic_s": 1818619.346370974,
+            "watts": 183.6,
+            "sm_mhz": 2370.0,
+            "temp_c": 49.0
+          },
+          {
+            "monotonic_s": 1818619.520470364,
+            "watts": 183.6,
+            "sm_mhz": 2370.0,
+            "temp_c": 49.0
+          },
+          {
+            "monotonic_s": 1818619.69635686,
+            "watts": 183.49,
+            "sm_mhz": 2370.0,
+            "temp_c": 49.0
+          },
+          {
+            "monotonic_s": 1818619.870687635,
+            "watts": 183.49,
+            "sm_mhz": 2370.0,
+            "temp_c": 49.0
+          },
+          {
+            "monotonic_s": 1818620.04442846,
+            "watts": 183.49,
+            "sm_mhz": 2370.0,
+            "temp_c": 49.0
+          },
+          {
+            "monotonic_s": 1818620.221332884,
+            "watts": 183.36,
+            "sm_mhz": 2370.0,
+            "temp_c": 49.0
+          },
+          {
+            "monotonic_s": 1818620.409588523,
+            "watts": 183.36,
+            "sm_mhz": 2370.0,
+            "temp_c": 49.0
+          },
+          {
+            "monotonic_s": 1818620.583260984,
+            "watts": 183.53,
+            "sm_mhz": 2370.0,
+            "temp_c": 49.0
+          },
+          {
+            "monotonic_s": 1818620.758818892,
+            "watts": 183.53,
+            "sm_mhz": 2370.0,
+            "temp_c": 49.0
+          },
+          {
+            "monotonic_s": 1818620.933181566,
+            "watts": 183.53,
+            "sm_mhz": 2370.0,
+            "temp_c": 49.0
+          },
+          {
+            "monotonic_s": 1818621.106770771,
+            "watts": 183.6,
+            "sm_mhz": 2370.0,
+            "temp_c": 49.0
+          },
+          {
+            "monotonic_s": 1818621.285044726,
+            "watts": 183.6,
+            "sm_mhz": 2370.0,
+            "temp_c": 49.0
+          }
+        ],
+        "raw_file": "gpu_B48.raw.json",
+        "source_sha256": "4aa50b62abafc6c5c6fb25a2159bf2eda3b3423a30f83d1e96dead4a9196888c"
+      },
+      {
+        "run_id": "k3-audit-aerial-20261121.B64",
+        "config": {
+          "bw_mhz": 40,
+          "prb": 106,
+          "qm": 4,
+          "C": 4,
+          "Z": 384,
+          "I_max": 5,
+          "B": 64,
+          "seed": "0x20261118 + 40*999 + (slot<<32)",
+          "waveform": "Seeded BG1/16QAM OFDM, 14x2048 Q15 per slot, 12 data symbols"
+        },
+        "cores": {
+          "host_affinity": [
+            2,
+            3
+          ],
+          "gpu": "GPU-0b540c51-2bd3-1059-c127-036fa3af5561"
+        },
+        "samples": 200,
+        "p50": 395.778,
+        "p95": 398.727,
+        "p99": 404.323,
+        "max": 405.606201,
+        "unit": "us",
+        "time_scope": "synchronous host submission to batch completion, ready inputs",
+        "amortized": {
+          "p50": 6.18403125,
+          "p95": 6.230109375,
+          "p99": 6.317546875,
+          "max": 6.337596890625
+        },
+        "power_w": 175.58742857142857,
+        "power_scope": "nvidia-smi card-only, sustained workload window in same process",
+        "power_samples": [
+          {
+            "monotonic_s": 1818623.11848419,
+            "watts": 65.43,
+            "sm_mhz": 2385.0,
+            "temp_c": 47.0
+          },
+          {
+            "monotonic_s": 1818623.300887295,
+            "watts": 65.43,
+            "sm_mhz": 2370.0,
+            "temp_c": 48.0
+          },
+          {
+            "monotonic_s": 1818623.477488938,
+            "watts": 65.43,
+            "sm_mhz": 2370.0,
+            "temp_c": 48.0
+          },
+          {
+            "monotonic_s": 1818623.651853188,
+            "watts": 65.43,
+            "sm_mhz": 2370.0,
+            "temp_c": 48.0
+          },
+          {
+            "monotonic_s": 1818623.826393435,
+            "watts": 65.43,
+            "sm_mhz": 2370.0,
+            "temp_c": 49.0
+          },
+          {
+            "monotonic_s": 1818624.000182275,
+            "watts": 65.43,
+            "sm_mhz": 2370.0,
+            "temp_c": 49.0
+          },
+          {
+            "monotonic_s": 1818624.174048504,
+            "watts": 65.43,
+            "sm_mhz": 2370.0,
+            "temp_c": 49.0
+          },
+          {
+            "monotonic_s": 1818624.347681519,
+            "watts": 202.3,
+            "sm_mhz": 2370.0,
+            "temp_c": 50.0
+          },
+          {
+            "monotonic_s": 1818624.520761705,
+            "watts": 202.3,
+            "sm_mhz": 2370.0,
+            "temp_c": 50.0
+          },
+          {
+            "monotonic_s": 1818624.693526232,
+            "watts": 202.3,
+            "sm_mhz": 2370.0,
+            "temp_c": 50.0
+          },
+          {
+            "monotonic_s": 1818624.870748551,
+            "watts": 202.35,
+            "sm_mhz": 2370.0,
+            "temp_c": 50.0
+          },
+          {
+            "monotonic_s": 1818625.045629295,
+            "watts": 202.35,
+            "sm_mhz": 2370.0,
+            "temp_c": 50.0
+          },
+          {
+            "monotonic_s": 1818625.219104766,
+            "watts": 202.62,
+            "sm_mhz": 2370.0,
+            "temp_c": 50.0
+          },
+          {
+            "monotonic_s": 1818625.393822874,
+            "watts": 202.62,
+            "sm_mhz": 2370.0,
+            "temp_c": 50.0
+          },
+          {
+            "monotonic_s": 1818625.570951064,
+            "watts": 202.62,
+            "sm_mhz": 2370.0,
+            "temp_c": 50.0
+          },
+          {
+            "monotonic_s": 1818625.74536113,
+            "watts": 203.05,
+            "sm_mhz": 2370.0,
+            "temp_c": 51.0
+          },
+          {
+            "monotonic_s": 1818625.918751843,
+            "watts": 203.05,
+            "sm_mhz": 2370.0,
+            "temp_c": 51.0
+          },
+          {
+            "monotonic_s": 1818626.091698901,
+            "watts": 203.05,
+            "sm_mhz": 2370.0,
+            "temp_c": 51.0
+          },
+          {
+            "monotonic_s": 1818626.264760497,
+            "watts": 203.27,
+            "sm_mhz": 2370.0,
+            "temp_c": 51.0
+          },
+          {
+            "monotonic_s": 1818626.437555079,
+            "watts": 203.27,
+            "sm_mhz": 2370.0,
+            "temp_c": 51.0
+          },
+          {
+            "monotonic_s": 1818626.612146901,
+            "watts": 203.27,
+            "sm_mhz": 2370.0,
+            "temp_c": 51.0
+          },
+          {
+            "monotonic_s": 1818626.786126231,
+            "watts": 203.26,
+            "sm_mhz": 2370.0,
+            "temp_c": 51.0
+          },
+          {
+            "monotonic_s": 1818626.95997492,
+            "watts": 203.26,
+            "sm_mhz": 2370.0,
+            "temp_c": 51.0
+          },
+          {
+            "monotonic_s": 1818627.133190464,
+            "watts": 203.26,
+            "sm_mhz": 2370.0,
+            "temp_c": 51.0
+          },
+          {
+            "monotonic_s": 1818627.306239806,
+            "watts": 203.39,
+            "sm_mhz": 2370.0,
+            "temp_c": 51.0
+          },
+          {
+            "monotonic_s": 1818627.479214199,
+            "watts": 203.39,
+            "sm_mhz": 2370.0,
+            "temp_c": 51.0
+          },
+          {
+            "monotonic_s": 1818627.652795497,
+            "watts": 203.39,
+            "sm_mhz": 2370.0,
+            "temp_c": 51.0
+          },
+          {
+            "monotonic_s": 1818627.826023566,
+            "watts": 203.69,
+            "sm_mhz": 2370.0,
+            "temp_c": 51.0
+          },
+          {
+            "monotonic_s": 1818627.999050961,
+            "watts": 203.69,
+            "sm_mhz": 2370.0,
+            "temp_c": 51.0
+          },
+          {
+            "monotonic_s": 1818628.171928699,
+            "watts": 203.69,
+            "sm_mhz": 2370.0,
+            "temp_c": 51.0
+          },
+          {
+            "monotonic_s": 1818628.345097182,
+            "watts": 203.59,
+            "sm_mhz": 2370.0,
+            "temp_c": 51.0
+          },
+          {
+            "monotonic_s": 1818628.518303516,
+            "watts": 203.59,
+            "sm_mhz": 2370.0,
+            "temp_c": 51.0
+          },
+          {
+            "monotonic_s": 1818628.691709574,
+            "watts": 203.59,
+            "sm_mhz": 2370.0,
+            "temp_c": 51.0
+          },
+          {
+            "monotonic_s": 1818628.865019575,
+            "watts": 203.67,
+            "sm_mhz": 2370.0,
+            "temp_c": 51.0
+          },
+          {
+            "monotonic_s": 1818629.038166217,
+            "watts": 203.67,
+            "sm_mhz": 2370.0,
+            "temp_c": 51.0
+          }
+        ],
+        "raw_file": "gpu_B64.raw.json",
+        "source_sha256": "4aa50b62abafc6c5c6fb25a2159bf2eda3b3423a30f83d1e96dead4a9196888c"
+      }
+    ],
+    "host_scope": "Oran Aerial VM with PCI-passthrough RTX 5090; guest CPU affinity recorded; host physical CPU lease was not acquired.",
+    "clock_control": "2400 MHz graphics lock requested, sampled actual SM clocks retained per point, setting reset following run."
+  },
+  "power_scope_and_sensitivity": {
+    "scope": "conditional electrical power equality for one ready 40-MHz cell per K3 board, conditional on the K3 delivering the same service. RTX power measured; K3 6.5\u201315 W values are scenarios, separate active-SoC envelope and board input scopes.",
+    "ready_batch_deadline_us": 500,
+    "includes_k3_latency_validation": false,
+    "measured_batch_thresholds": [
+      {
+        "B": 16,
+        "p99_us": 200.837,
+        "card_w": 124.92677419354838,
+        "k3_power_break_even_w": [
+          {
+            "gpu_fixed_host_w": 0,
+            "k3_added_per_board_w": 0,
+            "assumed_k3_base_w": 7.807923387096774
+          },
+          {
+            "gpu_fixed_host_w": 0,
+            "k3_added_per_board_w": 2,
+            "assumed_k3_base_w": 5.807923387096774
+          },
+          {
+            "gpu_fixed_host_w": 50,
+            "k3_added_per_board_w": 0,
+            "assumed_k3_base_w": 10.932923387096775
+          },
+          {
+            "gpu_fixed_host_w": 50,
+            "k3_added_per_board_w": 2,
+            "assumed_k3_base_w": 8.932923387096775
+          }
+        ]
+      },
+      {
+        "B": 32,
+        "p99_us": 239.787,
+        "card_w": 163.9085294117647,
+        "k3_power_break_even_w": [
+          {
+            "gpu_fixed_host_w": 0,
+            "k3_added_per_board_w": 0,
+            "assumed_k3_base_w": 5.122141544117647
+          },
+          {
+            "gpu_fixed_host_w": 0,
+            "k3_added_per_board_w": 2,
+            "assumed_k3_base_w": 3.122141544117647
+          },
+          {
+            "gpu_fixed_host_w": 50,
+            "k3_added_per_board_w": 0,
+            "assumed_k3_base_w": 6.684641544117647
+          },
+          {
+            "gpu_fixed_host_w": 50,
+            "k3_added_per_board_w": 2,
+            "assumed_k3_base_w": 4.684641544117647
+          }
+        ]
+      },
+      {
+        "B": 39,
+        "p99_us": 259.006,
+        "card_w": 178.6494117647059,
+        "k3_power_break_even_w": [
+          {
+            "gpu_fixed_host_w": 0,
+            "k3_added_per_board_w": 0,
+            "assumed_k3_base_w": 4.580754147812971
+          },
+          {
+            "gpu_fixed_host_w": 0,
+            "k3_added_per_board_w": 2,
+            "assumed_k3_base_w": 2.5807541478129714
+          },
+          {
+            "gpu_fixed_host_w": 50,
+            "k3_added_per_board_w": 0,
+            "assumed_k3_base_w": 5.862805429864253
+          },
+          {
+            "gpu_fixed_host_w": 50,
+            "k3_added_per_board_w": 2,
+            "assumed_k3_base_w": 3.8628054298642533
+          }
+        ]
+      },
+      {
+        "B": 42,
+        "p99_us": 265.078,
+        "card_w": 181.77323529411765,
+        "k3_power_break_even_w": [
+          {
+            "gpu_fixed_host_w": 0,
+            "k3_added_per_board_w": 0,
+            "assumed_k3_base_w": 4.327934173669468
+          },
+          {
+            "gpu_fixed_host_w": 0,
+            "k3_added_per_board_w": 2,
+            "assumed_k3_base_w": 2.327934173669468
+          },
+          {
+            "gpu_fixed_host_w": 50,
+            "k3_added_per_board_w": 0,
+            "assumed_k3_base_w": 5.518410364145659
+          },
+          {
+            "gpu_fixed_host_w": 50,
+            "k3_added_per_board_w": 2,
+            "assumed_k3_base_w": 3.5184103641456588
+          }
+        ]
+      },
+      {
+        "B": 48,
+        "p99_us": 360.532,
+        "card_w": 166.94823529411764,
+        "k3_power_break_even_w": [
+          {
+            "gpu_fixed_host_w": 0,
+            "k3_added_per_board_w": 0,
+            "assumed_k3_base_w": 3.4780882352941176
+          },
+          {
+            "gpu_fixed_host_w": 0,
+            "k3_added_per_board_w": 2,
+            "assumed_k3_base_w": 1.4780882352941176
+          },
+          {
+            "gpu_fixed_host_w": 50,
+            "k3_added_per_board_w": 0,
+            "assumed_k3_base_w": 4.519754901960784
+          },
+          {
+            "gpu_fixed_host_w": 50,
+            "k3_added_per_board_w": 2,
+            "assumed_k3_base_w": 2.519754901960784
+          }
+        ]
+      },
+      {
+        "B": 64,
+        "p99_us": 404.323,
+        "card_w": 175.58742857142857,
+        "k3_power_break_even_w": [
+          {
+            "gpu_fixed_host_w": 0,
+            "k3_added_per_board_w": 0,
+            "assumed_k3_base_w": 2.7435535714285715
+          },
+          {
+            "gpu_fixed_host_w": 0,
+            "k3_added_per_board_w": 2,
+            "assumed_k3_base_w": 0.7435535714285715
+          },
+          {
+            "gpu_fixed_host_w": 50,
+            "k3_added_per_board_w": 0,
+            "assumed_k3_base_w": 3.5248035714285715
+          },
+          {
+            "gpu_fixed_host_w": 50,
+            "k3_added_per_board_w": 2,
+            "assumed_k3_base_w": 1.5248035714285715
+          }
+        ]
+      }
+    ],
+    "first_measured_batch_on_grid": [
+      {
+        "k3_assumed_base_w": 6.5,
+        "gpu_added_host_w": 0,
+        "k3_added_per_board_w": 0,
+        "min_measured_feasible_B": 32
+      },
+      {
+        "k3_assumed_base_w": 7.0,
+        "gpu_added_host_w": 0,
+        "k3_added_per_board_w": 0,
+        "min_measured_feasible_B": 32
+      },
+      {
+        "k3_assumed_base_w": 7.5,
+        "gpu_added_host_w": 0,
+        "k3_added_per_board_w": 0,
+        "min_measured_feasible_B": 32
+      },
+      {
+        "k3_assumed_base_w": 8.0,
+        "gpu_added_host_w": 0,
+        "k3_added_per_board_w": 0,
+        "min_measured_feasible_B": 16
+      },
+      {
+        "k3_assumed_base_w": 8.5,
+        "gpu_added_host_w": 0,
+        "k3_added_per_board_w": 0,
+        "min_measured_feasible_B": 16
+      },
+      {
+        "k3_assumed_base_w": 9.0,
+        "gpu_added_host_w": 0,
+        "k3_added_per_board_w": 0,
+        "min_measured_feasible_B": 16
+      },
+      {
+        "k3_assumed_base_w": 9.5,
+        "gpu_added_host_w": 0,
+        "k3_added_per_board_w": 0,
+        "min_measured_feasible_B": 16
+      },
+      {
+        "k3_assumed_base_w": 10.0,
+        "gpu_added_host_w": 0,
+        "k3_added_per_board_w": 0,
+        "min_measured_feasible_B": 16
+      },
+      {
+        "k3_assumed_base_w": 10.5,
+        "gpu_added_host_w": 0,
+        "k3_added_per_board_w": 0,
+        "min_measured_feasible_B": 16
+      },
+      {
+        "k3_assumed_base_w": 11.0,
+        "gpu_added_host_w": 0,
+        "k3_added_per_board_w": 0,
+        "min_measured_feasible_B": 16
+      },
+      {
+        "k3_assumed_base_w": 11.5,
+        "gpu_added_host_w": 0,
+        "k3_added_per_board_w": 0,
+        "min_measured_feasible_B": 16
+      },
+      {
+        "k3_assumed_base_w": 12.0,
+        "gpu_added_host_w": 0,
+        "k3_added_per_board_w": 0,
+        "min_measured_feasible_B": 16
+      },
+      {
+        "k3_assumed_base_w": 12.5,
+        "gpu_added_host_w": 0,
+        "k3_added_per_board_w": 0,
+        "min_measured_feasible_B": 16
+      },
+      {
+        "k3_assumed_base_w": 13.0,
+        "gpu_added_host_w": 0,
+        "k3_added_per_board_w": 0,
+        "min_measured_feasible_B": 16
+      },
+      {
+        "k3_assumed_base_w": 13.5,
+        "gpu_added_host_w": 0,
+        "k3_added_per_board_w": 0,
+        "min_measured_feasible_B": 16
+      },
+      {
+        "k3_assumed_base_w": 14.0,
+        "gpu_added_host_w": 0,
+        "k3_added_per_board_w": 0,
+        "min_measured_feasible_B": 16
+      },
+      {
+        "k3_assumed_base_w": 14.5,
+        "gpu_added_host_w": 0,
+        "k3_added_per_board_w": 0,
+        "min_measured_feasible_B": 16
+      },
+      {
+        "k3_assumed_base_w": 15.0,
+        "gpu_added_host_w": 0,
+        "k3_added_per_board_w": 0,
+        "min_measured_feasible_B": 16
+      },
+      {
+        "k3_assumed_base_w": 6.5,
+        "gpu_added_host_w": 0,
+        "k3_added_per_board_w": 2,
+        "min_measured_feasible_B": 16
+      },
+      {
+        "k3_assumed_base_w": 7.0,
+        "gpu_added_host_w": 0,
+        "k3_added_per_board_w": 2,
+        "min_measured_feasible_B": 16
+      },
+      {
+        "k3_assumed_base_w": 7.5,
+        "gpu_added_host_w": 0,
+        "k3_added_per_board_w": 2,
+        "min_measured_feasible_B": 16
+      },
+      {
+        "k3_assumed_base_w": 8.0,
+        "gpu_added_host_w": 0,
+        "k3_added_per_board_w": 2,
+        "min_measured_feasible_B": 16
+      },
+      {
+        "k3_assumed_base_w": 8.5,
+        "gpu_added_host_w": 0,
+        "k3_added_per_board_w": 2,
+        "min_measured_feasible_B": 16
+      },
+      {
+        "k3_assumed_base_w": 9.0,
+        "gpu_added_host_w": 0,
+        "k3_added_per_board_w": 2,
+        "min_measured_feasible_B": 16
+      },
+      {
+        "k3_assumed_base_w": 9.5,
+        "gpu_added_host_w": 0,
+        "k3_added_per_board_w": 2,
+        "min_measured_feasible_B": 16
+      },
+      {
+        "k3_assumed_base_w": 10.0,
+        "gpu_added_host_w": 0,
+        "k3_added_per_board_w": 2,
+        "min_measured_feasible_B": 16
+      },
+      {
+        "k3_assumed_base_w": 10.5,
+        "gpu_added_host_w": 0,
+        "k3_added_per_board_w": 2,
+        "min_measured_feasible_B": 16
+      },
+      {
+        "k3_assumed_base_w": 11.0,
+        "gpu_added_host_w": 0,
+        "k3_added_per_board_w": 2,
+        "min_measured_feasible_B": 16
+      },
+      {
+        "k3_assumed_base_w": 11.5,
+        "gpu_added_host_w": 0,
+        "k3_added_per_board_w": 2,
+        "min_measured_feasible_B": 16
+      },
+      {
+        "k3_assumed_base_w": 12.0,
+        "gpu_added_host_w": 0,
+        "k3_added_per_board_w": 2,
+        "min_measured_feasible_B": 16
+      },
+      {
+        "k3_assumed_base_w": 12.5,
+        "gpu_added_host_w": 0,
+        "k3_added_per_board_w": 2,
+        "min_measured_feasible_B": 16
+      },
+      {
+        "k3_assumed_base_w": 13.0,
+        "gpu_added_host_w": 0,
+        "k3_added_per_board_w": 2,
+        "min_measured_feasible_B": 16
+      },
+      {
+        "k3_assumed_base_w": 13.5,
+        "gpu_added_host_w": 0,
+        "k3_added_per_board_w": 2,
+        "min_measured_feasible_B": 16
+      },
+      {
+        "k3_assumed_base_w": 14.0,
+        "gpu_added_host_w": 0,
+        "k3_added_per_board_w": 2,
+        "min_measured_feasible_B": 16
+      },
+      {
+        "k3_assumed_base_w": 14.5,
+        "gpu_added_host_w": 0,
+        "k3_added_per_board_w": 2,
+        "min_measured_feasible_B": 16
+      },
+      {
+        "k3_assumed_base_w": 15.0,
+        "gpu_added_host_w": 0,
+        "k3_added_per_board_w": 2,
+        "min_measured_feasible_B": 16
+      },
+      {
+        "k3_assumed_base_w": 6.5,
+        "gpu_added_host_w": 50,
+        "k3_added_per_board_w": 0,
+        "min_measured_feasible_B": 39
+      },
+      {
+        "k3_assumed_base_w": 7.0,
+        "gpu_added_host_w": 50,
+        "k3_added_per_board_w": 0,
+        "min_measured_feasible_B": 32
+      },
+      {
+        "k3_assumed_base_w": 7.5,
+        "gpu_added_host_w": 50,
+        "k3_added_per_board_w": 0,
+        "min_measured_feasible_B": 32
+      },
+      {
+        "k3_assumed_base_w": 8.0,
+        "gpu_added_host_w": 50,
+        "k3_added_per_board_w": 0,
+        "min_measured_feasible_B": 32
+      },
+      {
+        "k3_assumed_base_w": 8.5,
+        "gpu_added_host_w": 50,
+        "k3_added_per_board_w": 0,
+        "min_measured_feasible_B": 32
+      },
+      {
+        "k3_assumed_base_w": 9.0,
+        "gpu_added_host_w": 50,
+        "k3_added_per_board_w": 0,
+        "min_measured_feasible_B": 32
+      },
+      {
+        "k3_assumed_base_w": 9.5,
+        "gpu_added_host_w": 50,
+        "k3_added_per_board_w": 0,
+        "min_measured_feasible_B": 32
+      },
+      {
+        "k3_assumed_base_w": 10.0,
+        "gpu_added_host_w": 50,
+        "k3_added_per_board_w": 0,
+        "min_measured_feasible_B": 32
+      },
+      {
+        "k3_assumed_base_w": 10.5,
+        "gpu_added_host_w": 50,
+        "k3_added_per_board_w": 0,
+        "min_measured_feasible_B": 32
+      },
+      {
+        "k3_assumed_base_w": 11.0,
+        "gpu_added_host_w": 50,
+        "k3_added_per_board_w": 0,
+        "min_measured_feasible_B": 16
+      },
+      {
+        "k3_assumed_base_w": 11.5,
+        "gpu_added_host_w": 50,
+        "k3_added_per_board_w": 0,
+        "min_measured_feasible_B": 16
+      },
+      {
+        "k3_assumed_base_w": 12.0,
+        "gpu_added_host_w": 50,
+        "k3_added_per_board_w": 0,
+        "min_measured_feasible_B": 16
+      },
+      {
+        "k3_assumed_base_w": 12.5,
+        "gpu_added_host_w": 50,
+        "k3_added_per_board_w": 0,
+        "min_measured_feasible_B": 16
+      },
+      {
+        "k3_assumed_base_w": 13.0,
+        "gpu_added_host_w": 50,
+        "k3_added_per_board_w": 0,
+        "min_measured_feasible_B": 16
+      },
+      {
+        "k3_assumed_base_w": 13.5,
+        "gpu_added_host_w": 50,
+        "k3_added_per_board_w": 0,
+        "min_measured_feasible_B": 16
+      },
+      {
+        "k3_assumed_base_w": 14.0,
+        "gpu_added_host_w": 50,
+        "k3_added_per_board_w": 0,
+        "min_measured_feasible_B": 16
+      },
+      {
+        "k3_assumed_base_w": 14.5,
+        "gpu_added_host_w": 50,
+        "k3_added_per_board_w": 0,
+        "min_measured_feasible_B": 16
+      },
+      {
+        "k3_assumed_base_w": 15.0,
+        "gpu_added_host_w": 50,
+        "k3_added_per_board_w": 0,
+        "min_measured_feasible_B": 16
+      },
+      {
+        "k3_assumed_base_w": 6.5,
+        "gpu_added_host_w": 50,
+        "k3_added_per_board_w": 2,
+        "min_measured_feasible_B": 32
+      },
+      {
+        "k3_assumed_base_w": 7.0,
+        "gpu_added_host_w": 50,
+        "k3_added_per_board_w": 2,
+        "min_measured_feasible_B": 32
+      },
+      {
+        "k3_assumed_base_w": 7.5,
+        "gpu_added_host_w": 50,
+        "k3_added_per_board_w": 2,
+        "min_measured_feasible_B": 32
+      },
+      {
+        "k3_assumed_base_w": 8.0,
+        "gpu_added_host_w": 50,
+        "k3_added_per_board_w": 2,
+        "min_measured_feasible_B": 32
+      },
+      {
+        "k3_assumed_base_w": 8.5,
+        "gpu_added_host_w": 50,
+        "k3_added_per_board_w": 2,
+        "min_measured_feasible_B": 32
+      },
+      {
+        "k3_assumed_base_w": 9.0,
+        "gpu_added_host_w": 50,
+        "k3_added_per_board_w": 2,
+        "min_measured_feasible_B": 16
+      },
+      {
+        "k3_assumed_base_w": 9.5,
+        "gpu_added_host_w": 50,
+        "k3_added_per_board_w": 2,
+        "min_measured_feasible_B": 16
+      },
+      {
+        "k3_assumed_base_w": 10.0,
+        "gpu_added_host_w": 50,
+        "k3_added_per_board_w": 2,
+        "min_measured_feasible_B": 16
+      },
+      {
+        "k3_assumed_base_w": 10.5,
+        "gpu_added_host_w": 50,
+        "k3_added_per_board_w": 2,
+        "min_measured_feasible_B": 16
+      },
+      {
+        "k3_assumed_base_w": 11.0,
+        "gpu_added_host_w": 50,
+        "k3_added_per_board_w": 2,
+        "min_measured_feasible_B": 16
+      },
+      {
+        "k3_assumed_base_w": 11.5,
+        "gpu_added_host_w": 50,
+        "k3_added_per_board_w": 2,
+        "min_measured_feasible_B": 16
+      },
+      {
+        "k3_assumed_base_w": 12.0,
+        "gpu_added_host_w": 50,
+        "k3_added_per_board_w": 2,
+        "min_measured_feasible_B": 16
+      },
+      {
+        "k3_assumed_base_w": 12.5,
+        "gpu_added_host_w": 50,
+        "k3_added_per_board_w": 2,
+        "min_measured_feasible_B": 16
+      },
+      {
+        "k3_assumed_base_w": 13.0,
+        "gpu_added_host_w": 50,
+        "k3_added_per_board_w": 2,
+        "min_measured_feasible_B": 16
+      },
+      {
+        "k3_assumed_base_w": 13.5,
+        "gpu_added_host_w": 50,
+        "k3_added_per_board_w": 2,
+        "min_measured_feasible_B": 16
+      },
+      {
+        "k3_assumed_base_w": 14.0,
+        "gpu_added_host_w": 50,
+        "k3_added_per_board_w": 2,
+        "min_measured_feasible_B": 16
+      },
+      {
+        "k3_assumed_base_w": 14.5,
+        "gpu_added_host_w": 50,
+        "k3_added_per_board_w": 2,
+        "min_measured_feasible_B": 16
+      },
+      {
+        "k3_assumed_base_w": 15.0,
+        "gpu_added_host_w": 50,
+        "k3_added_per_board_w": 2,
+        "min_measured_feasible_B": 16
+      }
+    ]
+  },
+  "k3_power": {
+    "scope": "no board DC power channel available in this run",
+    "measured_load_profiles": {
+      "idle": null,
+      "four_a100_40mhz": null,
+      "eight_a100": null,
+      "sixteen_cores_100mhz": null,
+      "ime_concurrent": null
+    },
+    "external_scenarios": [
+      {
+        "watts": 6.5,
+        "scope": "historical active SoC envelope"
+      },
+      {
+        "watts": 15,
+        "scope": "Knopp workshop gNB board power estimate"
+      },
+      {
+        "watts": 25,
+        "scope": "Knopp workshop board+LLM upper envelope"
+      }
+    ]
+  },
+  "e2_guard": {
+    "source": "32 independent Q15 OFDM fixtures, FFT feeds the frontend, followed by rate recovery, BG1 LDPC and CRC",
+    "ai_scope": "the dApp actor was admitted; the calibrated full Edge-SLM and non-GEMM blocks did not fit the remaining slack",
+    "arms": [
+      {
+        "run_id": "k3-20000-phy_alone",
+        "config": {
+          "arm": "phy_alone",
+          "bw_mhz": 20,
+          "prb": 50,
+          "qm": 2,
+          "C": 2,
+          "Z": 224,
+          "I_max": 5,
+          "slots": 20000,
+          "spacing_us": 500,
+          "ai_guardrail_us": 465,
+          "seed": "0x20261118 ^ (20<<16) ^ (fixture<<32)",
+          "fixtures": 32,
+          "frequency_khz": 1800000
+        },
+        "cores": [
+          15,
+          8,
+          10
+        ],
+        "time_scope": "actual scheduled slot release to PHY completion in us",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "amortized": null,
+        "samples": 20000,
+        "p50": 433.003,
+        "p95": 456.543,
+        "p99": 468.42,
+        "max": 1023.168,
+        "phy_deadline_misses": 68,
+        "slot_drain_deadline_misses": 68,
+        "ai_completed": 0,
+        "ai_guard_crossings": 0,
+        "max_ai_block_drain_us": 0.0,
+        "max_ai_lateness_past_guard_us": 0.0,
+        "decode_failures": 0,
+        "on_time_correct_slots_per_s": 1993.2,
+        "raw_csv_sha256": "cd432f4a58dfba6ca71bd15004ddd237fa58ace6a20d8ab9369db3b90cc78e92"
+      },
+      {
+        "run_id": "k3-20000-guarded_ai",
+        "config": {
+          "arm": "guarded_ai",
+          "bw_mhz": 20,
+          "prb": 50,
+          "qm": 2,
+          "C": 2,
+          "Z": 224,
+          "I_max": 5,
+          "slots": 20000,
+          "spacing_us": 500,
+          "ai_guardrail_us": 465,
+          "seed": "0x20261118 ^ (20<<16) ^ (fixture<<32)",
+          "fixtures": 32,
+          "frequency_khz": 1800000
+        },
+        "cores": [
+          15,
+          8,
+          10
+        ],
+        "time_scope": "actual scheduled slot release to PHY completion in us",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "amortized": null,
+        "samples": 20000,
+        "p50": 434.876,
+        "p95": 460.754,
+        "p99": 479.46,
+        "max": 885.796,
+        "phy_deadline_misses": 60,
+        "slot_drain_deadline_misses": 63,
+        "ai_completed": 17405,
+        "ai_guard_crossings": 0,
+        "max_ai_block_drain_us": 3.75,
+        "max_ai_lateness_past_guard_us": 0.0,
+        "decode_failures": 0,
+        "on_time_correct_slots_per_s": 1994.0,
+        "raw_csv_sha256": "4ce9699b44cc388f6069029b05468af6ec82f717ddd73de44518d5f8c4122f9d"
+      }
+    ]
+  },
+  "inversion": {
+    "scope": "controlled 20-MHz PHY replay, not live RFsim",
+    "live_same_seed_status": {
+      "pool_8_vs_4_plus_4": "not run in paired live RFsim",
+      "software_ue_isolation": "not run in paired live RFsim"
+    },
+    "prior_context": {
+      "state_matrix": "results/k3_sa_operating_states_20261120/state_matrix.csv",
+      "upstream_split_commit": "d314cec3c7",
+      "note": "Prior full-config live RFsim and Knopp ulsim split are separate inputs and not causal ablations."
+    },
+    "paired_replay": [
+      {
+        "run_id": "k3-20000-inversion_spin",
+        "config": {
+          "arm": "inversion_spin",
+          "bw_mhz": 20,
+          "prb": 50,
+          "qm": 2,
+          "C": 2,
+          "Z": 224,
+          "I_max": 5,
+          "slots": 20000,
+          "spacing_us": 500,
+          "ai_guardrail_us": 465,
+          "seed": "0x20261118 ^ (20<<16) ^ (fixture<<32)",
+          "fixtures": 32,
+          "frequency_khz": 1800000,
+          "packer": "rvv",
+          "worker_wait": "spin"
+        },
+        "cores": [
+          15,
+          8,
+          10
+        ],
+        "time_scope": "actual scheduled slot release to PHY completion in us",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "amortized": null,
+        "samples": 20000,
+        "p50": 435.712,
+        "p95": 464.337,
+        "p99": 477.004,
+        "max": 547.253,
+        "phy_deadline_misses": 68,
+        "slot_drain_deadline_misses": 69,
+        "ai_completed": 0,
+        "ai_guard_crossings": 0,
+        "max_ai_block_drain_us": 0.0,
+        "max_ai_lateness_past_guard_us": 0.0,
+        "decode_failures": 0,
+        "on_time_correct_slots_per_s": 1993.2,
+        "raw_csv_sha256": "105a3316d49e5c5079eb4f98acca80af572df5efc9232ee34581dace5a8e2af3",
+        "core_equivalent": 2.999820928
+      },
+      {
+        "run_id": "k3-20000-inversion_block",
+        "config": {
+          "arm": "inversion_block",
+          "bw_mhz": 20,
+          "prb": 50,
+          "qm": 2,
+          "C": 2,
+          "Z": 224,
+          "I_max": 5,
+          "slots": 20000,
+          "spacing_us": 500,
+          "ai_guardrail_us": 465,
+          "seed": "0x20261118 ^ (20<<16) ^ (fixture<<32)",
+          "fixtures": 32,
+          "frequency_khz": 1800000,
+          "packer": "rvv",
+          "worker_wait": "block"
+        },
+        "cores": [
+          15,
+          8,
+          10
+        ],
+        "time_scope": "actual scheduled slot release to PHY completion in us",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "amortized": null,
+        "samples": 20000,
+        "p50": 468.88,
+        "p95": 496.669,
+        "p99": 538.5,
+        "max": 916.503,
+        "phy_deadline_misses": 753,
+        "slot_drain_deadline_misses": 842,
+        "ai_completed": 0,
+        "ai_guard_crossings": 0,
+        "max_ai_block_drain_us": 0.0,
+        "max_ai_lateness_past_guard_us": 0.0,
+        "decode_failures": 0,
+        "on_time_correct_slots_per_s": 1924.7,
+        "raw_csv_sha256": "329b1ad2785be2bea75579d6d4aad128dd6fbad70959496825486a4d4cc5b9fc",
+        "core_equivalent": 2.359997063
+      },
+      {
+        "run_id": "k3-20000-inversion_scalar_pack",
+        "config": {
+          "arm": "inversion_scalar_pack",
+          "bw_mhz": 20,
+          "prb": 50,
+          "qm": 2,
+          "C": 2,
+          "Z": 224,
+          "I_max": 5,
+          "slots": 20000,
+          "spacing_us": 500,
+          "ai_guardrail_us": 465,
+          "seed": "0x20261118 ^ (20<<16) ^ (fixture<<32)",
+          "fixtures": 32,
+          "frequency_khz": 1800000,
+          "packer": "scalar",
+          "worker_wait": "spin"
+        },
+        "cores": [
+          15,
+          8,
+          10
+        ],
+        "time_scope": "actual scheduled slot release to PHY completion in us",
+        "power_w": null,
+        "power_scope": "unmeasured",
+        "amortized": null,
+        "samples": 20000,
+        "p50": 469.838,
+        "p95": 495.838,
+        "p99": 502.045,
+        "max": 737.709,
+        "phy_deadline_misses": 334,
+        "slot_drain_deadline_misses": 605,
+        "ai_completed": 0,
+        "ai_guard_crossings": 0,
+        "max_ai_block_drain_us": 0.0,
+        "max_ai_lateness_past_guard_us": 0.0,
+        "decode_failures": 0,
+        "on_time_correct_slots_per_s": 1966.6,
+        "raw_csv_sha256": "88a6103141988f59f1b3a33ff14673763a832f15f5a08916aa682e37f5ce812e",
+        "core_equivalent": 2.9988607
+      }
+    ]
+  }
+}

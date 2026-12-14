@@ -1,0 +1,10 @@
+{"cpu": 0, "vlen_bits": 256, "clock_ghz": 2.20,
+  "alu_peak": {"fp32_gflops": 35.19, "fp32_fpc": 15.99, "zvfh_fp16_gflops": 70.39, "zvfh_fp16_fpc": 32.00, "zvfbfwma_bf16_gflops": 29.22, "zvfbfwma_bf16_fpc": 13.28, "int8_gops": 70.39, "int8_opc": 32.00},
+  "projections_100mhz_39312re_m8_tiled_us": {
+    "MIMO_4x4_M8_K8": {"fp32": 223.97, "zvfh_fp16": 112.02, "zvfbfwma_bf16": 230.34, "int8": 118.40},
+    "MIMO_8x8_M16_K16": {"fp32": 729.42, "zvfh_fp16": 367.86, "zvfbfwma_bf16": 758.21, "int8": 387.13},
+    "MIMO_16x16_M32_K32": {"fp32": 2693.72, "zvfh_fp16": 1334.07, "zvfbfwma_bf16": 2789.69, "int8": 1426.83},
+    "mMIMO_64x16_M32_K128": {"fp32": 10320.71, "zvfh_fp16": 6385.59, "zvfbfwma_bf16": 13043.21, "int8": 5374.69}
+  },
+  "e4_ai_portability_cliff_us": {"c1_vla_vfredusum_16x16": 1481.84, "c1_tile_m8_16x16": 65.04, "c2_vrgather_m4_gelu_32k": 12.58, "c2_poly_zvfh_gelu_32k": 10.96, "c4_strided_vlse16_16x16": 139.46}
+}

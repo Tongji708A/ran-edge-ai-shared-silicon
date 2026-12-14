@@ -1,0 +1,59 @@
+{
+  "experiment": "6G AI-RAN Shared Silicon: 1D-Vector vs 2D-Matrix Crossover & Scratchpad Co-Tenancy Isolation",
+  "date": "2026-11-18",
+  "platforms": {
+    "k3_x100_256b": {
+      "clock_ghz": 2.20,
+      "projection_100mhz_39312re_us": {
+        "MIMO_4x4_M8_K8": {"fp32": 316.72, "zvfh_fp16": 163.16, "zvfbfwma_bf16": 387.09, "int8": 190.38},
+        "MIMO_8x8_M16_K16": {"fp32": 1290.88, "zvfh_fp16": 617.44, "zvfbfwma_bf16": 1510.02, "int8": 745.43},
+        "MIMO_16x16_M32_K32": {"fp32": 24360.46, "zvfh_fp16": 2444.22, "zvfbfwma_bf16": 5856.18, "int8": 2909.70},
+        "mMIMO_64x16_M32_K128": {"fp32": 96800.35, "zvfh_fp16": 33898.92, "zvfbfwma_bf16": 72945.41, "int8": 30552.56}
+      }
+    },
+    "k3_a100_1024b_tcm": {
+      "clock_ghz": 1.80,
+      "projection_100mhz_39312re_us": {
+        "MIMO_4x4_M8_K8": {"fp32": 443.10, "zvfh_fp16": 222.36, "zvfbfwma_bf16": 614.25, "int8": 241.55},
+        "MIMO_8x8_M16_K16": {"fp32": 1724.35, "zvfh_fp16": 860.60, "zvfbfwma_bf16": 2409.01, "int8": 940.57},
+        "MIMO_16x16_M32_K32": {"fp32": 6748.76, "zvfh_fp16": 3373.58, "zvfbfwma_bf16": 9527.29, "int8": 3711.11},
+        "mMIMO_64x16_M32_K128": {"fp32": 26875.05, "zvfh_fp16": 13335.94, "zvfbfwma_bf16": 38021.12, "int8": 14775.59}
+      },
+      "neural_demap_20mhz_7200re_us": {
+        "zvfh_tcm": 3579.38,
+        "zvfh_dram": 3912.12
+      },
+      "cotenancy_phy_plus_3_ai_workers_us": {
+        "dram_solo": {"p50": 488.21, "p99": 497.54},
+        "dram_with_ai": {"p50": 693.62, "p99": 772.96, "p99_inflation_pct": 55.36},
+        "banked_tcm_solo": {"p50": 242.00, "p99": 255.29},
+        "banked_tcm_with_ai": {"p50": 242.00, "p99": 250.92, "p50_drift_pct": 0.00}
+      }
+    },
+    "xeon_6530": {
+      "projection_100mhz_39312re_us": {
+        "MIMO_4x4_M8_K8": {"avx512_fp32": 164.92, "avx512_fp16": 85.97, "amx_bf16": 102.46, "amx_int8": 103.72},
+        "MIMO_8x8_M16_K16": {"avx512_fp32": 652.83, "avx512_fp16": 326.10, "amx_bf16": 91.98, "amx_int8": 91.53},
+        "MIMO_16x16_M32_K32": {"avx512_fp32": 3007.10, "avx512_fp16": 1346.33, "amx_bf16": 194.07, "amx_int8": 161.85},
+        "mMIMO_64x16_M32_K128": {"avx512_fp32": 13643.48, "avx512_fp16": 7195.17, "amx_bf16": 375.21, "amx_int8": 229.54}
+      },
+      "neural_demap_20mhz_7200re_us": {
+        "avx512_fp16": 1594.10,
+        "amx_bf16": 172.03,
+        "amx_int8": 134.46
+      }
+    },
+    "rtx_5090_b16_per_slot": {
+      "projection_100mhz_39312re_us": {
+        "MIMO_4x4_M8_K8": {"simt_fp32": 0.906, "tensorcore_fp16": 0.902},
+        "MIMO_8x8_M16_K16": {"simt_fp32": 3.109, "tensorcore_fp16": 0.904},
+        "MIMO_16x16_M32_K32": {"simt_fp32": 21.053, "tensorcore_fp16": 4.808},
+        "mMIMO_64x16_M32_K128": {"simt_fp32": 243.575, "tensorcore_fp16": 9.967}
+      },
+      "neural_demap_20mhz_7200re_us": {
+        "simt_fp32": 18.127,
+        "tensorcore_fp16": 2.564
+      }
+    }
+  }
+}
