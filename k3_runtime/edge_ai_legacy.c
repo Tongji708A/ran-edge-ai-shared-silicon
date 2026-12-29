@@ -104,12 +104,13 @@ void non_gemm_edge_slm_stages(_Float16 * restrict q, const _Float16 * restrict c
     for (int i = 0; i < D; ) {
         size_t vl = __riscv_vsetvl_e16m2((size_t)(D - i));
         vfloat16m2_t vx = __riscv_vle16_v_f16m2(q + i, vl);
-        vsum = __riscv_vfmacc_vv_f16m2(vsum, vx, vx, vl);
+        vsum = __riscv_vfmacc_vv_f16m2_tu(vsum, vx, vx, vl);
         i += (int)vl;
     }
+    size_t red_vl = (D <= 0) ? 0 : (((size_t)D < vl_max) ? (size_t)D : vl_max);
     vfloat32m1_t vzero = __riscv_vfmv_v_f_f32m1(0.0f, __riscv_vsetvlmax_e32m1());
-    vfloat32m4_t vsum32 = __riscv_vfwcvt_f_f_v_f32m4(vsum, vl_max);
-    float sq = __riscv_vfmv_f_s_f32m1_f32(__riscv_vfredusum_vs_f32m4_f32m1(vsum32, vzero, vl_max));
+    vfloat32m4_t vsum32 = __riscv_vfwcvt_f_f_v_f32m4(vsum, red_vl);
+    float sq = __riscv_vfmv_f_s_f32m1_f32(__riscv_vfredusum_vs_f32m4_f32m1(vsum32, vzero, red_vl));
     _Float16 inv_rms = (_Float16)(1.0f / sqrtf(sq / (float)D + 1e-5f));
     for (int i = 0; i < D; ) {
         size_t vl = __riscv_vsetvl_e16m2((size_t)(D - i));
